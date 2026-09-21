@@ -28,6 +28,11 @@ export function createEnrollmentCard(
                 <h3>
                     ${enrollment.courseName ?? "Course"}
                 </h3>
+
+                <p class="course-instructor">
+                    By Dr. ${enrollment.instructorName}
+                </p>
+
             </div>
 
             <span class="status-badge ${status.className}">

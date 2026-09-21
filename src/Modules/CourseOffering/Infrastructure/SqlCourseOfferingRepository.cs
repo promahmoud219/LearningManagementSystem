@@ -114,18 +114,19 @@ internal sealed class SqlCourseOfferingRepository(string connectionString) : ICo
         {
             courseOfferings.Add(
                 new CourseOfferingListItem(
-                    reader.GetInt32(0),        
-                    reader.GetInt16(1),        
-                    reader.GetString(2),       
-                    reader.GetByte(3),         
-                    reader.GetString(4),       
-                    reader.GetByte(5),         
-                    reader.GetInt16(6),        
-                    reader.GetDecimal(7),      
-                    reader.GetInt16(8),        
-                    reader.GetInt32(9)));      
+                    reader.GetInt32(0),
+                    reader.GetInt16(1),
+                    reader.GetString(2),
+                    reader.GetByte(3),
+                    reader.GetString(4),
+                    reader.GetByte(5),
+                    reader.GetInt16(6),
+                    reader.GetDecimal(7),
+                    reader.GetInt16(8),
+                    reader.GetInt32(9),
+                    reader.GetString(10))
+            );
         }
-
         return courseOfferings;
     }
 }

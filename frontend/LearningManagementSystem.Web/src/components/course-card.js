@@ -24,6 +24,10 @@ export function createCourseCard(course, onEnroll) {
 
         <h3>${course.courseName}</h3>
 
+        <p class="course-instructor">
+            By Dr. ${course.instructorName}
+        </p>
+
         <div class="course-info">
             <div>
                 <span class="label">Term</span>

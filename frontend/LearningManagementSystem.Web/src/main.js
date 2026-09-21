@@ -3,7 +3,7 @@ import "./style.css";
 import { renderCourses } from "./pages/courses.js";
 import { renderMyEnrollments } from "./pages/my-enrollments.js";
 
-const CURRENT_STUDENT_ID = 10013;
+const CURRENT_STUDENT_ID = 10012;
 
 const app = document.querySelector("#app");
 

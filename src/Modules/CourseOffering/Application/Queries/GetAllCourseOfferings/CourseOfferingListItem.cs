@@ -10,4 +10,5 @@ public sealed record CourseOfferingListItem(
     short StudyYear,
     decimal Price,
     int Capacity,
-    int CurrentEnrollmentCount);
+    int CurrentEnrollmentCount,
+    string InstructorName);
