@@ -1,4 +1,4 @@
-.
+frontend/
 ├── LearningManagementSystem.Web
 │   ├── index.html
 │   ├── node_modules
@@ -290,10 +290,18 @@
 │   │   ├── favicon.svg
 │   │   └── icons.svg
 │   └── src
+│       ├── api
+│       │   └── api.js
 │       ├── assets
+│       ├── components
+│       │   ├── course-card.js
+│       │   └── enrollment-card.js
 │       ├── counter.js
 │       ├── main.js
+│       ├── pages
+│       │   ├── courses.js
+│       │   └── my-enrollments.js
 │       └── style.css
 └── tree_output.txt
 
-40 directories, 256 files
+43 directories, 261 files

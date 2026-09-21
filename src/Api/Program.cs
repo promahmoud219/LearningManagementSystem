@@ -9,6 +9,18 @@ using LearningManagementSystem.Modules.Student.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
+
 builder.AddServiceDefaults();
 
 builder.Services.AddControllers();
@@ -29,6 +41,8 @@ builder.Services
 
 var app = builder.Build();
 
+app.UseCors("Frontend");
+
 app.MapDefaultEndpoints();
 
 app.UseSwagger();
@@ -37,3 +51,4 @@ app.UseSwaggerUI();
 app.MapControllers();
 
 app.Run();
+
