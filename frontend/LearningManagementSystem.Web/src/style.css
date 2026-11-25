@@ -157,6 +157,9 @@ button {
     border-radius: 16px;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    opacity: 10;
+    transform: translateY(20px);
+
 }
 
     .course-card:hover {
@@ -518,3 +521,75 @@ button {
             font-size: 19px;
         }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.enrollment-menu-wrapper {
+    position: relative;
+}
+
+.enrollment-menu-button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .enrollment-menu-button:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+    }
+
+.enrollment-menu {
+    position: absolute;
+    top: 42px;
+    right: 0;
+    min-width: 150px;
+    padding: 6px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    display: none;
+    z-index: 10;
+}
+
+    .enrollment-menu.open {
+        display: block;
+    }
+
+.withdraw-menu-button {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #dc2626;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .withdraw-menu-button:hover {
+        background: #fef2f2;
+    }

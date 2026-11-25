@@ -39,7 +39,7 @@ app.innerHTML = `
                     class="nav-link"
                     data-page="enrollments"
                 >
-                    My Enrollments
+                    My Dashboard
                 </a>
 
             </nav>
