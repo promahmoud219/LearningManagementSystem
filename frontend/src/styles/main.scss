@@ -11,12 +11,5 @@
 @use "base/global" as *;
 
 @use "layouts/app-header" as *;
-
-.app{
-    background: white;
-}
-
-svg, img{
-    height: 10px;
-    height: 10px;
-}
+@use "layouts/sidebar" as *;
+ 
