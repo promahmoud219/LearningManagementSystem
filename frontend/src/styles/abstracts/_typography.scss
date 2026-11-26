@@ -1,0 +1,59 @@
+@use "sass:map";
+
+$font-family-primary: "Space Mono", monospace;
+
+$font-weights: (
+    bold: 700
+);
+
+$typography: (
+    1: (
+        font-size: 48px,
+        font-weight: 700,
+        line-height: 71px
+    ),
+
+    2: (
+        font-size: 32px,
+        font-weight: 700,
+        line-height: 47px
+    ),
+
+    3: (
+        font-size: 24px,
+        font-weight: 700,
+        line-height: 36px
+    ),
+
+    4: (
+        font-size: 20px,
+        font-weight: 700,
+        line-height: 30px
+    ),
+
+    5: (
+        font-size: 16px,
+        font-weight: 700,
+        line-height: 24px
+    ),
+
+    6: (
+        font-size: 13px,
+        font-weight: 700,
+        line-height: 19px
+    )
+);
+
+@mixin text-preset($preset) {
+    $styles: map.get($typography, $preset);
+
+    @if $styles == null {
+        @error "Unknown typography preset: #{$preset}";
+    }
+
+    font-family: $font-family-primary;
+
+    @each $property, $value in $styles {
+        #{$property}: $value;
+    }
+}
