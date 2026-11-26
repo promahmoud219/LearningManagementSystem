@@ -1,0 +1,22 @@
+// Abstracts
+@use "abstracts/colors" as *;
+@use "abstracts/spacing" as *;
+@use "abstracts/typography" as *;
+@use "abstracts/breakpoints" as *;
+@use "abstracts/dimensions" as *;
+@use "abstracts/mixins" as *;
+
+// Base
+@use "base/reset" as *;
+@use "base/global" as *;
+
+@use "layouts/app-header" as *;
+
+.app{
+    background: white;
+}
+
+svg, img{
+    height: 10px;
+    height: 10px;
+}

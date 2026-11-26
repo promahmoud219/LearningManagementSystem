@@ -1,0 +1,109 @@
+:root {
+  --blue-900: hsla(240, 100%, 50%, 0.9);
+  --blue-800: hsla(240, 100%, 50%, 0.8);
+  --blue-700: hsla(240, 100%, 50%, 0.7);
+  --blue-600: hsla(240, 100%, 50%, 0.6);
+  --blue-500: hsla(240, 100%, 50%, 0.5);
+  --blue-400: hsla(240, 100%, 50%, 0.4);
+  --blue-300: hsla(240, 100%, 50%, 0.3);
+  --blue-200: hsla(240, 100%, 50%, 0.2);
+  --blue-100: hsla(240, 100%, 50%, 0.1);
+}
+
+:root {
+  --spacing-0: 0;
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-1000: 80px;
+  --spacing-1200: 96px;
+  --spacing-1500: 120px;
+  --spacing-1600: 128px;
+}
+
+/* Box Sizing */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Form Elements */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Images */
+img,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+/* Lists */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Buttons */
+button {
+  border: none;
+  background: none;
+}
+
+html {
+  font-family: "Space Mono", sans-serif, monospace;
+}
+
+body {
+  background: var(--color-grey-200);
+  min-height: 100vh;
+}
+
+.app-header {
+  height: 80px;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0px 0px 50px 0px rgba(93, 110, 143, 0.2117647059);
+}
+.app-header #open-sidebar-btn svg {
+  width: 24px;
+  height: 25.14px;
+  fill: #0051F9;
+}
+.app-header #profile-menu svg {
+  font-size: 2px;
+  width: 44px;
+  height: 40px;
+  fill: rgba(93, 110, 143, 0.5490196078);
+}
+
+.app {
+  background: white;
+}
+
+svg, img {
+  height: 10px;
+  height: 10px;
+}/*# sourceMappingURL=main.css.map */
