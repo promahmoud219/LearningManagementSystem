@@ -10,7 +10,17 @@
 @use "base/reset" as *;
 @use "base/global" as *;
 
+
+// layouts 
 @use "layouts/app-header" as *;
 @use "layouts/sidebar" as *;
 @use "layouts/main-content" as *;
- 
+
+
+// components 
+@use "components/course-card" as *;
+
+
+// pages
+@use "pages/courses" as *;
+

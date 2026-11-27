@@ -195,4 +195,17 @@ body {
 }
 .main-content .page-header .input-wrapper input[type=search]::-webkit-search-cancel-button {
   cursor: pointer;
+}
+
+.course-card {
+  border: 1px solid red;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.courses {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
 }/*# sourceMappingURL=main.css.map */
