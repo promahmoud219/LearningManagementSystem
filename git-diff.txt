@@ -1,537 +1,3281 @@
 diff --git a/frontend/index.html b/frontend/index.html
-index 2b56de4..229378a 100644
+index ba8146c..1009f9a 100755
 --- a/frontend/index.html
 +++ b/frontend/index.html
-@@ -2,12 +2,90 @@
+@@ -2,12 +2,22 @@
  <html lang="en">
    <head>
      <meta charset="UTF-8" />
--    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
-+    <link rel="stylesheet" href="./src/styles/main.scss">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <title>frontend</title>
++    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++    <meta
++      name="description"
++      content="Explore available courses and learning materials."
++    />
++    <title>All Courses | Faculty of Al-Alsun - AIN SHAMS UNIVERSITY</title>
+     <link rel="icon" type="image/svg+xml" href="./src/assets/logos/Ain Shams University Faculty Logo.png" />
++    
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>Dashboard | Faculty of Al-Alsun - AIN SHAMS UNIVERSITY</title>
++    
++    <link 
++      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" 
++      rel="stylesheet"
++    >
++    
+ 
    </head>
    <body>
--    <div id="app"></div>
+@@ -16,37 +26,63 @@
+ 
+       <header class="app-header">
+         
+-        <button id="open-sidebar-btn">
++        <button 
++          type="button"
++          id="open-sidebar-btn"
++          aria-label="open navigation menu"
++          aria-controls="app-sidebar"
++          aria-expanded="false"
++        >
+           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M64 160C64 142.3 78.3 128 96 128L480 128C497.7 128 512 142.3 512 160C512 177.7 497.7 192 480 192L96 192C78.3 192 64 177.7 64 160zM128 320C128 302.3 142.3 288 160 288L544 288C561.7 288 576 302.3 576 320C576 337.7 561.7 352 544 352L160 352C142.3 352 128 337.7 128 320zM512 480C512 497.7 497.7 512 480 512L96 512C78.3 512 64 497.7 64 480C64 462.3 78.3 448 96 448L480 448C497.7 448 512 462.3 512 480z"/></svg>
+         </button>
+ 
+-        <button id="profile-menu">
++        <button 
++          type="button"
++          id="profile-menu"
++          aria-label="open profile menu"
++        >
+           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M470.5 463.6C451.4 416.9 405.5 384 352 384L288 384C234.5 384 188.6 416.9 169.5 463.6C133.9 426.3 112 375.7 112 320C112 205.1 205.1 112 320 112C434.9 112 528 205.1 528 320C528 375.7 506.1 426.2 470.5 463.6zM430.4 496.3C398.4 516.4 360.6 528 320 528C279.4 528 241.6 516.4 209.5 496.3C216.8 459.6 249.2 432 288 432L352 432C390.8 432 423.2 459.6 430.5 496.3zM320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576zM320 304C297.9 304 280 286.1 280 264C280 241.9 297.9 224 320 224C342.1 224 360 241.9 360 264C360 286.1 342.1 304 320 304zM232 264C232 312.6 271.4 352 320 352C368.6 352 408 312.6 408 264C408 215.4 368.6 176 320 176C271.4 176 232 215.4 232 264z"/></svg>
+         </button>
+ 
+       </header>
+       
+-      <aside class="sidebar">
++      <aside 
++        id="app-sidebar"
++        class="app-sidebar"
++        aria-label="Main sidebar"
++      >
+         
+-        <div class="sidebar__top">
++        <div class="app-sidebar__top">
+ 
+-          <a href="/home" class="sidebar__logo--wrapper">
+-            <img class="sidebar__logo" src="./src/assets/logos/Ain Shams University Logos Collection.png" alt="">
++          <a 
++            href="/home" 
++            class="app-sidebar__logo--wrapper"
++            aria-label="Home page"
++          >
++            <img class="app-sidebar__logo" src="./src/assets/logos/Ain Shams University Logos Collection.png" alt="">
+           </a>
+           
+-          <button id="close-sidebar-btn">
++          <button 
++            type="button"
++            id="close-sidebar-btn"
++            aria-label="close navigation menu"  
++          >
+             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"/></svg>
+           </button>
+ 
+         </div>
+ 
+-        <nav class="main-navigation">
++        <nav class="main-navigation" aria-label="Main navigation">
+           
+           <a href="" class="main-navigation__link">
+             <span>Home</span>
+           </a>
+ 
+-          <a href="" aria-current="page" class="main-navigation__link">
++          <a 
++            href="" 
++            aria-current="page" 
++            class="main-navigation__link"
++          >
+             <span>Courses</span>
+           </a>
+ 
+@@ -74,7 +110,7 @@
+               for="course-search" 
+               class="sr-only"
+             >
+-              Search contacts
++              Search courses
+             </label>
+             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z"/></svg>
+             <input 
+@@ -89,12 +125,21 @@
+           
+         </header>
+       
+-        <section class="courses" aria-label="Available courses">
++        <section 
++          class="courses" 
++          aria-label="Available courses"
++        >
+           
+           <article class="course-card">
+ 
+             <div class="course-card__thumbnail">
+-              <img class="course-card__image" src="./src/assets/articulo.png" alt="">
++              <img 
++                class="course-card__image" 
++                src="./src/assets/articulo.png" 
++                alt="Artículos y Lecturas course cover"
++                loading="lazy"
++                decoding="async"
++              >
+               <span class="course-card__academic-year">الفرقة الثالثة</span>
+             </div>
+ 
+@@ -102,13 +147,23 @@
+               
+               
+               <h2 class="course-card__title">Articulos y Lecturas</h2>
+-              <p class="course-card__description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque, architecto! ipsum dolor sit amet consectetur adipisicing elit. Quis ut vel soluta.</p>
+-            
+-              <p class="course-card__instructor">
+-                <img src="./src/assets/instructors photots/marwan tarek.png" alt="" class="course-card__instructor-avatar">
+-                <span class="course-card__instructor-name">Marwan Tarek</span>
++              <p class="course-card__description">
++                Explore Spanish articles and reading materials to improve your comprehension
++                and language skills.
+               </p>
+             
++              <div class="course-card__instructor">
++                <img 
++                  src="./src/assets/instructors photots/marwan tarek.png" 
++                  class="course-card__instructor-avatar"
++                  alt="" 
++                  loading="lazy"
++                >
++                <span class="course-card__instructor-name">
++                  Marwan Tarek
++                </span>
++              </div>
++            
+               <a 
+                 href="#"
+                 class="course-card__action"
+@@ -124,21 +179,37 @@
+           <article class="course-card">
+ 
+             <div class="course-card__thumbnail">
+-              <img class="course-card__image" src="./src/assets/articulo.png" alt="">
++              <img 
++                class="course-card__image" 
++                src="./src/assets/articulo.png" 
++                alt="Artículos y Lecturas course cover"
++                loading="lazy"
++                decoding="async"
++              >
+               <span class="course-card__academic-year">الفرقة الثالثة</span>
+             </div>
+-            
 +
-+    <div class="app">
+             <div class="course-card__body">
+               
+               
+               <h2 class="course-card__title">Articulos y Lecturas</h2>
+-              <p class="course-card__description">Lorem ipsum dolor sit amet. ipsum dolor sit amet consectetur adipisicing elit. Quis ut vel soluta.</p>
+-            
+-              <p class="course-card__instructor">
+-                <img src="./src/assets/instructors photots/marwan tarek.png" alt="" class="course-card__instructor-avatar">
+-                <span class="course-card__instructor-name">Marwan Tarek</span>
++              <p class="course-card__description">
++                Explore Spanish articles and reading materials to improve your comprehension
++                and language skills.
+               </p>
+             
++              <div class="course-card__instructor">
++                <img 
++                  src="./src/assets/instructors photots/marwan tarek.png" 
++                  class="course-card__instructor-avatar"
++                  alt="" 
++                  loading="lazy"
++                >
++                <span class="course-card__instructor-name">
++                  Marwan Tarek
++                </span>
++              </div>
++            
+               <a 
+                 href="#"
+                 class="course-card__action"
+@@ -154,21 +225,37 @@
+           <article class="course-card">
+ 
+             <div class="course-card__thumbnail">
+-              <img class="course-card__image" src="./src/assets/articulo.png" alt="">
++              <img 
++                class="course-card__image" 
++                src="./src/assets/articulo.png" 
++                alt="Artículos y Lecturas course cover"
++                loading="lazy"
++                decoding="async"
++              >
+               <span class="course-card__academic-year">الفرقة الثالثة</span>
+             </div>
+-            
 +
-+      <header class="app-header">
-+        
-+        <button id="open-sidebar-btn">
-+          <img src="./src/assets/menu.png" alt="">
-+        </button>
+             <div class="course-card__body">
+               
+               
+               <h2 class="course-card__title">Articulos y Lecturas</h2>
+-              <p class="course-card__description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis ut vel soluta.</p>
+-            
+-              <p class="course-card__instructor">
+-                <img src="./src/assets/instructors photots/marwan tarek.png" alt="" class="course-card__instructor-avatar">
+-                <span class="course-card__instructor-name">Marwan Tarek</span>
++              <p class="course-card__description">
++                Explore Spanish articles and reading materials to improve your comprehension
++                and language skills.
+               </p>
+             
++              <div class="course-card__instructor">
++                <img 
++                  src="./src/assets/instructors photots/marwan tarek.png" 
++                  class="course-card__instructor-avatar"
++                  alt="" 
++                  loading="lazy"
++                >
++                <span class="course-card__instructor-name">
++                  Marwan Tarek
++                </span>
++              </div>
++            
+               <a 
+                 href="#"
+                 class="course-card__action"
+@@ -184,21 +271,37 @@
+           <article class="course-card">
+ 
+             <div class="course-card__thumbnail">
+-              <img class="course-card__image" src="./src/assets/articulo.png" alt="">
++              <img 
++                class="course-card__image" 
++                src="./src/assets/articulo.png" 
++                alt="Artículos y Lecturas course cover"
++                loading="lazy"
++                decoding="async"
++              >
+               <span class="course-card__academic-year">الفرقة الثالثة</span>
+             </div>
+-            
 +
-+        <button type="">
-+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M470.5 463.6C451.4 416.9 405.5 384 352 384L288 384C234.5 384 188.6 416.9 169.5 463.6C133.9 426.3 112 375.7 112 320C112 205.1 205.1 112 320 112C434.9 112 528 205.1 528 320C528 375.7 506.1 426.2 470.5 463.6zM430.4 496.3C398.4 516.4 360.6 528 320 528C279.4 528 241.6 516.4 209.5 496.3C216.8 459.6 249.2 432 288 432L352 432C390.8 432 423.2 459.6 430.5 496.3zM320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576zM320 304C297.9 304 280 286.1 280 264C280 241.9 297.9 224 320 224C342.1 224 360 241.9 360 264C360 286.1 342.1 304 320 304zM232 264C232 312.6 271.4 352 320 352C368.6 352 408 312.6 408 264C408 215.4 368.6 176 320 176C271.4 176 232 215.4 232 264z"/></svg>
-+        </button>
+             <div class="course-card__body">
+               
+               
+               <h2 class="course-card__title">Articulos y Lecturas</h2>
+-              <p class="course-card__description">Lorem ipsum dolor sit amet, consectetur adipisicing elit.  ipsum dolor sit amet consectetur adipisicing elit. Quis ut vel soluta.</p>
+-            
+-              <p class="course-card__instructor">
+-                <img src="./src/assets/instructors photots/marwan tarek.png" alt="" class="course-card__instructor-avatar"> 
+-                <span class="course-card__instructor-name">Marwan Tarek</span>
++              <p class="course-card__description">
++                Explore Spanish articles and reading materials to improve your comprehension
++                and language skills.
+               </p>
+             
++              <div class="course-card__instructor">
++                <img 
++                  src="./src/assets/instructors photots/marwan tarek.png" 
++                  class="course-card__instructor-avatar"
++                  alt="" 
++                  loading="lazy"
++                >
++                <span class="course-card__instructor-name">
++                  Marwan Tarek
++                </span>
++              </div>
++            
+               <a 
+                 href="#"
+                 class="course-card__action"
+@@ -214,21 +317,37 @@
+           <article class="course-card">
+ 
+             <div class="course-card__thumbnail">
+-              <img class="course-card__image" src="./src/assets/articulo.png" alt="">
++              <img 
++                class="course-card__image" 
++                src="./src/assets/articulo.png" 
++                alt="Artículos y Lecturas course cover"
++                loading="lazy"
++                decoding="async"
++              >
+               <span class="course-card__academic-year">الفرقة الثالثة</span>
+             </div>
+-            
 +
-+      </header>
-+      
-+      <aside class="sidebar">
+             <div class="course-card__body">
+               
+               
+               <h2 class="course-card__title">Articulos y Lecturas</h2>
+-              <p class="course-card__description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis ut vel soluta.</p>
+-            
+-              <p class="course-card__instructor">
+-                <img src="./src/assets/instructors photots/marwan tarek.png" alt="" class="course-card__instructor-avatar">
+-                <span class="course-card__instructor-name">Marwan Tarek</span>
++              <p class="course-card__description">
++                Explore Spanish articles and reading materials to improve your comprehension
++                and language skills.
+               </p>
+             
++              <div class="course-card__instructor">
++                <img 
++                  src="./src/assets/instructors photots/marwan tarek.png" 
++                  class="course-card__instructor-avatar"
++                  alt="" 
++                  loading="lazy"
++                >
++                <span class="course-card__instructor-name">
++                  Marwan Tarek
++                </span>
++              </div>
++            
+               <a 
+                 href="#"
+                 class="course-card__action"
+@@ -244,21 +363,83 @@
+           <article class="course-card">
+ 
+             <div class="course-card__thumbnail">
+-              <img class="course-card__image" src="./src/assets/articulo.png" alt="">
++              <img 
++                class="course-card__image" 
++                src="./src/assets/articulo.png" 
++                alt="Artículos y Lecturas course cover"
++                loading="lazy"
++                decoding="async"
++              >
+               <span class="course-card__academic-year">الفرقة الثالثة</span>
+             </div>
+-            
 +
-+        <button class="close-menu-btn">
-+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"/></svg>
-+        </button>
+             <div class="course-card__body">
+               
+               
+               <h2 class="course-card__title">Articulos y Lecturas</h2>
+-              <p class="course-card__description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis ut vel soluta.</p>
++              <p class="course-card__description">
++                Explore Spanish articles and reading materials to improve your comprehension
++                and language skills.
++              </p>
+             
+-              <p class="course-card__instructor">
+-                <img src="./src/assets/instructors photots/marwan tarek.png" alt="" class="course-card__instructor-avatar">
+-                <span class="course-card__instructor-name">Marwan Tarek</span>
++              <div class="course-card__instructor">
++                <img 
++                  src="./src/assets/instructors photots/marwan tarek.png" 
++                  class="course-card__instructor-avatar"
++                  alt="" 
++                  loading="lazy"
++                >
++                <span class="course-card__instructor-name">
++                  Marwan Tarek
++                </span>
++              </div>
++            
++              <a 
++                href="#"
++                class="course-card__action"
++                >
++                <span class="course-card__action-text"> View Course </span>  
++                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M598.6 342.6C611.1 330.1 611.1 309.8 598.6 297.3L470.6 169.3C458.1 156.8 437.8 156.8 425.3 169.3C412.8 181.8 412.8 202.1 425.3 214.6L498.7 288L64 288C46.3 288 32 302.3 32 320C32 337.7 46.3 352 64 352L498.7 352L425.3 425.4C412.8 437.9 412.8 458.2 425.3 470.7C437.8 483.2 458.1 483.2 470.6 470.7L598.6 342.7z"/></svg>
++              </a>
++            
++            </div>
 +
-+        <a href="/home">
-+          <img src="logo.svg" alt="LearnHub">
-+        </a>
-+
-+
-+        <nav class="main-navigation">
++          </article>
 +          
-+          <a href="">
-+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M304 70.1C313.1 61.9 326.9 61.9 336 70.1L568 278.1C577.9 286.9 578.7 302.1 569.8 312C560.9 321.9 545.8 322.7 535.9 313.8L527.9 306.6L527.9 511.9C527.9 547.2 499.2 575.9 463.9 575.9L175.9 575.9C140.6 575.9 111.9 547.2 111.9 511.9L111.9 306.6L103.9 313.8C94 322.6 78.9 321.8 70 312C61.1 302.2 62 287 71.8 278.1L304 70.1zM320 120.2L160 263.7L160 512C160 520.8 167.2 528 176 528L224 528L224 424C224 384.2 256.2 352 296 352L344 352C383.8 352 416 384.2 416 424L416 528L464 528C472.8 528 480 520.8 480 512L480 263.7L320 120.3zM272 528L368 528L368 424C368 410.7 357.3 400 344 400L296 400C282.7 400 272 410.7 272 424L272 528z"/></svg>
-+            <span>Home</span>
-+          </a>
++          <article class="course-card">
 +
-+          <a href="" aria-current="page">
-+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M320 205.3L320 514.6L320.5 514.4C375.1 491.7 433.7 480 492.8 480L512 480L512 160L492.8 160C450.6 160 408.7 168.4 369.7 184.6C352.9 191.6 336.3 198.5 320 205.3zM294.9 125.5L320 136L345.1 125.5C391.9 106 442.1 96 492.8 96L528 96C554.5 96 576 117.5 576 144L576 496C576 522.5 554.5 544 528 544L492.8 544C442.1 544 391.9 554 345.1 573.5L332.3 578.8C324.4 582.1 315.6 582.1 307.7 578.8L294.9 573.5C248.1 554 197.9 544 147.2 544L112 544C85.5 544 64 522.5 64 496L64 144C64 117.5 85.5 96 112 96L147.2 96C197.9 96 248.1 106 294.9 125.5z"/></svg>
-+            <span>Courses</span>
-+          </a>
++            <div class="course-card__thumbnail">
++              <img 
++                class="course-card__image" 
++                src="./src/assets/articulo.png" 
++                alt="Artículos y Lecturas course cover"
++                loading="lazy"
++                decoding="async"
++              >
++              <span class="course-card__academic-year">الفرقة الثالثة</span>
++            </div>
 +
-+        </nav>
-+      
-+      </aside>
-+    
-+    
-+      <main class="main-content">
-+      
-+        <header class="page-header">
-+        
-+          <div class="main-header__title">
-+            <h1>All Courses</h1>
-+            <p>
-+              Showing 
-+              <span id="courses-number">0</span> 
-+              courses
-+            </p>
-+          </div>
-+          
-+          <div class="input-wrapper">
-+            <img src="src/assets/search.png">
-+            <input 
-+              type="search" 
-+              class="header-search" 
-+              placeholder="Search Courses..."
-+              aria-label="Search courses"
-+            >
-+          </div>
-+          
-+        </header>
-+      
-+        <section class="courses" aria-label="Available courses">
-+          <!-- Course cards will be rendered here -->
-+        </section>
-+      
-+      </main>
-+    
-+    
-+    </div>
-+    
-     <script type="module" src="/src/main.js"></script>
-   </body>
--</html>
-+  </html>
-+  
++            <div class="course-card__body">
++              
++              
++              <h2 class="course-card__title">Articulos y Lecturas</h2>
++              <p class="course-card__description">
++                Explore Spanish articles and reading materials to improve your comprehension
++                and language skills.
+               </p>
+             
++              <div class="course-card__instructor">
++                <img 
++                  src="./src/assets/instructors photots/marwan tarek.png" 
++                  class="course-card__instructor-avatar"
++                  alt="" 
++                  loading="lazy"
++                >
++                <span class="course-card__instructor-name">
++                  Marwan Tarek
++                </span>
++              </div>
++            
+               <a 
+                 href="#"
+                 class="course-card__action"
+@@ -271,8 +452,54 @@
+ 
+           </article>
+           
++          <article class="course-card">
++
++            <div class="course-card__thumbnail">
++              <img 
++                class="course-card__image" 
++                src="./src/assets/articulo.png" 
++                alt="Artículos y Lecturas course cover"
++                loading="lazy"
++                decoding="async"
++              >
++              <span class="course-card__academic-year">الفرقة الثالثة</span>
++            </div>
++
++            <div class="course-card__body">
++              
++              
++              <h2 class="course-card__title">Articulos y Lecturas</h2>
++              <p class="course-card__description">
++                Explore Spanish articles and reading materials to improve your comprehension
++                and language skills.
++              </p>
++            
++              <div class="course-card__instructor">
++                <img 
++                  src="./src/assets/instructors photots/marwan tarek.png" 
++                  class="course-card__instructor-avatar"
++                  alt="" 
++                  loading="lazy"
++                >
++                <span class="course-card__instructor-name">
++                  Marwan Tarek
++                </span>
++              </div>
++            
++              <a 
++                href="#"
++                class="course-card__action"
++                >
++                <span class="course-card__action-text"> View Course </span>  
++                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M598.6 342.6C611.1 330.1 611.1 309.8 598.6 297.3L470.6 169.3C458.1 156.8 437.8 156.8 425.3 169.3C412.8 181.8 412.8 202.1 425.3 214.6L498.7 288L64 288C46.3 288 32 302.3 32 320C32 337.7 46.3 352 64 352L498.7 352L425.3 425.4C412.8 437.9 412.8 458.2 425.3 470.7C437.8 483.2 458.1 483.2 470.6 470.7L598.6 342.7z"/></svg>
++              </a>
++            
++            </div>
++
++          </article>
++
+         </section>
+-  
++
+       </main>
+     
+     
+diff --git a/frontend/main.js b/frontend/main.js
+index 20f6fd4..3e9f30f 100755
+--- a/frontend/main.js
++++ b/frontend/main.js
+@@ -3,7 +3,7 @@ import "./src/styles/main.scss";
+ const openSidebarBtn = document.getElementById("open-sidebar-btn");
+ const closeSidebarBtn = document.getElementById("close-sidebar-btn");
+ 
+-const sidebar = document.querySelector(".sidebar");
++const sidebar = document.querySelector(".app-sidebar");
+ const appHeader = document.querySelector(".app-header");
+ const mainContent = document.querySelector(".main-content");
+ 
+diff --git a/frontend/package-lock.json b/frontend/package-lock.json
+index 6629440..3b636b5 100755
+--- a/frontend/package-lock.json
++++ b/frontend/package-lock.json
+@@ -206,9 +206,6 @@
+         "arm"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -230,9 +227,6 @@
+         "arm"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -254,9 +248,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -278,9 +269,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -302,9 +290,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -326,9 +311,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -494,9 +476,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -514,9 +493,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -534,9 +510,6 @@
+         "ppc64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -554,9 +527,6 @@
+         "s390x"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -574,9 +544,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -594,9 +561,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MIT",
+       "optional": true,
+       "os": [
+@@ -928,9 +892,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -952,9 +913,6 @@
+         "arm64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -976,9 +934,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "glibc"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+@@ -1000,9 +955,6 @@
+         "x64"
+       ],
+       "dev": true,
+-      "libc": [
+-        "musl"
+-      ],
+       "license": "MPL-2.0",
+       "optional": true,
+       "os": [
+diff --git a/frontend/src/styles/base/_global.scss b/frontend/src/styles/base/_global.scss
+index 82c3d2e..ce40a24 100755
+--- a/frontend/src/styles/base/_global.scss
++++ b/frontend/src/styles/base/_global.scss
+@@ -2,11 +2,15 @@
+ 
+ html {
+     font-family: "Inter", sans-serif, monospace;
++    scroll-behavior: smooth;
+ }
+ 
+ body{
+-    background: var(--color-grey-200);
++    margin: 0;
++    min-width: 320px;
+     min-height: 100vh;
++
++    background: var(--color-grey-200);
+ }
+ 
+ 
+diff --git a/frontend/src/styles/base/_reset.scss b/frontend/src/styles/base/_reset.scss
+index 6e266da..97e3177 100755
+--- a/frontend/src/styles/base/_reset.scss
++++ b/frontend/src/styles/base/_reset.scss
+@@ -15,9 +15,6 @@ select {
+     font: inherit;
+ }
+ 
+-button {
+-    cursor: pointer;
+-}
+ 
+ /* Images */
+ img,
+@@ -42,4 +39,5 @@ a {
+ button {
+     border: none;
+     background: none;
++    cursor: pointer;
+ }
 \ No newline at end of file
-diff --git a/frontend/public/favicon.svg b/frontend/public/favicon.svg
-deleted file mode 100644
-index 0906f9c..0000000
---- a/frontend/public/favicon.svg
-+++ /dev/null
-@@ -1 +0,0 @@
--<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
-diff --git a/frontend/public/icons.svg b/frontend/public/icons.svg
-deleted file mode 100644
-index e952219..0000000
---- a/frontend/public/icons.svg
-+++ /dev/null
-@@ -1,24 +0,0 @@
--<svg xmlns="http://www.w3.org/2000/svg">
--  <symbol id="bluesky-icon" viewBox="0 0 16 17">
--    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
--    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
--  </symbol>
--  <symbol id="discord-icon" viewBox="0 0 20 19">
--    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
--  </symbol>
--  <symbol id="documentation-icon" viewBox="0 0 21 20">
--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
--  </symbol>
--  <symbol id="github-icon" viewBox="0 0 19 19">
--    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
--  </symbol>
--  <symbol id="social-icon" viewBox="0 0 20 20">
--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
--  </symbol>
--  <symbol id="x-icon" viewBox="0 0 19 19">
--    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
--  </symbol>
--</svg>
-diff --git a/frontend/src/assets/hero.png b/frontend/src/assets/hero.png
-deleted file mode 100644
-index 02251f4..0000000
-Binary files a/frontend/src/assets/hero.png and /dev/null differ
-diff --git a/frontend/src/assets/javascript.svg b/frontend/src/assets/javascript.svg
-deleted file mode 100644
-index bebbfc1..0000000
---- a/frontend/src/assets/javascript.svg
-+++ /dev/null
-@@ -1 +0,0 @@
--<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 256 256"><path fill="#F7DF1E" d="M0 0h256v256H0V0Z"/><path d="m67.312 213.932l19.59-11.856c3.78 6.701 7.218 12.371 15.465 12.371c7.905 0 12.89-3.092 12.89-15.12v-81.798h24.057v82.138c0 24.917-14.606 36.259-35.916 36.259c-19.245 0-30.416-9.967-36.087-21.996m85.07-2.576l19.588-11.341c5.157 8.421 11.859 14.607 23.715 14.607c9.969 0 16.325-4.984 16.325-11.858c0-8.248-6.53-11.17-17.528-15.98l-6.013-2.58c-17.357-7.387-28.87-16.667-28.87-36.257c0-18.044 13.747-31.792 35.228-31.792c15.294 0 26.292 5.328 34.196 19.247l-18.732 12.03c-4.125-7.389-8.591-10.31-15.465-10.31c-7.046 0-11.514 4.468-11.514 10.31c0 7.217 4.468 10.14 14.778 14.608l6.014 2.577c20.45 8.765 31.963 17.7 31.963 37.804c0 21.654-17.012 33.51-39.867 33.51c-22.339 0-36.774-10.654-43.819-24.574"/></svg>
-diff --git a/frontend/src/assets/vite.svg b/frontend/src/assets/vite.svg
-deleted file mode 100644
-index 5101b67..0000000
---- a/frontend/src/assets/vite.svg
-+++ /dev/null
-@@ -1 +0,0 @@
--<svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.parenthesis{fill:#000}@media (prefers-color-scheme:dark){.parenthesis{fill:#fff}}</style><path fill="#9135ff" d="M40.151 45.71c-.663.844-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.493c-.92 0-1.457-1.04-.92-1.788l7.479-10.471c1.07-1.498 0-3.578-1.842-3.578H15.443c-.92 0-1.456-1.04-.92-1.788l9.696-13.576c.213-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.472c-1.07 1.497 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.087.89 1.83L40.153 45.712z"/><mask id="a" width="48" height="47" x="14" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M40.047 45.71c-.663.843-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.389c-.92 0-1.457-1.04-.92-1.788l7.479-10.472c1.07-1.497 0-3.578-1.842-3.578H15.34c-.92 0-1.456-1.04-.92-1.788l9.696-13.575c.213-.297.556-.474.92-.474H53.93c.92 0 1.456 1.04.92 1.788L47.37 13.03c-1.07 1.498 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.088.89 1.831L40.049 45.712z"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#eee6ff" rx="5.508" ry="14.704" transform="rotate(269.814 20.96 11.29)scale(-1 1)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#eee6ff" rx="10.399" ry="29.851" transform="rotate(89.814 -16.902 -8.275)scale(1 -1)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#8900ff" rx="5.508" ry="30.487" transform="rotate(89.814 -19.197 -7.127)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.928 4.177)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.738 5.52)scale(1 -1)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#eee6ff" rx="14.072" ry="22.078" transform="rotate(93.35 31.245 55.578)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx="14.592" cy="9.743" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(39.51 14.592 9.743)"/></g><g filter="url(#k)"><ellipse cx="61.728" cy="-5.321" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 61.728 -5.32)"/></g><g filter="url(#l)"><ellipse cx="55.618" cy="7.104" fill="#00c2ff" rx="5.971" ry="9.665" transform="rotate(37.892 55.618 7.104)"/></g><g filter="url(#m)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#n)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#o)"><ellipse cx="49.857" cy="30.678" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 49.857 30.678)"/></g><g filter="url(#p)"><ellipse cx="52.623" cy="33.171" fill="#00c2ff" rx="5.971" ry="15.297" transform="rotate(37.892 52.623 33.17)"/></g></g><path d="M6.919 0c-9.198 13.166-9.252 33.575 0 46.789h6.215c-9.25-13.214-9.196-33.623 0-46.789zm62.424 0h-6.215c9.198 13.166 9.252 33.575 0 46.789h6.215c9.25-13.214 9.196-33.623 0-46.789" class="parenthesis"/><defs><filter id="b" width="60.045" height="41.654" x="-5.564" y="16.92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-40.407" y="-6.762" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-35.435" y="2.801" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-30.84" y="20.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-29.307" y="21.949" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="29.961" y="-17.13" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-13.43" y="-22.082" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="34.321" y="-37.644" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="38.847" y="-10.552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="22.45" y="-1.645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="32.919" y="11.36" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter></defs></svg>
-diff --git a/frontend/src/counter.js b/frontend/src/counter.js
-deleted file mode 100644
-index 12bf115..0000000
---- a/frontend/src/counter.js
-+++ /dev/null
-@@ -1,9 +0,0 @@
--export function setupCounter(element) {
--  let counter = 0
--  const setCounter = (count) => {
--    counter = count
--    element.innerHTML = `Count is ${counter}`
+diff --git a/frontend/src/styles/components/_course-card.scss b/frontend/src/styles/components/_course-card.scss
+index 335e46b..650df66 100644
+--- a/frontend/src/styles/components/_course-card.scss
++++ b/frontend/src/styles/components/_course-card.scss
+@@ -1,6 +1,7 @@
+ .course-card{
+     overflow: hidden;
+     min-height: 500px;
++    height: 100%;
+     border-radius: 8px;
+ 
+     display: flex;
+@@ -11,32 +12,39 @@
+     box-shadow: 15px 15px 30px #bebebe,
+     -15px -15px 30px #ffffff;
+     
+-    position: relative;
++    transition: .3s;
++
++    &:hover {
++        transform: translateY(-4px);
++        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
++    }    
+     
+     &__thumbnail{
++        position: relative;
++        flex-shrink: 0;
+         width: 100%;
+-        height: 150px;
+-    }
+-    
+-    &__body{
+-        padding: 32px 24px 24px;
+-        display: flex;
+-        flex-direction: column;
+-        gap: 16px;
+-        flex-grow: 1;
++        // height: 162px;
+     }
+     
+     &__academic-year{
++        position: absolute;
+         background: #edf1f6;
+-        top: 0px;
+-        left: 25px;
++        bottom: -55px;
++        left: 16px;
+         padding: 4px;
+         border-radius: 4px;
+         font-weight: 600;
+-        transform: translatey(170px);
+-        position: absolute;
++        font-size: 20px;
+     }
+     
++    &__body{
++        padding: 32px 24px 24px;
++        display: flex;
++        flex-direction: column;
++        gap: 16px;
++        flex: 1;
++    }
++
+     &__title{
+         color: black;
+     }
+@@ -44,6 +52,7 @@
+     &__description{
+         height: auto;
+     }
++    
+     &__instructor{
+         display: flex;
+         align-items: center;
+@@ -60,6 +69,7 @@
+         width: 3rem;
+         height: 3.1rem;
+         border-radius: 50%;
++        flex-shrink: 0;
+     }
+     
+     
+@@ -82,6 +92,11 @@
+             transform: translateX(5px) rotate(-45deg); 
+             transition: .4s;
+         }
++ 
++        &:focus-visible {
++            outline: 3px solid var(--blue-600);
++            outline-offset: 3px;
++        }
+     }
+     
+     &__action:hover {
+diff --git a/frontend/src/styles/layouts/_app-header.scss b/frontend/src/styles/layouts/_app-header.scss
+index b0fec66..38a134a 100644
+--- a/frontend/src/styles/layouts/_app-header.scss
++++ b/frontend/src/styles/layouts/_app-header.scss
+@@ -1,14 +1,13 @@
+-@use "./../abstracts/colors" as *;
+-
+ .app-header{
+-    height: 80px;
++    height: 64px;
+     padding: 16px 24px;
+ 
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+ 
+-    box-shadow: 0px 0px 50px 0px #5d6e8f36;
++    box-shadow: 0 0 30px rgba(93, 110, 143, 0.12);
++    position: relative;
+ 
+     #open-sidebar-btn svg{
+         width: 24px;
+@@ -17,7 +16,6 @@
+     }
+     
+     #profile-menu svg{
+-        font-size: 2px;
+         width: 44px;
+         height: 40px;
+         fill: #5d6e8f8c;
+diff --git a/frontend/src/styles/layouts/_main-content.scss b/frontend/src/styles/layouts/_main-content.scss
+index f1199da..a55425e 100644
+--- a/frontend/src/styles/layouts/_main-content.scss
++++ b/frontend/src/styles/layouts/_main-content.scss
+@@ -1,50 +1,65 @@
+ .main-content {
++    min-height: calc(100vh - 64px);
+     width: 100%;
+-    padding: 24px 16px;
++    padding: 32px clamp(16px, 4vw, 48px);
++
+     background: #e7edf8;
+ 
+     display: flex;
+     flex-direction: column;
+-    gap: 24px;
++    gap: 32px;
+     
+     transition: 1s ;
+     .page-header{
+ 
+         display: flex;
+         flex-direction: column;
++        align-items: center;
+         gap: 16px;
+ 
+         .main-header__title{
+             text-align: center;
++
++            p {
++                margin: 4px 0 0;
++            }
+         }
+ 
++        
+         .input-wrapper{
+             position: relative;
++            
+             display: flex;
+             align-items: center;
+-            margin-inline: auto;
++            
+             width: min(90%, 660px);
+-            border-radius: 8px;
++
+             overflow: hidden;
+             background: white;
++
+             border: 2px solid transparent;
++            border-radius: 8px;
+ 
+             &:focus-within{
+                 border-color: var(--blue-600);
+             }
+             svg{
+                 position: absolute;
++                left: 12px;
++
+                 width: 16px;
+                 height: 16px;
++                
+                 pointer-events: none;
++               
+                 fill: var(--blue-600);
+-                transform: translateX(50%);
+             }
+ 
+             input{
+                 width: 100%;
+                 padding: 8px;
+-                padding-left: 30px;
++
++                padding: 10px 12px 10px 36px;
+                 border: none;
+                 font-size: 20px;
+                 outline: none;
+diff --git a/frontend/src/styles/layouts/_sidebar.scss b/frontend/src/styles/layouts/_sidebar.scss
+index 2ba7122..899286c 100644
+--- a/frontend/src/styles/layouts/_sidebar.scss
++++ b/frontend/src/styles/layouts/_sidebar.scss
+@@ -1,13 +1,18 @@
+-.sidebar {
+-    background: white;
+-    padding: 16px 24px;
++.app-sidebar {
++    position: fixed;
++    
+     top: 0px;
+     left: -390px;
+-    position: fixed;
+ 
+-    width: 390px;
+-    min-width: 20px;
++    background: white;
++    padding: 16px 24px;
++
++
++    width: min(320px, 85vw);
+     height: 100vh;
++    height: 100dvh;
++    overflow-y: auto;
++
+     z-index: 20;
+ 
+     transition: .5s;
+@@ -18,12 +23,12 @@
+         height: 100px;
+     }
+ 
+-    .sidebar__logo--wrapper{
++    .app-sidebar__logo--wrapper{
+         height: 50px;
+         width: 110px;
+     }
+ 
+-    .sidebar__logo{
++    .app-sidebar__logo{
+         width: 100%;
+         height: 100%;
+         object-fit: contain;
+@@ -39,11 +44,12 @@
+     .main-navigation{
+ 
+         &__link{
+-            padding: 16px 0px;
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+-
++            
++            padding: 16px 0px;
++            
+             span{
+                 font-weight: 600;
+                 line-height: 24px;
+diff --git a/frontend/src/styles/pages/_courses.scss b/frontend/src/styles/pages/_courses.scss
+index 38d82d5..7972865 100644
+--- a/frontend/src/styles/pages/_courses.scss
++++ b/frontend/src/styles/pages/_courses.scss
+@@ -3,6 +3,6 @@
+     margin: auto;
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+-    gap: 32px;
+-    z-index: 10;
++    justify-content: center;
++    gap: 32px; 
+ }
+\ No newline at end of file
+diff --git a/git-diff.txt b/git-diff.txt
+index 68a350f..cea3424 100755
+--- a/git-diff.txt
++++ b/git-diff.txt
+@@ -1,537 +0,0 @@
+-diff --git a/frontend/index.html b/frontend/index.html
+-index 2b56de4..229378a 100644
+---- a/frontend/index.html
+-+++ b/frontend/index.html
+-@@ -2,12 +2,90 @@
+- <html lang="en">
+-   <head>
+-     <meta charset="UTF-8" />
+--    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+-+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+-+    <link rel="stylesheet" href="./src/styles/main.scss">
+-     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-     <title>frontend</title>
+-   </head>
+-   <body>
+--    <div id="app"></div>
+-+
+-+    <div class="app">
+-+
+-+      <header class="app-header">
+-+        
+-+        <button id="open-sidebar-btn">
+-+          <img src="./src/assets/menu.png" alt="">
+-+        </button>
+-+
+-+        <button type="">
+-+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M470.5 463.6C451.4 416.9 405.5 384 352 384L288 384C234.5 384 188.6 416.9 169.5 463.6C133.9 426.3 112 375.7 112 320C112 205.1 205.1 112 320 112C434.9 112 528 205.1 528 320C528 375.7 506.1 426.2 470.5 463.6zM430.4 496.3C398.4 516.4 360.6 528 320 528C279.4 528 241.6 516.4 209.5 496.3C216.8 459.6 249.2 432 288 432L352 432C390.8 432 423.2 459.6 430.5 496.3zM320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576zM320 304C297.9 304 280 286.1 280 264C280 241.9 297.9 224 320 224C342.1 224 360 241.9 360 264C360 286.1 342.1 304 320 304zM232 264C232 312.6 271.4 352 320 352C368.6 352 408 312.6 408 264C408 215.4 368.6 176 320 176C271.4 176 232 215.4 232 264z"/></svg>
+-+        </button>
+-+
+-+      </header>
+-+      
+-+      <aside class="sidebar">
+-+
+-+        <button class="close-menu-btn">
+-+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"/></svg>
+-+        </button>
+-+
+-+        <a href="/home">
+-+          <img src="logo.svg" alt="LearnHub">
+-+        </a>
+-+
+-+
+-+        <nav class="main-navigation">
+-+          
+-+          <a href="">
+-+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M304 70.1C313.1 61.9 326.9 61.9 336 70.1L568 278.1C577.9 286.9 578.7 302.1 569.8 312C560.9 321.9 545.8 322.7 535.9 313.8L527.9 306.6L527.9 511.9C527.9 547.2 499.2 575.9 463.9 575.9L175.9 575.9C140.6 575.9 111.9 547.2 111.9 511.9L111.9 306.6L103.9 313.8C94 322.6 78.9 321.8 70 312C61.1 302.2 62 287 71.8 278.1L304 70.1zM320 120.2L160 263.7L160 512C160 520.8 167.2 528 176 528L224 528L224 424C224 384.2 256.2 352 296 352L344 352C383.8 352 416 384.2 416 424L416 528L464 528C472.8 528 480 520.8 480 512L480 263.7L320 120.3zM272 528L368 528L368 424C368 410.7 357.3 400 344 400L296 400C282.7 400 272 410.7 272 424L272 528z"/></svg>
+-+            <span>Home</span>
+-+          </a>
+-+
+-+          <a href="" aria-current="page">
+-+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M320 205.3L320 514.6L320.5 514.4C375.1 491.7 433.7 480 492.8 480L512 480L512 160L492.8 160C450.6 160 408.7 168.4 369.7 184.6C352.9 191.6 336.3 198.5 320 205.3zM294.9 125.5L320 136L345.1 125.5C391.9 106 442.1 96 492.8 96L528 96C554.5 96 576 117.5 576 144L576 496C576 522.5 554.5 544 528 544L492.8 544C442.1 544 391.9 554 345.1 573.5L332.3 578.8C324.4 582.1 315.6 582.1 307.7 578.8L294.9 573.5C248.1 554 197.9 544 147.2 544L112 544C85.5 544 64 522.5 64 496L64 144C64 117.5 85.5 96 112 96L147.2 96C197.9 96 248.1 106 294.9 125.5z"/></svg>
+-+            <span>Courses</span>
+-+          </a>
+-+
+-+        </nav>
+-+      
+-+      </aside>
+-+    
+-+    
+-+      <main class="main-content">
+-+      
+-+        <header class="page-header">
+-+        
+-+          <div class="main-header__title">
+-+            <h1>All Courses</h1>
+-+            <p>
+-+              Showing 
+-+              <span id="courses-number">0</span> 
+-+              courses
+-+            </p>
+-+          </div>
+-+          
+-+          <div class="input-wrapper">
+-+            <img src="src/assets/search.png">
+-+            <input 
+-+              type="search" 
+-+              class="header-search" 
+-+              placeholder="Search Courses..."
+-+              aria-label="Search courses"
+-+            >
+-+          </div>
+-+          
+-+        </header>
+-+      
+-+        <section class="courses" aria-label="Available courses">
+-+          <!-- Course cards will be rendered here -->
+-+        </section>
+-+      
+-+      </main>
+-+    
+-+    
+-+    </div>
+-+    
+-     <script type="module" src="/src/main.js"></script>
+-   </body>
+--</html>
+-+  </html>
+-+  
+-\ No newline at end of file
+-diff --git a/frontend/public/favicon.svg b/frontend/public/favicon.svg
+-deleted file mode 100644
+-index 0906f9c..0000000
+---- a/frontend/public/favicon.svg
+-+++ /dev/null
+-@@ -1 +0,0 @@
+--<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+-diff --git a/frontend/public/icons.svg b/frontend/public/icons.svg
+-deleted file mode 100644
+-index e952219..0000000
+---- a/frontend/public/icons.svg
+-+++ /dev/null
+-@@ -1,24 +0,0 @@
+--<svg xmlns="http://www.w3.org/2000/svg">
+--  <symbol id="bluesky-icon" viewBox="0 0 16 17">
+--    <g clip-path="url(#bluesky-clip)"><path fill="#08060d" d="M7.75 7.735c-.693-1.348-2.58-3.86-4.334-5.097-1.68-1.187-2.32-.981-2.74-.79C.188 2.065.1 2.812.1 3.251s.241 3.602.398 4.13c.52 1.744 2.367 2.333 4.07 2.145-2.495.37-4.71 1.278-1.805 4.512 3.196 3.309 4.38-.71 4.987-2.746.608 2.036 1.307 5.91 4.93 2.746 2.72-2.746.747-4.143-1.747-4.512 1.702.189 3.55-.4 4.07-2.145.156-.528.397-3.691.397-4.13s-.088-1.186-.575-1.406c-.42-.19-1.06-.395-2.741.79-1.755 1.24-3.64 3.752-4.334 5.099"/></g>
+--    <defs><clipPath id="bluesky-clip"><path fill="#fff" d="M.1.85h15.3v15.3H.1z"/></clipPath></defs>
+--  </symbol>
+--  <symbol id="discord-icon" viewBox="0 0 20 19">
+--    <path fill="#08060d" d="M16.224 3.768a14.5 14.5 0 0 0-3.67-1.153c-.158.286-.343.67-.47.976a13.5 13.5 0 0 0-4.067 0c-.128-.306-.317-.69-.476-.976A14.4 14.4 0 0 0 3.868 3.77C1.546 7.28.916 10.703 1.231 14.077a14.7 14.7 0 0 0 4.5 2.306q.545-.748.965-1.587a9.5 9.5 0 0 1-1.518-.74q.191-.14.372-.293c2.927 1.369 6.107 1.369 8.999 0q.183.152.372.294-.723.437-1.52.74.418.838.963 1.588a14.6 14.6 0 0 0 4.504-2.308c.37-3.911-.63-7.302-2.644-10.309m-9.13 8.234c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.894 0 1.614.82 1.599 1.82.001 1-.705 1.82-1.6 1.82m5.91 0c-.878 0-1.599-.82-1.599-1.82 0-.998.705-1.82 1.6-1.82.893 0 1.614.82 1.599 1.82 0 1-.706 1.82-1.6 1.82"/>
+--  </symbol>
+--  <symbol id="documentation-icon" viewBox="0 0 21 20">
+--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="m15.5 13.333 1.533 1.322c.645.555.967.833.967 1.178s-.322.623-.967 1.179L15.5 18.333m-3.333-5-1.534 1.322c-.644.555-.966.833-.966 1.178s.322.623.966 1.179l1.534 1.321"/>
+--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M17.167 10.836v-4.32c0-1.41 0-2.117-.224-2.68-.359-.906-1.118-1.621-2.08-1.96-.599-.21-1.349-.21-2.848-.21-2.623 0-3.935 0-4.983.369-1.684.591-3.013 1.842-3.641 3.428C3 6.449 3 7.684 3 10.154v2.122c0 2.558 0 3.838.706 4.726q.306.383.713.671c.76.536 1.79.64 3.581.66"/>
+--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M3 10a2.78 2.78 0 0 1 2.778-2.778c.555 0 1.209.097 1.748-.047.48-.129.854-.503.982-.982.145-.54.048-1.194.048-1.749a2.78 2.78 0 0 1 2.777-2.777"/>
+--  </symbol>
+--  <symbol id="github-icon" viewBox="0 0 19 19">
+--    <path fill="#08060d" fill-rule="evenodd" d="M9.356 1.85C5.05 1.85 1.57 5.356 1.57 9.694a7.84 7.84 0 0 0 5.324 7.44c.387.079.528-.168.528-.376 0-.182-.013-.805-.013-1.454-2.165.467-2.616-.935-2.616-.935-.349-.91-.864-1.143-.864-1.143-.71-.48.051-.48.051-.48.787.051 1.2.805 1.2.805.695 1.194 1.817.857 2.268.649.064-.507.27-.857.49-1.052-1.728-.182-3.545-.857-3.545-3.87 0-.857.31-1.558.8-2.104-.078-.195-.349-1 .077-2.078 0 0 .657-.208 2.14.805a7.5 7.5 0 0 1 1.946-.26c.657 0 1.328.092 1.946.26 1.483-1.013 2.14-.805 2.14-.805.426 1.078.155 1.883.078 2.078.502.546.799 1.247.799 2.104 0 3.013-1.818 3.675-3.558 3.87.284.247.528.714.528 1.454 0 1.052-.012 1.896-.012 2.156 0 .208.142.455.528.377a7.84 7.84 0 0 0 5.324-7.441c.013-4.338-3.48-7.844-7.773-7.844" clip-rule="evenodd"/>
+--  </symbol>
+--  <symbol id="social-icon" viewBox="0 0 20 20">
+--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M12.5 6.667a4.167 4.167 0 1 0-8.334 0 4.167 4.167 0 0 0 8.334 0"/>
+--    <path fill="none" stroke="#aa3bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M2.5 16.667a5.833 5.833 0 0 1 8.75-5.053m3.837.474.513 1.035c.07.144.257.282.414.309l.93.155c.596.1.736.536.307.965l-.723.73a.64.64 0 0 0-.152.531l.207.903c.164.715-.213.991-.84.618l-.872-.52a.63.63 0 0 0-.577 0l-.872.52c-.624.373-1.003.094-.84-.618l.207-.903a.64.64 0 0 0-.152-.532l-.723-.729c-.426-.43-.289-.864.306-.964l.93-.156a.64.64 0 0 0 .412-.31l.513-1.034c.28-.562.735-.562 1.012 0"/>
+--  </symbol>
+--  <symbol id="x-icon" viewBox="0 0 19 19">
+--    <path fill="#08060d" fill-rule="evenodd" d="M1.893 1.98c.052.072 1.245 1.769 2.653 3.77l2.892 4.114c.183.261.333.48.333.486s-.068.089-.152.183l-.522.593-.765.867-3.597 4.087c-.375.426-.734.834-.798.905a1 1 0 0 0-.118.148c0 .01.236.017.664.017h.663l.729-.83c.4-.457.796-.906.879-.999a692 692 0 0 0 1.794-2.038c.034-.037.301-.34.594-.675l.551-.624.345-.392a7 7 0 0 1 .34-.374c.006 0 .93 1.306 2.052 2.903l2.084 2.965.045.063h2.275c1.87 0 2.273-.003 2.266-.021-.008-.02-1.098-1.572-3.894-5.547-2.013-2.862-2.28-3.246-2.273-3.266.008-.019.282-.332 2.085-2.38l2-2.274 1.567-1.782c.022-.028-.016-.03-.65-.03h-.674l-.3.342a871 871 0 0 1-1.782 2.025c-.067.075-.405.458-.75.852a100 100 0 0 1-.803.91c-.148.172-.299.344-.99 1.127-.304.343-.32.358-.345.327-.015-.019-.904-1.282-1.976-2.808L6.365 1.85H1.8zm1.782.91 8.078 11.294c.772 1.08 1.413 1.973 1.425 1.984.016.017.241.02 1.05.017l1.03-.004-2.694-3.766L7.796 5.75 5.722 2.852l-1.039-.004-1.039-.004z" clip-rule="evenodd"/>
+--  </symbol>
+--</svg>
+-diff --git a/frontend/src/assets/hero.png b/frontend/src/assets/hero.png
+-deleted file mode 100644
+-index 02251f4..0000000
+-Binary files a/frontend/src/assets/hero.png and /dev/null differ
+-diff --git a/frontend/src/assets/javascript.svg b/frontend/src/assets/javascript.svg
+-deleted file mode 100644
+-index bebbfc1..0000000
+---- a/frontend/src/assets/javascript.svg
+-+++ /dev/null
+-@@ -1 +0,0 @@
+--<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 256 256"><path fill="#F7DF1E" d="M0 0h256v256H0V0Z"/><path d="m67.312 213.932l19.59-11.856c3.78 6.701 7.218 12.371 15.465 12.371c7.905 0 12.89-3.092 12.89-15.12v-81.798h24.057v82.138c0 24.917-14.606 36.259-35.916 36.259c-19.245 0-30.416-9.967-36.087-21.996m85.07-2.576l19.588-11.341c5.157 8.421 11.859 14.607 23.715 14.607c9.969 0 16.325-4.984 16.325-11.858c0-8.248-6.53-11.17-17.528-15.98l-6.013-2.58c-17.357-7.387-28.87-16.667-28.87-36.257c0-18.044 13.747-31.792 35.228-31.792c15.294 0 26.292 5.328 34.196 19.247l-18.732 12.03c-4.125-7.389-8.591-10.31-15.465-10.31c-7.046 0-11.514 4.468-11.514 10.31c0 7.217 4.468 10.14 14.778 14.608l6.014 2.577c20.45 8.765 31.963 17.7 31.963 37.804c0 21.654-17.012 33.51-39.867 33.51c-22.339 0-36.774-10.654-43.819-24.574"/></svg>
+-diff --git a/frontend/src/assets/vite.svg b/frontend/src/assets/vite.svg
+-deleted file mode 100644
+-index 5101b67..0000000
+---- a/frontend/src/assets/vite.svg
+-+++ /dev/null
+-@@ -1 +0,0 @@
+--<svg xmlns="http://www.w3.org/2000/svg" width="77" height="47" fill="none" aria-labelledby="vite-logo-title" viewBox="0 0 77 47"><title id="vite-logo-title">Vite</title><style>.parenthesis{fill:#000}@media (prefers-color-scheme:dark){.parenthesis{fill:#fff}}</style><path fill="#9135ff" d="M40.151 45.71c-.663.844-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.493c-.92 0-1.457-1.04-.92-1.788l7.479-10.471c1.07-1.498 0-3.578-1.842-3.578H15.443c-.92 0-1.456-1.04-.92-1.788l9.696-13.576c.213-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.472c-1.07 1.497 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.087.89 1.83L40.153 45.712z"/><mask id="a" width="48" height="47" x="14" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M40.047 45.71c-.663.843-2.02.374-2.02-.699V34.708a2.26 2.26 0 0 0-2.262-2.262H24.389c-.92 0-1.457-1.04-.92-1.788l7.479-10.472c1.07-1.497 0-3.578-1.842-3.578H15.34c-.92 0-1.456-1.04-.92-1.788l9.696-13.575c.213-.297.556-.474.92-.474H53.93c.92 0 1.456 1.04.92 1.788L47.37 13.03c-1.07 1.498 0 3.578 1.842 3.578h11.376c.944 0 1.474 1.088.89 1.831L40.049 45.712z"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#eee6ff" rx="5.508" ry="14.704" transform="rotate(269.814 20.96 11.29)scale(-1 1)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#eee6ff" rx="10.399" ry="29.851" transform="rotate(89.814 -16.902 -8.275)scale(1 -1)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#8900ff" rx="5.508" ry="30.487" transform="rotate(89.814 -19.197 -7.127)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.928 4.177)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#8900ff" rx="5.508" ry="30.599" transform="rotate(89.814 -25.738 5.52)scale(1 -1)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#eee6ff" rx="14.072" ry="22.078" transform="rotate(93.35 31.245 55.578)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#8900ff" rx="3.47" ry="21.501" transform="rotate(89.009 35.419 55.202)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx="14.592" cy="9.743" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(39.51 14.592 9.743)"/></g><g filter="url(#k)"><ellipse cx="61.728" cy="-5.321" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 61.728 -5.32)"/></g><g filter="url(#l)"><ellipse cx="55.618" cy="7.104" fill="#00c2ff" rx="5.971" ry="9.665" transform="rotate(37.892 55.618 7.104)"/></g><g filter="url(#m)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#n)"><ellipse cx="12.326" cy="39.103" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 12.326 39.103)"/></g><g filter="url(#o)"><ellipse cx="49.857" cy="30.678" fill="#8900ff" rx="4.407" ry="29.108" transform="rotate(37.892 49.857 30.678)"/></g><g filter="url(#p)"><ellipse cx="52.623" cy="33.171" fill="#00c2ff" rx="5.971" ry="15.297" transform="rotate(37.892 52.623 33.17)"/></g></g><path d="M6.919 0c-9.198 13.166-9.252 33.575 0 46.789h6.215c-9.25-13.214-9.196-33.623 0-46.789zm62.424 0h-6.215c9.198 13.166 9.252 33.575 0 46.789h6.215c9.25-13.214 9.196-33.623 0-46.789" class="parenthesis"/><defs><filter id="b" width="60.045" height="41.654" x="-5.564" y="16.92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-40.407" y="-6.762" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-35.435" y="2.801" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-30.84" y="20.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-29.307" y="21.949" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="29.961" y="-17.13" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="37.754" y="3.055" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-13.43" y="-22.082" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="34.321" y="-37.644" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="38.847" y="-10.552" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-15.081" y="6.78" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="22.45" y="-1.645" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="32.919" y="11.36" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17286" stdDeviation="4.596"/></filter></defs></svg>
+-diff --git a/frontend/src/counter.js b/frontend/src/counter.js
+-deleted file mode 100644
+-index 12bf115..0000000
+---- a/frontend/src/counter.js
+-+++ /dev/null
+-@@ -1,9 +0,0 @@
+--export function setupCounter(element) {
+--  let counter = 0
+--  const setCounter = (count) => {
+--    counter = count
+--    element.innerHTML = `Count is ${counter}`
+--  }
+--  element.addEventListener('click', () => setCounter(counter + 1))
+--  setCounter(0)
+--}
+-diff --git a/frontend/src/main.js b/frontend/src/main.js
+-deleted file mode 100644
+-index 6d895a9..0000000
+---- a/frontend/src/main.js
+-+++ /dev/null
+-@@ -1,60 +0,0 @@
+--import './style.css'
+--import heroImg from './assets/hero.png'
+--import javascriptLogo from './assets/javascript.svg'
+--import viteLogo from './assets/vite.svg'
+--import { setupCounter } from './counter.js'
+--
+--document.querySelector('#app').innerHTML = `
+--<section id="center">
+--  <div class="hero">
+--    <img src="${heroImg}" class="base" width="170" height="179">
+--    <img src="${javascriptLogo}" class="framework" alt="JavaScript logo"/>
+--    <img src="${viteLogo}" class="vite" alt="Vite logo" />
+--  </div>
+--  <div>
+--    <h1>Get started</h1>
+--    <p>Edit <code>src/main.js</code> and save to test <code>HMR</code></p>
+--  </div>
+--  <button id="counter" type="button" class="counter"></button>
+--</section>
+--
+--<div class="ticks"></div>
+--
+--<section id="next-steps">
+--  <div id="docs">
+--    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
+--    <h2>Documentation</h2>
+--    <p>Your questions, answered</p>
+--    <ul>
+--      <li>
+--        <a href="https://vite.dev/" target="_blank">
+--          <img class="logo" src="${viteLogo}" alt="" />
+--          Explore Vite
+--        </a>
+--      </li>
+--      <li>
+--        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
+--          <img class="button-icon" src="${javascriptLogo}" alt="">
+--          Learn more
+--        </a>
+--      </li>
+--    </ul>
+--  </div>
+--  <div id="social">
+--    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
+--    <h2>Connect with us</h2>
+--    <p>Join the Vite community</p>
+--    <ul>
+--      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
+--      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
+--      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
+--      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
+--    </ul>
+--  </div>
+--</section>
+--
+--<div class="ticks"></div>
+--<section id="spacer"></section>
+--`
+--
+--setupCounter(document.querySelector('#counter'))
+-diff --git a/frontend/src/style.css b/frontend/src/style.css
+-deleted file mode 100644
+-index 527d4fb..0000000
+---- a/frontend/src/style.css
+-+++ /dev/null
+-@@ -1,296 +0,0 @@
+--:root {
+--  --text: #6b6375;
+--  --text-h: #08060d;
+--  --bg: #fff;
+--  --border: #e5e4e7;
+--  --code-bg: #f4f3ec;
+--  --accent: #aa3bff;
+--  --accent-bg: rgba(170, 59, 255, 0.1);
+--  --accent-border: rgba(170, 59, 255, 0.5);
+--  --social-bg: rgba(244, 243, 236, 0.5);
+--  --shadow:
+--    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+--
+--  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+--  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+--  --mono: ui-monospace, Consolas, monospace;
+--
+--  font: 18px/145% var(--sans);
+--  letter-spacing: 0.18px;
+--  color-scheme: light dark;
+--  color: var(--text);
+--  background: var(--bg);
+--  font-synthesis: none;
+--  text-rendering: optimizeLegibility;
+--  -webkit-font-smoothing: antialiased;
+--  -moz-osx-font-smoothing: grayscale;
+--
+--  @media (max-width: 1024px) {
+--    font-size: 16px;
+--  }
+--}
+--
+--@media (prefers-color-scheme: dark) {
+--  :root {
+--    --text: #9ca3af;
+--    --text-h: #f3f4f6;
+--    --bg: #16171d;
+--    --border: #2e303a;
+--    --code-bg: #1f2028;
+--    --accent: #c084fc;
+--    --accent-bg: rgba(192, 132, 252, 0.15);
+--    --accent-border: rgba(192, 132, 252, 0.5);
+--    --social-bg: rgba(47, 48, 58, 0.5);
+--    --shadow:
+--      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+--  }
+--
+--  #social .button-icon {
+--    filter: invert(1) brightness(2);
+--  }
+--}
+--
+--body {
+--  margin: 0;
+--}
+--
+--h1,
+--h2 {
+--  font-family: var(--heading);
+--  font-weight: 500;
+--  color: var(--text-h);
+--}
+--
+--h1 {
+--  font-size: 56px;
+--  letter-spacing: -1.68px;
+--  margin: 32px 0;
+--  @media (max-width: 1024px) {
+--    font-size: 36px;
+--    margin: 20px 0;
+--  }
+--}
+--h2 {
+--  font-size: 24px;
+--  line-height: 118%;
+--  letter-spacing: -0.24px;
+--  margin: 0 0 8px;
+--  @media (max-width: 1024px) {
+--    font-size: 20px;
+--  }
+--}
+--p {
+--  margin: 0;
+--}
+--
+--code,
+--.counter {
+--  font-family: var(--mono);
+--  display: inline-flex;
+--  border-radius: 4px;
+--  color: var(--text-h);
+--}
+--
+--code {
+--  font-size: 15px;
+--  line-height: 135%;
+--  padding: 4px 8px;
+--  background: var(--code-bg);
+--}
+--
+--.counter {
+--  font-size: 16px;
+--  padding: 5px 10px;
+--  border-radius: 5px;
+--  color: var(--accent);
+--  background: var(--accent-bg);
+--  border: 2px solid transparent;
+--  transition: border-color 0.3s;
+--  margin-bottom: 24px;
+--
+--  &:hover {
+--    border-color: var(--accent-border);
+--  }
+--  &:focus-visible {
+--    outline: 2px solid var(--accent);
+--    outline-offset: 2px;
+--  }
+--}
+--
+--.hero {
+--  position: relative;
+--
+--  .base,
+--  .framework,
+--  .vite {
+--    inset-inline: 0;
+--    margin: 0 auto;
+--  }
+--
+--  .base {
+--    width: 170px;
+--    position: relative;
+--    z-index: 0;
+--  }
+--
+--  .framework,
+--  .vite {
+--    position: absolute;
+--  }
+--
+--  .framework {
+--    z-index: 1;
+--    top: 34px;
+--    height: 28px;
+--    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+--      scale(1.4);
+--  }
+--
+--  .vite {
+--    z-index: 0;
+--    top: 107px;
+--    height: 26px;
+--    width: auto;
+--    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+--      scale(0.8);
+--  }
+--}
+--
+--#app {
+--  width: 1126px;
+--  max-width: 100%;
+--  margin: 0 auto;
+--  text-align: center;
+--  border-inline: 1px solid var(--border);
+--  min-height: 100svh;
+--  display: flex;
+--  flex-direction: column;
+--  box-sizing: border-box;
+--}
+--
+--#center {
+--  display: flex;
+--  flex-direction: column;
+--  gap: 25px;
+--  place-content: center;
+--  place-items: center;
+--  flex-grow: 1;
+--
+--  @media (max-width: 1024px) {
+--    padding: 32px 20px 24px;
+--    gap: 18px;
+--  }
+--}
+--
+--#next-steps {
+--  display: flex;
+--  border-top: 1px solid var(--border);
+--  text-align: left;
+--
+--  & > div {
+--    flex: 1 1 0;
+--    padding: 32px;
+--    @media (max-width: 1024px) {
+--      padding: 24px 20px;
+--    }
+--  }
+--
+--  .icon {
+--    margin-bottom: 16px;
+--    width: 22px;
+--    height: 22px;
+--  }
+--
+--  @media (max-width: 1024px) {
+--    flex-direction: column;
+--    text-align: center;
+--  }
+--}
+--
+--#docs {
+--  border-right: 1px solid var(--border);
+--
+--  @media (max-width: 1024px) {
+--    border-right: none;
+--    border-bottom: 1px solid var(--border);
+--  }
+--}
+--
+--#next-steps ul {
+--  list-style: none;
+--  padding: 0;
+--  display: flex;
+--  gap: 8px;
+--  margin: 32px 0 0;
+--
+--  .logo {
+--    height: 18px;
+--  }
+--
+--  a {
+--    color: var(--text-h);
+--    font-size: 16px;
+--    border-radius: 6px;
+--    background: var(--social-bg);
+--    display: flex;
+--    padding: 6px 12px;
+--    align-items: center;
+--    gap: 8px;
+--    text-decoration: none;
+--    transition: box-shadow 0.3s;
+--
+--    &:hover {
+--      box-shadow: var(--shadow);
+--    }
+--    .button-icon {
+--      height: 18px;
+--      width: 18px;
+--    }
+--  }
+--
+--  @media (max-width: 1024px) {
+--    margin-top: 20px;
+--    flex-wrap: wrap;
+--    justify-content: center;
+--
+--    li {
+--      flex: 1 1 calc(50% - 8px);
+--    }
+--
+--    a {
+--      width: 100%;
+--      justify-content: center;
+--      box-sizing: border-box;
+--    }
+--  }
+--}
+--
+--#spacer {
+--  height: 88px;
+--  border-top: 1px solid var(--border);
+--  @media (max-width: 1024px) {
+--    height: 48px;
+--  }
+--}
+--
+--.ticks {
+--  position: relative;
+--  width: 100%;
+--
+--  &::before,
+--  &::after {
+--    content: '';
+--    position: absolute;
+--    top: -4.5px;
+--    border: 5px solid transparent;
+--  }
+--
+--  &::before {
+--    left: 0;
+--    border-left-color: var(--border);
+--  }
+--  &::after {
+--    right: 0;
+--    border-right-color: var(--border);
+--  }
+--}
+diff --git a/show_code.txt b/show_code.txt
+index ec908e1..e69de29 100755
+--- a/show_code.txt
++++ b/show_code.txt
+@@ -1,1557 +0,0 @@
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/index.html
+-==========================================
+-<!doctype html>
+-<html lang="en">
+-<head>
+-    <meta charset="UTF-8" />
+-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-
+-    <meta name="description"
+-          content="Learning Management System" />
+-
+-    <title>Learning Management System</title>
+-</head>
+-
+-<body>
+-
+-    <div id="app"></div>
+-
+-    <script type="module" src="/src/main.js"></script>
+-
+-</body>
+-</html>
+-
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/package-lock.json
+-==========================================
+-{
+-  "name": "learningmanagementsystem-web",
+-  "version": "0.0.0",
+-  "lockfileVersion": 3,
+-  "requires": true,
+-  "packages": {
+-    "": {
+-      "name": "learningmanagementsystem-web",
+-      "version": "0.0.0",
+-      "devDependencies": {
+-        "vite": "^8.3.0"
+-      }
+-    },
+-    "node_modules/@oxc-project/types": {
+-      "version": "0.150.0",
+-      "dev": true,
+-      "license": "MIT",
+-      "funding": {
+-        "url": "https://github.com/sponsors/oxc-project"
+-      }
+-    },
+-    "node_modules/@rolldown/binding-linux-x64-gnu": {
+-      "version": "1.2.9",
+-      "cpu": [
+-        "x64"
+-      ],
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "os": [
+-        "linux"
+-      ],
+-      "engines": {
+-        "node": "^20.19.0 || >=22.12.0"
+-      }
+-    },
+-    "node_modules/@rolldown/pluginutils": {
+-      "version": "1.0.1",
+-      "dev": true,
+-      "license": "MIT"
+-    },
+-    "node_modules/fdir": {
+-      "version": "6.5.0",
+-      "resolved": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+-      "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
+-      "dev": true,
+-      "engines": {
+-        "node": ">=12.0.0"
+-      },
+-      "peerDependencies": {
+-        "picomatch": "^3 || ^4"
+-      },
+-      "peerDependenciesMeta": {
+-        "picomatch": {
+-          "optional": true
+-        }
+-      }
+-    },
+-    "node_modules/fsevents": {
+-      "version": "2.3.3",
+-      "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+-      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
+-      "dev": true,
+-      "hasInstallScript": true,
+-      "optional": true,
+-      "os": [
+-        "darwin"
+-      ],
+-      "engines": {
+-        "node": "^8.16.0 || ^10.6.0 || >=11.0.0"
+-      }
+-    },
+-    "node_modules/lightningcss": {
+-      "version": "1.33.0",
+-      "dev": true,
+-      "license": "MPL-2.0",
+-      "dependencies": {
+-        "detect-libc": "^2.0.3"
+-      },
+-      "engines": {
+-        "node": ">= 12.0.0"
+-      },
+-      "funding": {
+-        "type": "opencollective",
+-        "url": "https://opencollective.com/parcel"
+-      },
+-      "optionalDependencies": {
+-        "lightningcss-android-arm64": "1.33.0",
+-        "lightningcss-darwin-arm64": "1.33.0",
+-        "lightningcss-darwin-x64": "1.33.0",
+-        "lightningcss-freebsd-x64": "1.33.0",
+-        "lightningcss-linux-arm-gnueabihf": "1.33.0",
+-        "lightningcss-linux-arm64-gnu": "1.33.0",
+-        "lightningcss-linux-arm64-musl": "1.33.0",
+-        "lightningcss-linux-x64-gnu": "1.33.0",
+-        "lightningcss-linux-x64-musl": "1.33.0",
+-        "lightningcss-win32-arm64-msvc": "1.33.0",
+-        "lightningcss-win32-x64-msvc": "1.33.0"
+-      }
+-    },
+-    "node_modules/nanoid": {
+-      "version": "3.3.19",
+-      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.19.tgz",
+-      "integrity": "sha512-Y2tUNy4ouw6tq5oDSKeQYGOyhkUBhNOcGV/02KC+6kd9eDGqdZd++mjMiIDilrBYvjEnCYvVtsuHCuP+okSfug==",
+-      "dev": true,
+-      "funding": [
+-        {
+-          "type": "github",
+-          "url": "https://github.com/sponsors/ai"
+-        }
+-      ],
+-      "bin": {
+-        "nanoid": "bin/nanoid.cjs"
+-      },
+-      "engines": {
+-        "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
+-      }
+-    },
+-    "node_modules/picocolors": {
+-      "version": "1.1.1",
+-      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+-      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+-      "dev": true
+-    },
+-    "node_modules/picomatch": {
+-      "version": "4.0.7",
+-      "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+-      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+-      "dev": true,
+-      "engines": {
+-        "node": ">=12"
+-      },
+-      "funding": {
+-        "url": "https://github.com/sponsors/jonschlinkert"
+-      }
+-    },
+-    "node_modules/postcss": {
+-      "version": "8.5.28",
+-      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.28.tgz",
+-      "integrity": "sha512-RRuzqDtt5Y9h3quz5hWhK+TPnsmVs6WwSU6LkJMeY4HstUEDuYTG8UJSdawMRzmzAtV+KEoG8N3Qg2qLy5vM/A==",
+-      "dev": true,
+-      "funding": [
+-        {
+-          "type": "opencollective",
+-          "url": "https://opencollective.com/postcss/"
+-        },
+-        {
+-          "type": "tidelift",
+-          "url": "https://tidelift.com/funding/github/npm/postcss"
+-        },
+-        {
+-          "type": "github",
+-          "url": "https://github.com/sponsors/ai"
+-        }
+-      ],
+-      "dependencies": {
+-        "nanoid": "^3.3.18",
+-        "picocolors": "^1.1.1",
+-        "source-map-js": "^1.2.1"
+-      },
+-      "engines": {
+-        "node": "^10 || ^12 || >=14"
+-      }
+-    },
+-    "node_modules/rolldown": {
+-      "version": "1.2.9",
+-      "dev": true,
+-      "license": "MIT",
+-      "dependencies": {
+-        "@oxc-project/types": "=0.150.0",
+-        "@rolldown/pluginutils": "^1.0.0"
+-      },
+-      "bin": {
+-        "rolldown": "bin/cli.mjs"
+-      },
+-      "engines": {
+-        "node": "^20.19.0 || >=22.12.0"
+-      },
+-      "optionalDependencies": {
+-        "@rolldown/binding-android-arm-eabi": "1.2.9",
+-        "@rolldown/binding-android-arm64": "1.2.9",
+-        "@rolldown/binding-darwin-arm64": "1.2.9",
+-        "@rolldown/binding-darwin-x64": "1.2.9",
+-        "@rolldown/binding-freebsd-x64": "1.2.9",
+-        "@rolldown/binding-linux-arm-gnueabihf": "1.2.9",
+-        "@rolldown/binding-linux-arm64-gnu": "1.2.9",
+-        "@rolldown/binding-linux-arm64-musl": "1.2.9",
+-        "@rolldown/binding-linux-ppc64-gnu": "1.2.9",
+-        "@rolldown/binding-linux-s390x-gnu": "1.2.9",
+-        "@rolldown/binding-linux-x64-gnu": "1.2.9",
+-        "@rolldown/binding-linux-x64-musl": "1.2.9",
+-        "@rolldown/binding-openharmony-arm64": "1.2.9",
+-        "@rolldown/binding-win32-arm64-msvc": "1.2.9",
+-        "@rolldown/binding-win32-x64-msvc": "1.2.9"
+-      }
+-    },
+-    "node_modules/source-map-js": {
+-      "version": "1.2.1",
+-      "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz",
+-      "integrity": "sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==",
+-      "dev": true,
+-      "engines": {
+-        "node": ">=0.10.0"
+-      }
+-    },
+-    "node_modules/tinyglobby": {
+-      "version": "0.2.17",
+-      "resolved": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+-      "integrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
+-      "dev": true,
+-      "dependencies": {
+-        "fdir": "^6.5.0",
+-        "picomatch": "^4.0.4"
+-      },
+-      "engines": {
+-        "node": ">=12.0.0"
+-      },
+-      "funding": {
+-        "url": "https://github.com/sponsors/SuperchupuDev"
+-      }
+-    },
+-    "node_modules/vite": {
+-      "version": "8.3.0",
+-      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.0.tgz",
+-      "integrity": "sha512-lhZBVvEHefgE+HQZC9O7EBJgCU/nVzFNl7vkS4RE0APtWLP02/8QVIkQtzBxPquh7lq5/78NHipTj7ODQ6XuyQ==",
+-      "dev": true,
+-      "dependencies": {
+-        "lightningcss": "^1.33.0",
+-        "picomatch": "^4.0.7",
+-        "postcss": "^8.5.28",
+-        "rolldown": "~1.2.6",
+-        "tinyglobby": "^0.2.17"
+-      },
+-      "bin": {
+-        "vite": "bin/vite.js"
+-      },
+-      "engines": {
+-        "node": "^20.19.0 || >=22.12.0"
+-      },
+-      "funding": {
+-        "url": "https://github.com/vitejs/vite?sponsor=1"
+-      },
+-      "optionalDependencies": {
+-        "fsevents": "~2.3.3"
+-      },
+-      "peerDependencies": {
+-        "@types/node": "^20.19.0 || >=22.12.0",
+-        "@vitejs/devtools": "^0.7.1",
+-        "esbuild": "^0.27.0 || ^0.28.0",
+-        "jiti": ">=1.21.0",
+-        "less": "^4.0.0",
+-        "sass": "^1.70.0",
+-        "sass-embedded": "^1.70.0",
+-        "stylus": ">=0.54.8",
+-        "sugarss": "^5.0.0",
+-        "terser": "^5.16.0",
+-        "tsx": "^4.8.1",
+-        "yaml": "^2.4.2"
+-      },
+-      "peerDependenciesMeta": {
+-        "@types/node": {
+-          "optional": true
+-        },
+-        "@vitejs/devtools": {
+-          "optional": true
+-        },
+-        "esbuild": {
+-          "optional": true
+-        },
+-        "jiti": {
+-          "optional": true
+-        },
+-        "less": {
+-          "optional": true
+-        },
+-        "sass": {
+-          "optional": true
+-        },
+-        "sass-embedded": {
+-          "optional": true
+-        },
+-        "stylus": {
+-          "optional": true
+-        },
+-        "sugarss": {
+-          "optional": true
+-        },
+-        "terser": {
+-          "optional": true
+-        },
+-        "tsx": {
+-          "optional": true
+-        },
+-        "yaml": {
+-          "optional": true
+-        }
+-      }
+-    }
 -  }
--  element.addEventListener('click', () => setCounter(counter + 1))
--  setCounter(0)
 -}
-diff --git a/frontend/src/main.js b/frontend/src/main.js
-deleted file mode 100644
-index 6d895a9..0000000
---- a/frontend/src/main.js
-+++ /dev/null
-@@ -1,60 +0,0 @@
--import './style.css'
--import heroImg from './assets/hero.png'
--import javascriptLogo from './assets/javascript.svg'
--import viteLogo from './assets/vite.svg'
--import { setupCounter } from './counter.js'
 -
--document.querySelector('#app').innerHTML = `
--<section id="center">
--  <div class="hero">
--    <img src="${heroImg}" class="base" width="170" height="179">
--    <img src="${javascriptLogo}" class="framework" alt="JavaScript logo"/>
--    <img src="${viteLogo}" class="vite" alt="Vite logo" />
--  </div>
--  <div>
--    <h1>Get started</h1>
--    <p>Edit <code>src/main.js</code> and save to test <code>HMR</code></p>
--  </div>
--  <button id="counter" type="button" class="counter"></button>
--</section>
 -
--<div class="ticks"></div>
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/package.json
+-==========================================
+-{
+-  "name": "learningmanagementsystem-web",
+-  "version": "0.0.0",
+-  "private": true,
+-  "type": "module",
+-  "scripts": {
+-    "dev": "vite",
+-    "build": "vite build",
+-    "preview": "vite preview"
+-  },
+-  "devDependencies": {
+-    "vite": "^8.3.0"
+-  }
+-}
 -
--<section id="next-steps">
--  <div id="docs">
--    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
--    <h2>Documentation</h2>
--    <p>Your questions, answered</p>
--    <ul>
--      <li>
--        <a href="https://vite.dev/" target="_blank">
--          <img class="logo" src="${viteLogo}" alt="" />
--          Explore Vite
--        </a>
--      </li>
--      <li>
--        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
--          <img class="button-icon" src="${javascriptLogo}" alt="">
--          Learn more
--        </a>
--      </li>
--    </ul>
--  </div>
--  <div id="social">
--    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
--    <h2>Connect with us</h2>
--    <p>Join the Vite community</p>
--    <ul>
--      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
--      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
--      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
--      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
--    </ul>
--  </div>
--</section>
 -
--<div class="ticks"></div>
--<section id="spacer"></section>
--`
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/src/api/api.js
+-==========================================
+-// this function from the last msg
+-// export async function getCourseOfferings() {
+-//     const response = await fetch(
+-//         `${API_BASE_URL}/api/course-offerings`
+-//     );
 -
--setupCounter(document.querySelector('#counter'))
-diff --git a/frontend/src/style.css b/frontend/src/style.css
-deleted file mode 100644
-index 527d4fb..0000000
---- a/frontend/src/style.css
-+++ /dev/null
-@@ -1,296 +0,0 @@
+-//     if (!response.ok) {
+-//         throw new Error("Failed to load course offerings.");
+-//     }
+-
+-//     return response.json();
+-// }
+-const API_BASE_URL = "http://localhost:5031";
+-
+-async function request(url, options = {}) {
+-    const response = await fetch(`${API_BASE_URL}${url}`, {
+-        ...options,
+-        headers: {
+-            "Content-Type": "application/json",
+-            "Accept": "application/json",
+-            ...(options.headers || {})
+-        }
+-    });
+-
+-    let data = null;
+-
+-    const contentType = response.headers.get("content-type");
+-
+-    if (contentType?.includes("application/json")) {
+-        data = await response.json();
+-    }
+-
+-    if (!response.ok) {
+-        const message =
+-            data?.message ||
+-            data?.error ||
+-            data?.title ||
+-            "Something went wrong.";
+-
+-        throw new Error(message);
+-    }
+-
+-    return data;
+-}
+-
+-export async function getCourseOfferings() {
+-    return request("/api/course-offerings");
+-}
+-
+-export async function enrollStudent(studentId, courseOfferingId) {
+-    return request("/api/enrollments", {
+-        method: "POST",
+-        body: JSON.stringify({
+-            studentId,
+-            courseOfferingId
+-        })
+-    });
+-}
+-
+-export async function getStudentEnrollments(studentId) {
+-    return request(`/api/enrollments/student/${studentId}`);
+-}
+-
+-export async function withdrawEnrollment(enrollmentId) {
+-    return request(`/api/enrollments/${enrollmentId}/withdraw`, {
+-        method: "POST"
+-    });
+-}
+-
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/src/components/course-card.js
+-==========================================
+-export function createCourseCard(course, onEnroll) {
+-    const isFull =
+-        course.currentEnrollmentCount >= course.capacity;
+-
+-    const price =
+-        course.price === 0
+-            ? "Free"
+-            : `${course.price.toLocaleString()} EGP`;
+-
+-    const card = document.createElement("article");
+-
+-    card.className = "course-card";
+-
+-    card.innerHTML = `
+-        <div class="course-card-header">
+-            <span class="course-department">
+-                ${course.departmentName}
+-            </span>
+-
+-            <span class="course-year">
+-                Year ${course.studyYear}
+-            </span>
+-        </div>
+-
+-        <h3>${course.courseName}</h3>
+-
+-        <p class="course-instructor">
+-            By Dr. ${course.instructorName}
+-        </p>
+-
+-        <div class="course-info">
+-            <div>
+-                <span class="label">Term</span>
+-                <span>${course.termId}</span>
+-            </div>
+-
+-            <div>
+-                <span class="label">Price</span>
+-                <span>${price}</span>
+-            </div>
+-        </div>
+-
+-        <div class="capacity">
+-            <div class="capacity-header">
+-                <span>Capacity</span>
+-                <span>
+-                    ${course.currentEnrollmentCount}
+-                    /
+-                    ${course.capacity}
+-                </span>
+-            </div>
+-
+-            <div class="capacity-bar">
+-                <div
+-                    class="capacity-progress"
+-                    style="width: ${Math.min(
+-        (course.currentEnrollmentCount /
+-            course.capacity) * 100,
+-        100
+-    )
+-        }%"
+-                ></div>
+-            </div>
+-        </div>
+-
+-        <button
+-            class="enroll-button"
+-            ${isFull ? "disabled" : ""}
+-        >
+-            ${isFull ? "Course Full" : "Enroll"}
+-        </button>
+-    `;
+-
+-    const button = card.querySelector(".enroll-button");
+-
+-    if (!isFull) {
+-        button.addEventListener("click", () => {
+-            onEnroll(course, button);
+-        });
+-    }
+-
+-    return card;
+-}
+-
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/src/components/enrollment-card.js
+-==========================================
+-export function createEnrollmentCard(enrollment, onWithdraw) {
+-    const card = document.createElement("article");
+-    card.className = "enrollment-card";
+-
+-    const price =
+-        enrollment.finalAmount === 0
+-            ? "Free"
+-            : `${enrollment.finalAmount.toLocaleString()} EGP`;
+-
+-    card.innerHTML = `
+-        <div class="enrollment-card-top">
+-            <div>
+-                <span class="enrollment-department">
+-                    ${enrollment.departmentName ?? ""}
+-                </span>
+-
+-                <h3>${enrollment.courseName ?? "Course"}</h3>
+-
+-                <p class="enrollment-instructor">
+-                    By Dr. ${enrollment.instructorName ?? ""}
+-                </p>
+-            </div>
+-
+-            <div class="enrollment-menu-wrapper">
+-                <button
+-                    class="enrollment-menu-button"
+-                    type="button"
+-                    aria-label="Enrollment options"
+-                >
+-                    ⋮
+-                </button>
+-
+-                <div class="enrollment-menu">
+-                    <button
+-                        class="withdraw-menu-button"
+-                        type="button"
+-                    >
+-                        Withdraw
+-                    </button>
+-                </div>
+-            </div>
+-        </div>
+-
+-        <div class="enrollment-details">
+-            <div>
+-                <span class="label">Enrollment ID</span>
+-                <span>${enrollment.enrollmentId}</span>
+-            </div>
+-
+-            <div>
+-                <span class="label">Price</span>
+-                <span>${price}</span>
+-            </div>
+-        </div>
+-    `;
+-
+-    const menuButton = card.querySelector(".enrollment-menu-button");
+-    const menu = card.querySelector(".enrollment-menu");
+-    const withdrawButton = card.querySelector(".withdraw-menu-button");
+-
+-    menuButton.addEventListener("click", (event) => {
+-        event.stopPropagation();
+-
+-        document
+-            .querySelectorAll(".enrollment-menu.open")
+-            .forEach(openMenu => {
+-                if (openMenu !== menu) {
+-                    openMenu.classList.remove("open");
+-                }
+-            });
+-
+-        menu.classList.toggle("open");
+-    });
+-
+-    withdrawButton.addEventListener("click", (event) => {
+-        event.stopPropagation();
+-
+-        menu.classList.remove("open");
+-
+-        const confirmed = confirm(
+-            "Are you sure you want to withdraw from this enrollment?"
+-        );
+-
+-        if (!confirmed) {
+-            return;
+-        }
+-
+-        onWithdraw(enrollment, card);
+-    });
+-
+-    return card;
+-}
+-
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/src/main.js
+-==========================================
+-import "./style.css";
+-
+-import { renderCourses } from "./pages/courses.js";
+-import { renderMyEnrollments } from "./pages/my-enrollments.js";
+-
+-const CURRENT_STUDENT_ID = 10012;
+-
+-const app = document.querySelector("#app");
+-
+-app.innerHTML = `
+-    <header class="navbar">
+-
+-        <div class="navbar-inner">
+-
+-            <a
+-                href="#courses"
+-                class="brand"
+-                id="brand-link"
+-            >
+-                <span class="brand-icon">🎓</span>
+-
+-                <span>
+-                    Learning Management System
+-                </span>
+-            </a>
+-
+-            <nav class="navigation">
+-
+-                <a
+-                    href="#courses"
+-                    class="nav-link active"
+-                    data-page="courses"
+-                >
+-                    Courses
+-                </a>
+-
+-                <a
+-                    href="#enrollments"
+-                    class="nav-link"
+-                    data-page="enrollments"
+-                >
+-                    My Dashboard
+-                </a>
+-
+-            </nav>
+-
+-        </div>
+-
+-    </header>
+-
+-    <main id="page-content"></main>
+-
+-    <div
+-        id="notification-container"
+-        class="notification-container"
+-    ></div>
+-
+-    <footer class="footer">
+-
+-        <p>
+-            Learning Management System
+-        </p>
+-
+-    </footer>
+-`;
+-
+-const pageContent =
+-    document.querySelector("#page-content");
+-
+-const navLinks =
+-    document.querySelectorAll(".nav-link");
+-
+-function updateNavigation(page) {
+-
+-    navLinks.forEach(link => {
+-
+-        link.classList.toggle(
+-            "active",
+-            link.dataset.page === page
+-        );
+-
+-    });
+-}
+-
+-async function navigate() {
+-
+-    const hash =
+-        window.location.hash || "#courses";
+-
+-    if (hash === "#enrollments") {
+-
+-        updateNavigation("enrollments");
+-
+-        await renderMyEnrollments(
+-            pageContent,
+-            CURRENT_STUDENT_ID
+-        );
+-
+-        return;
+-    }
+-
+-    updateNavigation("courses");
+-
+-    await renderCourses(
+-        pageContent,
+-        CURRENT_STUDENT_ID
+-    );
+-}
+-
+-window.addEventListener(
+-    "hashchange",
+-    navigate
+-);
+-
+-
+-window.showNotification =
+-    function showNotification(
+-        message,
+-        type = "success"
+-    ) {
+-
+-        const container =
+-            document.querySelector(
+-                "#notification-container"
+-            );
+-
+-        const notification =
+-            document.createElement("div");
+-
+-        notification.className =
+-            `notification ${type}`;
+-
+-        notification.textContent =
+-            message;
+-
+-        container.appendChild(notification);
+-
+-        setTimeout(() => {
+-
+-            notification.remove();
+-
+-        }, 4000);
+-    };
+-navigate();
+-
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/src/pages/courses.js
+-==========================================
+-import { getCourseOfferings, enrollStudent } from "../api/api.js";
+-import { createCourseCard } from "../components/course-card.js";
+-
+-export async function renderCourses(container, studentId) {
+-
+-    container.innerHTML = `
+-        <section class="page-section">
+-            <div class="section-heading">
+-                <div>
+-                    <p class="eyebrow">COURSE CATALOG</p>
+-                    <h1>Available Courses</h1>
+-                    <p>
+-                        Explore available course offerings and enroll.
+-                    </p>
+-                </div>
+-            </div>
+-
+-            <div id="courses-status" class="status-area">
+-                Loading courses...
+-            </div>
+-
+-            <div
+-                id="courses-grid"
+-                class="course-grid"
+-            ></div>
+-        </section>
+-    `;
+-
+-    const status = container.querySelector("#courses-status");
+-    const grid = container.querySelector("#courses-grid");
+-
+-    try {
+-        const courses = await getCourseOfferings();
+-
+-        status.remove();
+-
+-        if (!courses || courses.length === 0) {
+-            grid.innerHTML = `
+-                <div class="empty-state">
+-                    <h3>No courses available</h3>
+-                    <p>
+-                        There are currently no course offerings.
+-                    </p>
+-                </div>
+-            `;
+-
+-            return;
+-        }
+-
+-        courses.forEach(course => {
+-            const card = createCourseCard(
+-                course,
+-                async (selectedCourse, button) => {
+-
+-                    button.disabled = true;
+-                    button.textContent = "Enrolling...";
+-
+-                    try {
+-                        await enrollStudent(
+-                            studentId,
+-                            selectedCourse.courseOfferingId
+-                        );
+-
+-                        showNotification(
+-                            "Enrollment requested successfully.",
+-                            "success"
+-                        );
+-
+-                        button.textContent = "Enrolled";
+-                    }
+-                    catch (error) {
+-                        button.disabled = false;
+-                        button.textContent = "Enroll";
+-
+-                        showNotification(
+-                            error.message,
+-                            "error"
+-                        );
+-                    }
+-                }
+-            );
+-
+-            grid.appendChild(card);
+-        });
+-
+-    }
+-    catch (error) {
+-
+-        status.innerHTML = `
+-            <div class="error-state">
+-                <h3>Unable to load courses</h3>
+-
+-                <p>${error.message}</p>
+-
+-                <button
+-                    id="retry-courses"
+-                    class="secondary-button"
+-                >
+-                    Try Again
+-                </button>
+-            </div>
+-        `;
+-
+-        container
+-            .querySelector("#retry-courses")
+-            .addEventListener("click", () => {
+-                renderCourses(container, studentId);
+-            });
+-    }
+-}
+-
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/src/pages/my-enrollments.js
+-==========================================
+-import { getStudentEnrollments } from "../api/api.js";
+-import { createEnrollmentCard } from "../components/enrollment-card.js";
+-
+-export async function renderMyEnrollments(container, studentId) {
+-    container.innerHTML = `
+-        <section class="page-section">
+-            <div class="section-heading">
+-                <div>
+-                    <p class="eyebrow">STUDENT AREA</p>
+-
+-                    <h1>My Enrollments</h1>
+-
+-                    <p>
+-                        View your enrolled courses and manage them.
+-                    </p>
+-                </div>
+-            </div>
+-
+-            <div id="enrollments-status" class="status-area">
+-                Loading enrollments...
+-            </div>
+-
+-            <div id="enrollments-grid" class="enrollment-grid"></div>
+-        </section>
+-    `;
+-
+-    const status = container.querySelector("#enrollments-status");
+-    const grid = container.querySelector("#enrollments-grid");
+-
+-    try {
+-        const enrollments = await getStudentEnrollments(studentId);
+-
+-        status.remove();
+-
+-        const approvedEnrollments =
+-            (enrollments ?? []).filter(
+-                enrollment => enrollment.status === 1
+-            );
+-
+-        if (approvedEnrollments.length === 0) {
+-            grid.innerHTML = `
+-                <div class="empty-state">
+-                    <h3>No enrolled courses</h3>
+-
+-                    <p>
+-                        You do not have any approved enrollments yet.
+-                    </p>
+-                </div>
+-            `;
+-
+-            return;
+-        }
+-
+-        approvedEnrollments.forEach(enrollment => {
+-            const card = createEnrollmentCard(
+-                enrollment,
+-                async (selectedEnrollment, selectedCard) => {
+-                    showNotification(
+-                        "Withdrawal will be available soon.",
+-                        "error"
+-                    );
+-                }
+-            );
+-
+-            grid.appendChild(card);
+-        });
+-    }
+-    catch (error) {
+-        status.innerHTML = `
+-            <div class="error-state">
+-                <h3>Unable to load enrollments</h3>
+-
+-                <p>
+-                    ${error.message}
+-                </p>
+-
+-                <button
+-                    id="retry-enrollments"
+-                    class="secondary-button"
+-                >
+-                    Try Again
+-                </button>
+-            </div>
+-        `;
+-
+-        container
+-            .querySelector("#retry-enrollments")
+-            .addEventListener("click", () => {
+-                renderMyEnrollments(container, studentId);
+-            });
+-    }
+-}
+-
+-==========================================
+-FILE: frontend/LearningManagementSystem.Web/src/style.css
+-==========================================
+-* {
+-    box-sizing: border-box;
+-}
+-
 -:root {
--  --text: #6b6375;
--  --text-h: #08060d;
--  --bg: #fff;
--  --border: #e5e4e7;
--  --code-bg: #f4f3ec;
--  --accent: #aa3bff;
--  --accent-bg: rgba(170, 59, 255, 0.1);
--  --accent-border: rgba(170, 59, 255, 0.5);
--  --social-bg: rgba(244, 243, 236, 0.5);
--  --shadow:
--    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
--
--  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
--  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
--  --mono: ui-monospace, Consolas, monospace;
--
--  font: 18px/145% var(--sans);
--  letter-spacing: 0.18px;
--  color-scheme: light dark;
--  color: var(--text);
--  background: var(--bg);
--  font-synthesis: none;
--  text-rendering: optimizeLegibility;
--  -webkit-font-smoothing: antialiased;
--  -moz-osx-font-smoothing: grayscale;
--
--  @media (max-width: 1024px) {
--    font-size: 16px;
--  }
--}
--
--@media (prefers-color-scheme: dark) {
--  :root {
--    --text: #9ca3af;
--    --text-h: #f3f4f6;
--    --bg: #16171d;
--    --border: #2e303a;
--    --code-bg: #1f2028;
--    --accent: #c084fc;
--    --accent-bg: rgba(192, 132, 252, 0.15);
--    --accent-border: rgba(192, 132, 252, 0.5);
--    --social-bg: rgba(47, 48, 58, 0.5);
--    --shadow:
--      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
--  }
--
--  #social .button-icon {
--    filter: invert(1) brightness(2);
--  }
+-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+-    color: #0f172a;
+-    background: #f8fafc;
+-    font-synthesis: none;
+-    text-rendering: optimizeLegibility;
 -}
 -
 -body {
--  margin: 0;
+-    margin: 0;
+-    min-width: 320px;
+-    min-height: 100vh;
+-    background: #f8fafc;
 -}
 -
--h1,
--h2 {
--  font-family: var(--heading);
--  font-weight: 500;
--  color: var(--text-h);
+-button,
+-a {
+-    font: inherit;
 -}
 -
--h1 {
--  font-size: 56px;
--  letter-spacing: -1.68px;
--  margin: 32px 0;
--  @media (max-width: 1024px) {
--    font-size: 36px;
--    margin: 20px 0;
--  }
--}
--h2 {
--  font-size: 24px;
--  line-height: 118%;
--  letter-spacing: -0.24px;
--  margin: 0 0 8px;
--  @media (max-width: 1024px) {
--    font-size: 20px;
--  }
--}
--p {
--  margin: 0;
+-button {
+-    cursor: pointer;
 -}
 -
--code,
--.counter {
--  font-family: var(--mono);
--  display: inline-flex;
--  border-radius: 4px;
--  color: var(--text-h);
--}
--
--code {
--  font-size: 15px;
--  line-height: 135%;
--  padding: 4px 8px;
--  background: var(--code-bg);
--}
--
--.counter {
--  font-size: 16px;
--  padding: 5px 10px;
--  border-radius: 5px;
--  color: var(--accent);
--  background: var(--accent-bg);
--  border: 2px solid transparent;
--  transition: border-color 0.3s;
--  margin-bottom: 24px;
--
--  &:hover {
--    border-color: var(--accent-border);
--  }
--  &:focus-visible {
--    outline: 2px solid var(--accent);
--    outline-offset: 2px;
--  }
--}
--
--.hero {
--  position: relative;
--
--  .base,
--  .framework,
--  .vite {
--    inset-inline: 0;
--    margin: 0 auto;
--  }
--
--  .base {
--    width: 170px;
--    position: relative;
--    z-index: 0;
--  }
--
--  .framework,
--  .vite {
--    position: absolute;
--  }
--
--  .framework {
--    z-index: 1;
--    top: 34px;
--    height: 28px;
--    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
--      scale(1.4);
--  }
--
--  .vite {
--    z-index: 0;
--    top: 107px;
--    height: 26px;
--    width: auto;
--    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
--      scale(0.8);
--  }
--}
--
--#app {
--  width: 1126px;
--  max-width: 100%;
--  margin: 0 auto;
--  text-align: center;
--  border-inline: 1px solid var(--border);
--  min-height: 100svh;
--  display: flex;
--  flex-direction: column;
--  box-sizing: border-box;
--}
--
--#center {
--  display: flex;
--  flex-direction: column;
--  gap: 25px;
--  place-content: center;
--  place-items: center;
--  flex-grow: 1;
--
--  @media (max-width: 1024px) {
--    padding: 32px 20px 24px;
--    gap: 18px;
--  }
--}
--
--#next-steps {
--  display: flex;
--  border-top: 1px solid var(--border);
--  text-align: left;
--
--  & > div {
--    flex: 1 1 0;
--    padding: 32px;
--    @media (max-width: 1024px) {
--      padding: 24px 20px;
+-    button:disabled {
+-        cursor: not-allowed;
 -    }
--  }
 -
--  .icon {
--    margin-bottom: 16px;
--    width: 22px;
--    height: 22px;
--  }
+-/* =========================
+-   NAVBAR
+-========================= */
 -
--  @media (max-width: 1024px) {
--    flex-direction: column;
--    text-align: center;
--  }
+-.navbar {
+-    position: sticky;
+-    top: 0;
+-    z-index: 100;
+-    background: rgba(255, 255, 255, 0.94);
+-    backdrop-filter: blur(12px);
+-    border-bottom: 1px solid #e2e8f0;
 -}
 -
--#docs {
--  border-right: 1px solid var(--border);
--
--  @media (max-width: 1024px) {
--    border-right: none;
--    border-bottom: 1px solid var(--border);
--  }
--}
--
--#next-steps ul {
--  list-style: none;
--  padding: 0;
--  display: flex;
--  gap: 8px;
--  margin: 32px 0 0;
--
--  .logo {
--    height: 18px;
--  }
--
--  a {
--    color: var(--text-h);
--    font-size: 16px;
--    border-radius: 6px;
--    background: var(--social-bg);
+-.navbar-inner {
+-    width: min(1200px, calc(100% - 40px));
+-    margin: 0 auto;
+-    min-height: 72px;
 -    display: flex;
--    padding: 6px 12px;
+-    align-items: center;
+-    justify-content: space-between;
+-    gap: 30px;
+-}
+-
+-.brand {
+-    display: flex;
+-    align-items: center;
+-    gap: 10px;
+-    color: #0f172a;
+-    font-size: 18px;
+-    font-weight: 700;
+-    text-decoration: none;
+-    white-space: nowrap;
+-}
+-
+-.brand-icon {
+-    font-size: 25px;
+-}
+-
+-.navigation {
+-    display: flex;
 -    align-items: center;
 -    gap: 8px;
+-}
+-
+-.nav-link {
+-    position: relative;
+-    padding: 10px 14px;
+-    color: #64748b;
+-    font-size: 14px;
+-    font-weight: 600;
 -    text-decoration: none;
--    transition: box-shadow 0.3s;
+-    border-radius: 8px;
+-    transition: color 0.2s, background 0.2s;
+-}
 -
--    &:hover {
--      box-shadow: var(--shadow);
+-    .nav-link:hover {
+-        color: #0f172a;
+-        background: #f1f5f9;
 -    }
--    .button-icon {
--      height: 18px;
--      width: 18px;
--    }
--  }
 -
--  @media (max-width: 1024px) {
--    margin-top: 20px;
--    flex-wrap: wrap;
+-    .nav-link.active {
+-        color: #2563eb;
+-        background: #eff6ff;
+-    }
+-
+-/* =========================
+-   MAIN
+-========================= */
+-
+-#page-content {
+-    min-height: calc(100vh - 140px);
+-}
+-
+-.page-section {
+-    width: min(1200px, calc(100% - 40px));
+-    margin: 0 auto;
+-    padding: 60px 0;
+-}
+-
+-.section-heading {
+-    margin-bottom: 40px;
+-}
+-
+-.eyebrow {
+-    margin: 0 0 8px;
+-    color: #2563eb;
+-    font-size: 12px;
+-    font-weight: 800;
+-    letter-spacing: 0.12em;
+-}
+-
+-.section-heading h1 {
+-    margin: 0 0 10px;
+-    font-size: clamp(32px, 5vw, 46px);
+-    line-height: 1.1;
+-    letter-spacing: -0.03em;
+-}
+-
+-.section-heading p {
+-    margin: 0;
+-    color: #64748b;
+-    font-size: 16px;
+-}
+-
+-/* =========================
+-   COURSE GRID
+-========================= */
+-
+-.course-grid {
+-    display: grid;
+-    grid-template-columns: repeat(3, minmax(0, 1fr));
+-    gap: 24px;
+-}
+-
+-/* =========================
+-   COURSE CARD
+-========================= */
+-
+-.course-card {
+-    display: flex;
+-    flex-direction: column;
+-    padding: 24px;
+-    background: #ffffff;
+-    border: 1px solid #e2e8f0;
+-    border-radius: 16px;
+-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+-}
+-
+-    .course-card:hover {
+-        transform: translateY(-3px);
+-        border-color: #cbd5e1;
+-        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+-    }
+-
+-.course-card-header {
+-    display: flex;
+-    justify-content: space-between;
+-    gap: 12px;
+-    margin-bottom: 18px;
+-}
+-
+-.course-department,
+-.enrollment-department {
+-    color: #2563eb;
+-    font-size: 12px;
+-    font-weight: 700;
+-    text-transform: uppercase;
+-    letter-spacing: 0.05em;
+-}
+-
+-.course-year {
+-    color: #64748b;
+-    font-size: 12px;
+-    font-weight: 600;
+-}
+-
+-.course-card h3 {
+-    margin: 0 0 24px;
+-    font-size: 21px;
+-    line-height: 1.3;
+-}
+-
+-.course-info {
+-    display: grid;
+-    grid-template-columns: 1fr 1fr;
+-    gap: 16px;
+-    padding: 16px 0;
+-    border-top: 1px solid #f1f5f9;
+-    border-bottom: 1px solid #f1f5f9;
+-}
+-
+-    .course-info > div,
+-    .enrollment-details > div {
+-        display: flex;
+-        flex-direction: column;
+-        gap: 5px;
+-    }
+-
+-.label {
+-    color: #94a3b8;
+-    font-size: 11px;
+-    font-weight: 700;
+-    text-transform: uppercase;
+-    letter-spacing: 0.06em;
+-}
+-
+-/* =========================
+-   CAPACITY
+-========================= */
+-
+-.capacity {
+-    margin: 20px 0;
+-}
+-
+-.capacity-header {
+-    display: flex;
+-    justify-content: space-between;
+-    margin-bottom: 8px;
+-    color: #475569;
+-    font-size: 13px;
+-    font-weight: 600;
+-}
+-
+-.capacity-bar {
+-    height: 7px;
+-    overflow: hidden;
+-    background: #e2e8f0;
+-    border-radius: 999px;
+-}
+-
+-.capacity-progress {
+-    height: 100%;
+-    background: #2563eb;
+-    border-radius: inherit;
+-    transition: width 0.3s ease;
+-}
+-
+-/* =========================
+-   BUTTONS
+-========================= */
+-
+-.enroll-button,
+-.withdraw-button {
+-    width: 100%;
+-    padding: 12px 16px;
+-    border: 0;
+-    border-radius: 9px;
+-    color: white;
+-    background: #2563eb;
+-    font-weight: 700;
+-    transition: background 0.2s, transform 0.1s;
+-}
+-
+-    .enroll-button:hover:not(:disabled),
+-    .withdraw-button:hover:not(:disabled) {
+-        background: #1d4ed8;
+-    }
+-
+-    .enroll-button:active:not(:disabled),
+-    .withdraw-button:active:not(:disabled) {
+-        transform: scale(0.98);
+-    }
+-
+-    .enroll-button:disabled {
+-        background: #cbd5e1;
+-        color: #64748b;
+-    }
+-
+-.secondary-button {
+-    padding: 10px 16px;
+-    border: 1px solid #cbd5e1;
+-    border-radius: 8px;
+-    color: #0f172a;
+-    background: white;
+-    font-weight: 600;
+-}
+-
+-    .secondary-button:hover {
+-        background: #f8fafc;
+-    }
+-
+-/* =========================
+-   ENROLLMENTS
+-========================= */
+-
+-.enrollment-grid {
+-    display: grid;
+-    grid-template-columns: repeat(3, minmax(0, 1fr));
+-    gap: 20px;
+-}
+-
+-.enrollment-card {
+-    padding: 24px;
+-    background: white;
+-    border: 1px solid #e2e8f0;
+-    border-radius: 16px;
+-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+-}
+-
+-.enrollment-card-top {
+-    display: flex;
+-    justify-content: space-between;
+-    gap: 20px;
+-    margin-bottom: 22px;
+-}
+-
+-.enrollment-card h3 {
+-    margin: 7px 0 0;
+-    font-size: 20px;
+-}
+-
+-.enrollment-details {
+-    display: grid;
+-    grid-template-columns: 1fr 1fr;
+-    gap: 20px;
+-    padding: 16px 0;
+-    margin-bottom: 18px;
+-    border-top: 1px solid #f1f5f9;
+-    border-bottom: 1px solid #f1f5f9;
+-}
+-
+-/* =========================
+-   STATUS BADGES
+-========================= */
+-
+-.status-badge {
+-    display: inline-flex;
+-    align-items: center;
+-    height: fit-content;
+-    padding: 6px 10px;
+-    border-radius: 999px;
+-    font-size: 11px;
+-    font-weight: 800;
+-    white-space: nowrap;
+-}
+-
+-.status-requested {
+-    color: #92400e;
+-    background: #fef3c7;
+-}
+-
+-.status-approved {
+-    color: #166534;
+-    background: #dcfce7;
+-}
+-
+-.status-rejected {
+-    color: #991b1b;
+-    background: #fee2e2;
+-}
+-
+-.status-withdrawn {
+-    color: #475569;
+-    background: #e2e8f0;
+-}
+-
+-.status-unknown {
+-    color: #475569;
+-    background: #f1f5f9;
+-}
+-
+-/* =========================
+-   STATES
+-========================= */
+-
+-.status-area {
+-    color: #64748b;
+-    padding: 30px 0;
+-    text-align: center;
+-}
+-
+-.error-state,
+-.empty-state {
+-    padding: 50px 30px;
+-    text-align: center;
+-    background: white;
+-    border: 1px solid #e2e8f0;
+-    border-radius: 16px;
+-}
+-
+-    .error-state h3,
+-    .empty-state h3 {
+-        margin: 0 0 8px;
+-        font-size: 20px;
+-    }
+-
+-    .error-state p,
+-    .empty-state p {
+-        margin: 0 0 20px;
+-        color: #64748b;
+-    }
+-
+-/* =========================
+-   NOTIFICATIONS
+-========================= */
+-
+-.notification-container {
+-    position: fixed;
+-    right: 24px;
+-    bottom: 24px;
+-    z-index: 200;
+-    display: flex;
+-    flex-direction: column;
+-    gap: 10px;
+-    width: min(380px, calc(100% - 40px));
+-}
+-
+-.notification {
+-    padding: 14px 16px;
+-    background: white;
+-    border: 1px solid #e2e8f0;
+-    border-radius: 10px;
+-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+-    font-size: 14px;
+-    font-weight: 600;
+-}
+-
+-    .notification.success {
+-        border-left: 4px solid #16a34a;
+-    }
+-
+-    .notification.error {
+-        border-left: 4px solid #dc2626;
+-    }
+-
+-/* =========================
+-   FOOTER
+-========================= */
+-
+-.footer {
+-    padding: 24px 20px;
+-    border-top: 1px solid #e2e8f0;
+-    color: #94a3b8;
+-    text-align: center;
+-    font-size: 13px;
+-}
+-
+-    .footer p {
+-        margin: 0;
+-    }
+-
+-/* =========================
+-   RESPONSIVE
+-========================= */
+-
+-@media (max-width: 950px) {
+-
+-    .course-grid {
+-        grid-template-columns: repeat(2, minmax(0, 1fr));
+-    }
+-}
+-
+-@media (max-width: 700px) {
+-
+-    .navbar-inner {
+-        width: min(100% - 24px, 1200px);
+-        min-height: 64px;
+-        flex-direction: column;
+-        justify-content: center;
+-        gap: 8px;
+-        padding: 10px 0;
+-    }
+-
+-    .brand {
+-        font-size: 16px;
+-    }
+-
+-    .navigation {
+-        width: 100%;
+-        justify-content: center;
+-    }
+-
+-    .nav-link {
+-        flex: 1;
+-        text-align: center;
+-    }
+-
+-    .page-section {
+-        width: min(100% - 24px, 1200px);
+-        padding: 40px 0;
+-    }
+-
+-    .course-grid,
+-    .enrollment-grid {
+-        grid-template-columns: 1fr;
+-    }
+-
+-    .section-heading {
+-        margin-bottom: 28px;
+-    }
+-
+-    .enrollment-card-top {
+-        flex-direction: column;
+-    }
+-}
+-
+-@media (max-width: 420px) {
+-
+-    .course-card,
+-    .enrollment-card {
+-        padding: 18px;
+-    }
+-
+-        .course-card h3 {
+-            font-size: 19px;
+-        }
+-}
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-.enrollment-menu-wrapper {
+-    position: relative;
+-}
+-
+-.enrollment-menu-button {
+-    width: 36px;
+-    height: 36px;
+-    border: none;
+-    background: transparent;
+-    border-radius: 8px;
+-    font-size: 24px;
+-    line-height: 1;
+-    cursor: pointer;
+-    color: #64748b;
+-    display: flex;
+-    align-items: center;
 -    justify-content: center;
--
--    li {
--      flex: 1 1 calc(50% - 8px);
--    }
--
--    a {
--      width: 100%;
--      justify-content: center;
--      box-sizing: border-box;
--    }
--  }
 -}
 -
--#spacer {
--  height: 88px;
--  border-top: 1px solid var(--border);
--  @media (max-width: 1024px) {
--    height: 48px;
--  }
--}
+-    .enrollment-menu-button:hover {
+-        background: #f1f5f9;
+-        color: #0f172a;
+-    }
 -
--.ticks {
--  position: relative;
--  width: 100%;
--
--  &::before,
--  &::after {
--    content: '';
+-.enrollment-menu {
 -    position: absolute;
--    top: -4.5px;
--    border: 5px solid transparent;
--  }
--
--  &::before {
--    left: 0;
--    border-left-color: var(--border);
--  }
--  &::after {
+-    top: 42px;
 -    right: 0;
--    border-right-color: var(--border);
--  }
+-    min-width: 150px;
+-    padding: 6px;
+-    background: white;
+-    border: 1px solid #e2e8f0;
+-    border-radius: 10px;
+-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+-    display: none;
+-    z-index: 10;
 -}
+-
+-    .enrollment-menu.open {
+-        display: block;
+-    }
+-
+-.withdraw-menu-button {
+-    width: 100%;
+-    padding: 10px 12px;
+-    border: none;
+-    border-radius: 7px;
+-    background: transparent;
+-    color: #dc2626;
+-    text-align: left;
+-    font-size: 14px;
+-    font-weight: 600;
+-    cursor: pointer;
+-}
+-
+-    .withdraw-menu-button:hover {
+-        background: #fef2f2;
+-    }
+-
+diff --git a/tree_output.txt b/tree_output.txt
+index 27e38db..0e43831 100755
+--- a/tree_output.txt
++++ b/tree_output.txt
+@@ -1,24 +1,81 @@
+-.
++/home/mahmoud/projects/LearningManagementSystem
+ ├── Directory.Build.props
+ ├── LearningManagementSystem.sln
+ ├── frontend
+-│   └── LearningManagementSystem.Web
+-│       ├── index.html
+-│       ├── package-lock.json
+-│       ├── package.json
+-│       ├── public
+-│       └── src
+-│           ├── api
+-│           │   └── api.js
+-│           ├── assets
++│   ├── frontend-backup
++│   │   ├── index.html
++│   │   ├── main.js
++│   │   ├── package-lock.json
++│   │   ├── package.json
++│   │   ├── public
++│   │   └── src
++│   │       ├── api
++│   │       │   └── courses-api.js
++│   │       ├── assets
++│   │       │   ├── instructors photots
++│   │       │   └── logos
++│   │       ├── components
++│   │       │   ├── course-card.js
++│   │       │   └── courses.js
++│   │       ├── pages
++│   │       └── styles
++│   │           ├── abstracts
++│   │           │   ├── _breakpoints.scss
++│   │           │   ├── _colors.scss
++│   │           │   ├── _dimensions.scss
++│   │           │   ├── _mixins.scss
++│   │           │   ├── _spacing.scss
++│   │           │   └── _typography.scss
++│   │           ├── base
++│   │           │   ├── _global.scss
++│   │           │   └── _reset.scss
++│   │           ├── components
++│   │           │   └── _course-card.scss
++│   │           ├── layouts
++│   │           │   ├── _app-header.scss
++│   │           │   ├── _app-layout.scss
++│   │           │   ├── _main-content.scss
++│   │           │   └── _sidebar.scss
++│   │           ├── main.css
++│   │           ├── main.scss
++│   │           └── pages
++│   │               └── _courses.scss
++│   ├── index.html
++│   ├── main.js
++│   ├── package-lock.json
++│   ├── package.json
++│   ├── public
++│   └── src
++│       ├── api
++│       │   └── courses-api.js
++│       ├── assets
++│       │   ├── instructors photots
++│       │   └── logos
++│       ├── components
++│       │   ├── course-card.js
++│       │   └── courses.js
++│       └── styles
++│           ├── abstracts
++│           │   ├── _breakpoints.scss
++│           │   ├── _colors.scss
++│           │   ├── _dimensions.scss
++│           │   ├── _mixins.scss
++│           │   ├── _spacing.scss
++│           │   └── _typography.scss
++│           ├── base
++│           │   ├── _global.scss
++│           │   └── _reset.scss
+ │           ├── components
+-│           │   ├── course-card.js
+-│           │   └── enrollment-card.js
+-│           ├── main.js
+-│           ├── pages
+-│           │   ├── courses.js
+-│           │   └── my-enrollments.js
+-│           └── style.css
++│           │   └── _course-card.scss
++│           ├── layouts
++│           │   ├── _app-header.scss
++│           │   ├── _app-layout.scss
++│           │   ├── _main-content.scss
++│           │   └── _sidebar.scss
++│           ├── main.css
++│           ├── main.scss
++│           └── pages
++│               └── _courses.scss
+ ├── src
+ │   ├── Api
+ │   │   ├── Controllers
+@@ -100,7 +157,6 @@
+ │   │   │   │       ├── EnrollmentEligibilityService.cs
+ │   │   │   │       ├── IEnrollmentUniquenessChecker.cs
+ │   │   │   │       └── WithdrawalPolicyService.cs
+-│   │   │   ├── Contracts
+ │   │   │   ├── Domain
+ │   │   │   │   ├── Aggregates
+ │   │   │   │   │   └── Enrollment.cs
+@@ -115,14 +171,11 @@
+ │   │   │   │   ├── LearningManagementSystem.Modules.Enrollment.Domain.csproj
+ │   │   │   │   └── ValueObjects
+ │   │   │   │       └── EnrollmentId.cs
+-│   │   │   ├── Infrastructure
+-│   │   │   │   ├── DependencyInjection.cs
+-│   │   │   │   ├── EnrollmentUniquenessChecker.cs
+-│   │   │   │   ├── LearningManagementSystem.Modules.Enrollment.Infrastructure.csproj
+-│   │   │   │   ├── Persistence
+-│   │   │   │   │   └── Queries
+-│   │   │   │   └── SqlEnrollmentRepository.cs
+-│   │   │   └── Tests
++│   │   │   └── Infrastructure
++│   │   │       ├── DependencyInjection.cs
++│   │   │       ├── EnrollmentUniquenessChecker.cs
++│   │   │       ├── LearningManagementSystem.Modules.Enrollment.Infrastructure.csproj
++│   │   │       └── SqlEnrollmentRepository.cs
+ │   │   ├── Payment
+ │   │   │   ├── Application
+ │   │   │   │   ├── DependencyInjection.cs
+@@ -156,7 +209,6 @@
+ │   │       │   ├── Enums
+ │   │       │   │   └── StudentStatus.cs
+ │   │       │   ├── LearningManagementSystem.Modules.Student.Domain.csproj
+-│   │       │   ├── Repositories
+ │   │       │   └── ValueObjects
+ │   │       │       ├── Email.cs
+ │   │       │       └── Name.cs
+@@ -178,36 +230,22 @@
+ │       │   ├── OperationResult.cs
+ │       │   └── OperationStatus.cs
+ │       ├── ValidationBehavior.cs
+-│       ├── ValueObjects
+-│       │   ├── CourseId.cs
+-│       │   ├── CourseOfferingId.cs
+-│       │   ├── Department.cs
+-│       │   ├── Money.cs
+-│       │   ├── StudentId.cs
+-│       │   └── TermId.cs
+-│       └── enums
+-├── tests
+-│   ├── Api.IntegrationTests
+-│   ├── Architecture.Tests
+-│   │   ├── LearningManagementSystem.Architecture.Tests.csproj
+-│   │   ├── SharedKernelTests.cs
+-│   │   └── UnitTest1.cs
+-│   └── Modules
+-│       ├── CourseOffering
+-│       │   ├── Application.Tests
+-│       │   └── Domain.Tests
+-│       ├── Enrollment
+-│       │   ├── Application.Tests
+-│       │   ├── Domain.Tests
+-│       │   │   ├── EnrollmentTests.cs
+-│       │   │   └── LearningManagementSystem.Modules.Enrollment.Domain.Tests.csproj
+-│       │   └── Infrastructure.IntegrationTests
+-│       ├── Payment
+-│       │   ├── Application.Tests
+-│       │   └── Domain.Tests
+-│       └── Student
+-│           ├── Application.Tests
+-│           └── Domain.Tests
+-└── vim.cs
++│       └── ValueObjects
++│           ├── CourseId.cs
++│           ├── CourseOfferingId.cs
++│           ├── Department.cs
++│           ├── Money.cs
++│           ├── StudentId.cs
++│           └── TermId.cs
++└── tests
++    ├── Architecture.Tests
++    │   ├── LearningManagementSystem.Architecture.Tests.csproj
++    │   ├── SharedKernelTests.cs
++    │   └── UnitTest1.cs
++    └── Modules
++        └── Enrollment
++            └── Domain.Tests
++                ├── EnrollmentTests.cs
++                └── LearningManagementSystem.Modules.Enrollment.Domain.Tests.csproj
+ 
+-86 directories, 124 files
++90 directories, 159 files

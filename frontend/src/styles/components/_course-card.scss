@@ -1,6 +1,7 @@
 .course-card{
     overflow: hidden;
     min-height: 500px;
+    height: 100%;
     border-radius: 8px;
 
     display: flex;
@@ -11,11 +12,29 @@
     box-shadow: 15px 15px 30px #bebebe,
     -15px -15px 30px #ffffff;
     
-    position: relative;
+    transition: .3s;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+    }    
     
     &__thumbnail{
+        position: relative;
+        flex-shrink: 0;
         width: 100%;
-        height: 150px;
+        // height: 162px;
+    }
+    
+    &__academic-year{
+        position: absolute;
+        background: #edf1f6;
+        bottom: -55px;
+        left: 16px;
+        padding: 4px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 20px;
     }
     
     &__body{
@@ -23,20 +42,9 @@
         display: flex;
         flex-direction: column;
         gap: 16px;
-        flex-grow: 1;
+        flex: 1;
     }
-    
-    &__academic-year{
-        background: #edf1f6;
-        top: 0px;
-        left: 25px;
-        padding: 4px;
-        border-radius: 4px;
-        font-weight: 600;
-        transform: translatey(170px);
-        position: absolute;
-    }
-    
+
     &__title{
         color: black;
     }
@@ -44,6 +52,7 @@
     &__description{
         height: auto;
     }
+    
     &__instructor{
         display: flex;
         align-items: center;
@@ -60,6 +69,7 @@
         width: 3rem;
         height: 3.1rem;
         border-radius: 50%;
+        flex-shrink: 0;
     }
     
     
@@ -81,6 +91,11 @@
             fill: var(--blue-900);
             transform: translateX(5px) rotate(-45deg); 
             transition: .4s;
+        }
+ 
+        &:focus-visible {
+            outline: 3px solid var(--blue-600);
+            outline-offset: 3px;
         }
     }
     

@@ -3,7 +3,7 @@ import "./src/styles/main.scss";
 const openSidebarBtn = document.getElementById("open-sidebar-btn");
 const closeSidebarBtn = document.getElementById("close-sidebar-btn");
 
-const sidebar = document.querySelector(".sidebar");
+const sidebar = document.querySelector(".app-sidebar");
 const appHeader = document.querySelector(".app-header");
 const mainContent = document.querySelector(".main-content");
 

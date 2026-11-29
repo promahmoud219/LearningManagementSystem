@@ -1,14 +1,13 @@
-@use "./../abstracts/colors" as *;
-
 .app-header{
-    height: 80px;
+    height: 64px;
     padding: 16px 24px;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    box-shadow: 0px 0px 50px 0px #5d6e8f36;
+    box-shadow: 0 0 30px rgba(93, 110, 143, 0.12);
+    position: relative;
 
     #open-sidebar-btn svg{
         width: 24px;
@@ -17,7 +16,6 @@
     }
     
     #profile-menu svg{
-        font-size: 2px;
         width: 44px;
         height: 40px;
         fill: #5d6e8f8c;

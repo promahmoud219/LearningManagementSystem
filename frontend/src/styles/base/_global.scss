@@ -2,11 +2,15 @@
 
 html {
     font-family: "Inter", sans-serif, monospace;
+    scroll-behavior: smooth;
 }
 
 body{
-    background: var(--color-grey-200);
+    margin: 0;
+    min-width: 320px;
     min-height: 100vh;
+
+    background: var(--color-grey-200);
 }
 
 
