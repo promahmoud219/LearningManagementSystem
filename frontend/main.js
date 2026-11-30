@@ -1,6 +1,8 @@
 import "./src/styles/main.scss";
 
 import { getCourses } from "./src/api/courses-api";
+import { createCourseCard } from "./src/components/course-card";
+
 
 const openSidebarBtn = document.getElementById("open-sidebar-btn");
 const closeSidebarBtn = document.getElementById("close-sidebar-btn");
@@ -23,15 +25,3 @@ openSidebarBtn.addEventListener("click", () => {
     
 })
 
-
-async function initializeCourses() {
-    try {
-        const courses = await getCourses();
-
-        console.log(courses);
-    } catch (error) {
-        console.error("Failed to load courses:", error);
-    }
-}
-
-initializeCourses();
