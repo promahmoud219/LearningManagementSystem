@@ -1,5 +1,5 @@
 
-export function createCourseCard() {
+export function createCourseOfferingCard() {
 
     const card = document.createElement("article");
     card.classList.add("course-card");
@@ -55,7 +55,7 @@ export function createCourseCard() {
     const actionBtn = document.createElement("a");
     actionBtn.classList.add("course-card__action");
     actionBtn.href = "#";
-    
+
     const actionText = document.createElement("span");
     actionText.classList.add("course-card__action-text");
     actionText.textContent = "View Course";

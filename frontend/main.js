@@ -1,7 +1,6 @@
 import "./src/styles/main.scss";
 
 import { getCourses } from "./src/api/courses-api";
-import { createCourseCard } from "./src/components/course-card";
 
 
 const openSidebarBtn = document.getElementById("open-sidebar-btn");
