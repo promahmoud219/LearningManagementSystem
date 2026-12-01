@@ -51,6 +51,12 @@
         height: auto;
     }
     
+    &__instructor-and-price{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
     &__instructor{
         display: flex;
         align-items: center;
@@ -71,7 +77,23 @@
         flex-shrink: 0;
     }
     
-    
+    &__price {
+        display: flex;
+        align-items: baseline;
+        // gap: 0.35rem;
+    }
+
+    &__currency {
+        font-size: 0.8rem;
+        color: var(--blue-700);
+    }
+
+    &__value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--blue-800);
+    }
+
     &__action{
         display: flex;
         justify-content: center;
