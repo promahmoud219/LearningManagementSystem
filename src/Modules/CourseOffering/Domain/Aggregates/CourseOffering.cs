@@ -7,6 +7,7 @@ public sealed class CourseOffering : AggregateRoot
 {
     private CourseOffering(
         CourseOfferingId id,
+        string? thumbnailUrl,
         CourseId courseId,
         TermId termId,
         short studyYear,
@@ -19,6 +20,7 @@ public sealed class CourseOffering : AggregateRoot
             throw new ArgumentOutOfRangeException(nameof(capacity));
 
         Id = id;
+        ThumbnailUrl = thumbnailUrl;
         CourseId = courseId;
         TermId = termId;
         StudyYear = studyYear;
@@ -29,6 +31,7 @@ public sealed class CourseOffering : AggregateRoot
     }
 
     public CourseOfferingId Id { get; private set; }
+    public string? ThumbnailUrl { get; private set; }
     public CourseId CourseId { get; private set; }
     public TermId TermId { get; private set; }
     public short StudyYear { get; private set; }
@@ -37,27 +40,28 @@ public sealed class CourseOffering : AggregateRoot
     public int Capacity { get; private set; }
     public int CurrentEnrollmentCount { get; private set; }
 
-
     public static CourseOffering Create(
         CourseOfferingId id,
+        string? thumbnailUrl,
         CourseId courseId,
         TermId termId,
         short studyYear,
         Money price,
         Department department,
         int capacity)
-        => new(id, courseId, termId, studyYear, department, price, capacity, 0);
+        => new(id, thumbnailUrl, courseId, termId, studyYear, department, price, capacity, 0);
 
     public static CourseOffering Rehydrate(
         CourseOfferingId id,
+        string? thumbnailUrl,
         CourseId courseId,
         TermId termId,
         short studyYear,
-        Department department,
         Money price,
+        Department department,
         int capacity,
         int currentEnrollmentCount)
-        => new(id, courseId, termId, studyYear, department, price, capacity,
+        => new(id, thumbnailUrl, courseId, termId, studyYear, department, price, capacity,
             currentEnrollmentCount);
 
 

@@ -2,13 +2,15 @@ namespace LearningManagementSystem.Modules.CourseOffering.Application.Queries.Ge
 
 public sealed record CourseOfferingListItem(
     int CourseOfferingId,
+    string? CourseOfferingName,
     int CourseId,
     string CourseName,
     int DepartmentId,
-    string DepartmentName,
+    string DepartmentName, 
     byte TermId,
     short StudyYear,
     decimal Price,
     int Capacity,
     int CurrentEnrollmentCount,
-    string InstructorName);
+    string InstructorName
+);
