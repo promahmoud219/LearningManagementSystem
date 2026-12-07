@@ -1,7 +1,81 @@
-.
+/home/mahmoud/projects/LearningManagementSystem
 ├── Directory.Build.props
 ├── LearningManagementSystem.sln
-├── README.md
+├── frontend
+│   ├── frontend-backup
+│   │   ├── index.html
+│   │   ├── main.js
+│   │   ├── package-lock.json
+│   │   ├── package.json
+│   │   ├── public
+│   │   └── src
+│   │       ├── api
+│   │       │   └── courses-api.js
+│   │       ├── assets
+│   │       │   ├── instructors photots
+│   │       │   └── logos
+│   │       ├── components
+│   │       │   ├── course-card.js
+│   │       │   └── courses.js
+│   │       ├── pages
+│   │       └── styles
+│   │           ├── abstracts
+│   │           │   ├── _breakpoints.scss
+│   │           │   ├── _colors.scss
+│   │           │   ├── _dimensions.scss
+│   │           │   ├── _mixins.scss
+│   │           │   ├── _spacing.scss
+│   │           │   └── _typography.scss
+│   │           ├── base
+│   │           │   ├── _global.scss
+│   │           │   └── _reset.scss
+│   │           ├── components
+│   │           │   └── _course-card.scss
+│   │           ├── layouts
+│   │           │   ├── _app-header.scss
+│   │           │   ├── _app-layout.scss
+│   │           │   ├── _main-content.scss
+│   │           │   └── _sidebar.scss
+│   │           ├── main.css
+│   │           ├── main.scss
+│   │           └── pages
+│   │               └── _courses.scss
+│   ├── index.html
+│   ├── main.js
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── public
+│   └── src
+│       ├── api
+│       │   └── courses-api.js
+│       ├── assets
+│       │   ├── instructors photots
+│       │   └── logos
+│       ├── components
+│       │   ├── course-card.js
+│       │   └── courses.js
+│       └── styles
+│           ├── abstracts
+│           │   ├── _breakpoints.scss
+│           │   ├── _colors.scss
+│           │   ├── _dimensions.scss
+│           │   ├── _mixins.scss
+│           │   ├── _spacing.scss
+│           │   └── _typography.scss
+│           ├── base
+│           │   ├── _global.scss
+│           │   └── _reset.scss
+│           ├── components
+│           │   └── _course-card.scss
+│           ├── layouts
+│           │   ├── _app-header.scss
+│           │   ├── _app-layout.scss
+│           │   ├── _main-content.scss
+│           │   └── _sidebar.scss
+│           ├── main.css
+│           ├── main.scss
+│           └── pages
+│               └── _courses.scss
 ├── src
 │   ├── Api
 │   │   ├── Controllers
@@ -83,7 +157,6 @@
 │   │   │   │       ├── EnrollmentEligibilityService.cs
 │   │   │   │       ├── IEnrollmentUniquenessChecker.cs
 │   │   │   │       └── WithdrawalPolicyService.cs
-│   │   │   ├── Contracts
 │   │   │   ├── Domain
 │   │   │   │   ├── Aggregates
 │   │   │   │   │   └── Enrollment.cs
@@ -98,14 +171,11 @@
 │   │   │   │   ├── LearningManagementSystem.Modules.Enrollment.Domain.csproj
 │   │   │   │   └── ValueObjects
 │   │   │   │       └── EnrollmentId.cs
-│   │   │   ├── Infrastructure
-│   │   │   │   ├── DependencyInjection.cs
-│   │   │   │   ├── EnrollmentUniquenessChecker.cs
-│   │   │   │   ├── LearningManagementSystem.Modules.Enrollment.Infrastructure.csproj
-│   │   │   │   ├── Persistence
-│   │   │   │   │   └── Queries
-│   │   │   │   └── SqlEnrollmentRepository.cs
-│   │   │   └── Tests
+│   │   │   └── Infrastructure
+│   │   │       ├── DependencyInjection.cs
+│   │   │       ├── EnrollmentUniquenessChecker.cs
+│   │   │       ├── LearningManagementSystem.Modules.Enrollment.Infrastructure.csproj
+│   │   │       └── SqlEnrollmentRepository.cs
 │   │   ├── Payment
 │   │   │   ├── Application
 │   │   │   │   ├── DependencyInjection.cs
@@ -139,7 +209,6 @@
 │   │       │   ├── Enums
 │   │       │   │   └── StudentStatus.cs
 │   │       │   ├── LearningManagementSystem.Modules.Student.Domain.csproj
-│   │       │   ├── Repositories
 │   │       │   └── ValueObjects
 │   │       │       ├── Email.cs
 │   │       │       └── Name.cs
@@ -161,36 +230,22 @@
 │       │   ├── OperationResult.cs
 │       │   └── OperationStatus.cs
 │       ├── ValidationBehavior.cs
-│       ├── ValueObjects
-│       │   ├── CourseId.cs
-│       │   ├── CourseOfferingId.cs
-│       │   ├── Department.cs
-│       │   ├── Money.cs
-│       │   ├── StudentId.cs
-│       │   └── TermId.cs
-│       └── enums
-├── tests
-│   ├── Api.IntegrationTests
-│   ├── Architecture.Tests
-│   │   ├── LearningManagementSystem.Architecture.Tests.csproj
-│   │   ├── SharedKernelTests.cs
-│   │   └── UnitTest1.cs
-│   └── Modules
-│       ├── CourseOffering
-│       │   ├── Application.Tests
-│       │   └── Domain.Tests
-│       ├── Enrollment
-│       │   ├── Application.Tests
-│       │   ├── Domain.Tests
-│       │   │   ├── EnrollmentTests.cs
-│       │   │   └── LearningManagementSystem.Modules.Enrollment.Domain.Tests.csproj
-│       │   └── Infrastructure.IntegrationTests
-│       ├── Payment
-│       │   ├── Application.Tests
-│       │   └── Domain.Tests
-│       └── Student
-│           ├── Application.Tests
-│           └── Domain.Tests
-└── vim.cs
+│       └── ValueObjects
+│           ├── CourseId.cs
+│           ├── CourseOfferingId.cs
+│           ├── Department.cs
+│           ├── Money.cs
+│           ├── StudentId.cs
+│           └── TermId.cs
+└── tests
+    ├── Architecture.Tests
+    │   ├── LearningManagementSystem.Architecture.Tests.csproj
+    │   ├── SharedKernelTests.cs
+    │   └── UnitTest1.cs
+    └── Modules
+        └── Enrollment
+            └── Domain.Tests
+                ├── EnrollmentTests.cs
+                └── LearningManagementSystem.Modules.Enrollment.Domain.Tests.csproj
 
-78 directories, 115 files
+90 directories, 159 files

@@ -1,0 +1,141 @@
+.course-card{
+    overflow: hidden;
+    min-height: 500px;
+    height: 100%;
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #fdfdfd;
+    box-shadow: 15px 15px 30px #bebebe,
+    -15px -15px 30px #ffffff;
+    
+    transition: .3s;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+    }    
+    
+    &__thumbnail{
+        position: relative;
+        width: 100%;
+        flex: 0 0 150px;
+    }
+    
+    &__academic-year{
+        position: absolute;
+        background: #edf1f6;
+        padding: 4px;
+        bottom: -15px;
+        left: 16px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 20px;
+    }
+    
+    &__body{
+        padding: 32px 24px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex: 1;
+    }
+
+    &__title{
+        color: black;
+    }
+
+    &__description{
+        height: auto;
+    }
+    
+    &__instructor-and-price{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    &__instructor{
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: auto;
+    }
+    
+    &__instructor-name{
+        font-weight: normal;
+        font-size: 12px;
+        color: rgba(0, 0, 0, 0.89);
+    }
+    
+    &__instructor-avatar{
+        width: 3rem;
+        height: 3.1rem;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    
+    &__price {
+        display: flex;
+        align-items: baseline;
+        // gap: 0.35rem;
+    }
+
+    &__currency {
+        font-size: 0.8rem;
+        color: var(--blue-700);
+    }
+
+    &__value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--blue-800);
+    }
+
+    &__action{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+        padding: 8px 12px;
+        border-radius: 4px;
+        border: 1px solid var(--blue-900);
+        position: relative;
+        
+        svg{
+            width: 16px;
+            height: 16px;
+            fill: var(--blue-900);
+            transform: translateX(5px) rotate(-45deg); 
+            transition: .4s;
+        }
+ 
+        &:focus-visible {
+            outline: 3px solid var(--blue-600);
+            outline-offset: 3px;
+        }
+    }
+    
+    &__action:hover {
+        background: var(--blue-800);
+        
+        span{
+            color: white;
+        }
+        
+        svg{
+            fill: white;
+            transform: translateX(20px) rotate(0deg);
+        }
+
+    }
+
+    &__action-text{
+        color: var(--blue-900);
+        margin-right: 4px;
+    } 
+
+
+}
