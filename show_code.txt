@@ -1,1557 +1,1878 @@
 ==========================================
-FILE: frontend/LearningManagementSystem.Web/index.html
+FILE: ./CourseOffering/Application/DependencyInjection.cs
 ==========================================
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+using LearningManagementSystem.Modules.CourseOffering.Application.Services;
+using LearningManagementSystem.Modules.CourseOffering.Contracts;
+using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 
-    <meta name="description"
-          content="Learning Management System" />
+namespace LearningManagementSystem.Modules.CourseOffering.Application;
 
-    <title>Learning Management System</title>
-</head>
-
-<body>
-
-    <div id="app"></div>
-
-    <script type="module" src="/src/main.js"></script>
-
-</body>
-</html>
-
-==========================================
-FILE: frontend/LearningManagementSystem.Web/package-lock.json
-==========================================
+public static class DependencyInjection
 {
-  "name": "learningmanagementsystem-web",
-  "version": "0.0.0",
-  "lockfileVersion": 3,
-  "requires": true,
-  "packages": {
-    "": {
-      "name": "learningmanagementsystem-web",
-      "version": "0.0.0",
-      "devDependencies": {
-        "vite": "^8.3.0"
-      }
-    },
-    "node_modules/@oxc-project/types": {
-      "version": "0.150.0",
-      "dev": true,
-      "license": "MIT",
-      "funding": {
-        "url": "https://github.com/sponsors/oxc-project"
-      }
-    },
-    "node_modules/@rolldown/binding-linux-x64-gnu": {
-      "version": "1.2.9",
-      "cpu": [
-        "x64"
-      ],
-      "dev": true,
-      "license": "MIT",
-      "optional": true,
-      "os": [
-        "linux"
-      ],
-      "engines": {
-        "node": "^20.19.0 || >=22.12.0"
-      }
-    },
-    "node_modules/@rolldown/pluginutils": {
-      "version": "1.0.1",
-      "dev": true,
-      "license": "MIT"
-    },
-    "node_modules/fdir": {
-      "version": "6.5.0",
-      "resolved": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
-      "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
-      "dev": true,
-      "engines": {
-        "node": ">=12.0.0"
-      },
-      "peerDependencies": {
-        "picomatch": "^3 || ^4"
-      },
-      "peerDependenciesMeta": {
-        "picomatch": {
-          "optional": true
-        }
-      }
-    },
-    "node_modules/fsevents": {
-      "version": "2.3.3",
-      "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
-      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
-      "dev": true,
-      "hasInstallScript": true,
-      "optional": true,
-      "os": [
-        "darwin"
-      ],
-      "engines": {
-        "node": "^8.16.0 || ^10.6.0 || >=11.0.0"
-      }
-    },
-    "node_modules/lightningcss": {
-      "version": "1.33.0",
-      "dev": true,
-      "license": "MPL-2.0",
-      "dependencies": {
-        "detect-libc": "^2.0.3"
-      },
-      "engines": {
-        "node": ">= 12.0.0"
-      },
-      "funding": {
-        "type": "opencollective",
-        "url": "https://opencollective.com/parcel"
-      },
-      "optionalDependencies": {
-        "lightningcss-android-arm64": "1.33.0",
-        "lightningcss-darwin-arm64": "1.33.0",
-        "lightningcss-darwin-x64": "1.33.0",
-        "lightningcss-freebsd-x64": "1.33.0",
-        "lightningcss-linux-arm-gnueabihf": "1.33.0",
-        "lightningcss-linux-arm64-gnu": "1.33.0",
-        "lightningcss-linux-arm64-musl": "1.33.0",
-        "lightningcss-linux-x64-gnu": "1.33.0",
-        "lightningcss-linux-x64-musl": "1.33.0",
-        "lightningcss-win32-arm64-msvc": "1.33.0",
-        "lightningcss-win32-x64-msvc": "1.33.0"
-      }
-    },
-    "node_modules/nanoid": {
-      "version": "3.3.19",
-      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.19.tgz",
-      "integrity": "sha512-Y2tUNy4ouw6tq5oDSKeQYGOyhkUBhNOcGV/02KC+6kd9eDGqdZd++mjMiIDilrBYvjEnCYvVtsuHCuP+okSfug==",
-      "dev": true,
-      "funding": [
-        {
-          "type": "github",
-          "url": "https://github.com/sponsors/ai"
-        }
-      ],
-      "bin": {
-        "nanoid": "bin/nanoid.cjs"
-      },
-      "engines": {
-        "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
-      }
-    },
-    "node_modules/picocolors": {
-      "version": "1.1.1",
-      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
-      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
-      "dev": true
-    },
-    "node_modules/picomatch": {
-      "version": "4.0.7",
-      "resolved": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
-      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
-      "dev": true,
-      "engines": {
-        "node": ">=12"
-      },
-      "funding": {
-        "url": "https://github.com/sponsors/jonschlinkert"
-      }
-    },
-    "node_modules/postcss": {
-      "version": "8.5.28",
-      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.28.tgz",
-      "integrity": "sha512-RRuzqDtt5Y9h3quz5hWhK+TPnsmVs6WwSU6LkJMeY4HstUEDuYTG8UJSdawMRzmzAtV+KEoG8N3Qg2qLy5vM/A==",
-      "dev": true,
-      "funding": [
-        {
-          "type": "opencollective",
-          "url": "https://opencollective.com/postcss/"
-        },
-        {
-          "type": "tidelift",
-          "url": "https://tidelift.com/funding/github/npm/postcss"
-        },
-        {
-          "type": "github",
-          "url": "https://github.com/sponsors/ai"
-        }
-      ],
-      "dependencies": {
-        "nanoid": "^3.3.18",
-        "picocolors": "^1.1.1",
-        "source-map-js": "^1.2.1"
-      },
-      "engines": {
-        "node": "^10 || ^12 || >=14"
-      }
-    },
-    "node_modules/rolldown": {
-      "version": "1.2.9",
-      "dev": true,
-      "license": "MIT",
-      "dependencies": {
-        "@oxc-project/types": "=0.150.0",
-        "@rolldown/pluginutils": "^1.0.0"
-      },
-      "bin": {
-        "rolldown": "bin/cli.mjs"
-      },
-      "engines": {
-        "node": "^20.19.0 || >=22.12.0"
-      },
-      "optionalDependencies": {
-        "@rolldown/binding-android-arm-eabi": "1.2.9",
-        "@rolldown/binding-android-arm64": "1.2.9",
-        "@rolldown/binding-darwin-arm64": "1.2.9",
-        "@rolldown/binding-darwin-x64": "1.2.9",
-        "@rolldown/binding-freebsd-x64": "1.2.9",
-        "@rolldown/binding-linux-arm-gnueabihf": "1.2.9",
-        "@rolldown/binding-linux-arm64-gnu": "1.2.9",
-        "@rolldown/binding-linux-arm64-musl": "1.2.9",
-        "@rolldown/binding-linux-ppc64-gnu": "1.2.9",
-        "@rolldown/binding-linux-s390x-gnu": "1.2.9",
-        "@rolldown/binding-linux-x64-gnu": "1.2.9",
-        "@rolldown/binding-linux-x64-musl": "1.2.9",
-        "@rolldown/binding-openharmony-arm64": "1.2.9",
-        "@rolldown/binding-win32-arm64-msvc": "1.2.9",
-        "@rolldown/binding-win32-x64-msvc": "1.2.9"
-      }
-    },
-    "node_modules/source-map-js": {
-      "version": "1.2.1",
-      "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz",
-      "integrity": "sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==",
-      "dev": true,
-      "engines": {
-        "node": ">=0.10.0"
-      }
-    },
-    "node_modules/tinyglobby": {
-      "version": "0.2.17",
-      "resolved": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
-      "integrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
-      "dev": true,
-      "dependencies": {
-        "fdir": "^6.5.0",
-        "picomatch": "^4.0.4"
-      },
-      "engines": {
-        "node": ">=12.0.0"
-      },
-      "funding": {
-        "url": "https://github.com/sponsors/SuperchupuDev"
-      }
-    },
-    "node_modules/vite": {
-      "version": "8.3.0",
-      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.0.tgz",
-      "integrity": "sha512-lhZBVvEHefgE+HQZC9O7EBJgCU/nVzFNl7vkS4RE0APtWLP02/8QVIkQtzBxPquh7lq5/78NHipTj7ODQ6XuyQ==",
-      "dev": true,
-      "dependencies": {
-        "lightningcss": "^1.33.0",
-        "picomatch": "^4.0.7",
-        "postcss": "^8.5.28",
-        "rolldown": "~1.2.6",
-        "tinyglobby": "^0.2.17"
-      },
-      "bin": {
-        "vite": "bin/vite.js"
-      },
-      "engines": {
-        "node": "^20.19.0 || >=22.12.0"
-      },
-      "funding": {
-        "url": "https://github.com/vitejs/vite?sponsor=1"
-      },
-      "optionalDependencies": {
-        "fsevents": "~2.3.3"
-      },
-      "peerDependencies": {
-        "@types/node": "^20.19.0 || >=22.12.0",
-        "@vitejs/devtools": "^0.7.1",
-        "esbuild": "^0.27.0 || ^0.28.0",
-        "jiti": ">=1.21.0",
-        "less": "^4.0.0",
-        "sass": "^1.70.0",
-        "sass-embedded": "^1.70.0",
-        "stylus": ">=0.54.8",
-        "sugarss": "^5.0.0",
-        "terser": "^5.16.0",
-        "tsx": "^4.8.1",
-        "yaml": "^2.4.2"
-      },
-      "peerDependenciesMeta": {
-        "@types/node": {
-          "optional": true
-        },
-        "@vitejs/devtools": {
-          "optional": true
-        },
-        "esbuild": {
-          "optional": true
-        },
-        "jiti": {
-          "optional": true
-        },
-        "less": {
-          "optional": true
-        },
-        "sass": {
-          "optional": true
-        },
-        "sass-embedded": {
-          "optional": true
-        },
-        "stylus": {
-          "optional": true
-        },
-        "sugarss": {
-          "optional": true
-        },
-        "terser": {
-          "optional": true
-        },
-        "tsx": {
-          "optional": true
-        },
-        "yaml": {
-          "optional": true
-        }
-      }
+    public static IServiceCollection AddCourseOfferingApplication(
+        this IServiceCollection services)
+    {
+        services.AddMediatR(cfg =>
+            cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
+
+        services.AddScoped<
+            ICourseOfferingEnrollmentEligibilityChecker,
+            CourseOfferingEnrollmentEligibilityChecker>();
+
+        services.AddScoped<
+            ICourseOfferingEnrollmentInfoProvider,
+            CourseOfferingEnrollmentInfoProvider>();
+
+        services.AddScoped<
+            ICourseOfferingPricing,
+            CourseOfferingPricingService>();
+
+        return services;
     }
-  }
 }
 
+==========================================
+FILE: ./CourseOffering/Application/LearningManagementSystem.Modules.CourseOffering.Application.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\LearningManagementSystem.Modules.CourseOffering.Domain.csproj" />
+    <ProjectReference Include="..\Contracts\LearningManagementSystem.Modules.CourseOffering.Contracts.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>
+
 
 ==========================================
-FILE: frontend/LearningManagementSystem.Web/package.json
+FILE: ./CourseOffering/Application/Queries/GetAllCourseOfferings/CourseOfferingListItem.cs
 ==========================================
+namespace LearningManagementSystem.Modules.CourseOffering.Application.Queries.GetAllCourseOfferings;
+
+public sealed record CourseOfferingListItem(
+    int CourseOfferingId,
+    int CourseId,
+    string CourseName,
+    int DepartmentId,
+    string DepartmentName,
+    byte TermId,
+    short StudyYear,
+    decimal Price,
+    int Capacity,
+    int CurrentEnrollmentCount,
+    string InstructorName);
+
+==========================================
+FILE: ./CourseOffering/Application/Queries/GetAllCourseOfferings/GetAllCourseOfferingsQuery.cs
+==========================================
+using MediatR;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Application.Queries.GetAllCourseOfferings;
+
+public sealed record GetAllCourseOfferingsQuery
+    : IRequest<IReadOnlyList<CourseOfferingListItem>>;
+
+
+==========================================
+FILE: ./CourseOffering/Application/Queries/GetAllCourseOfferings/GetAllCourseOfferingsQueryHandler.cs
+==========================================
+using MediatR;
+using LearningManagementSystem.Modules.CourseOffering.Application.Repositories;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Application.Queries.GetAllCourseOfferings;
+
+internal sealed class GetAllCourseOfferingsQueryHandler(
+    ICourseOfferingRepository repository)
+    : IRequestHandler<
+        GetAllCourseOfferingsQuery,
+        IReadOnlyList<CourseOfferingListItem>>
 {
-  "name": "learningmanagementsystem-web",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "vite": "^8.3.0"
-  }
+    public async Task<IReadOnlyList<CourseOfferingListItem>> Handle(
+        GetAllCourseOfferingsQuery request,
+        CancellationToken cancellationToken)
+    {
+        return await repository.GetAllAsync(cancellationToken);
+    }
+}
+
+==========================================
+FILE: ./CourseOffering/Application/Repositories/ICourseOfferingRepository.cs
+==========================================
+using LearningManagementSystem.Modules.CourseOffering.Application.Queries.GetAllCourseOfferings;
+using LearningManagementSystem.Modules.CourseOffering.Domain.Aggregates;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+using CourseOfferingAggregate = LearningManagementSystem.Modules.CourseOffering.Domain.Aggregates.CourseOffering;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Application.Repositories;
+
+public interface ICourseOfferingRepository
+{
+    Task<CourseOfferingAggregate?> GetByIdAsync(CourseOfferingId id, CancellationToken cancellationToken);
+    Task<IReadOnlyList<CourseOfferingListItem>> GetAllAsync(CancellationToken cancellationToken);
+    Task AddAsync(CourseOfferingAggregate courseOffering, CancellationToken cancellationToken);
+    Task<Money> GetCurrentPriceAsync(CourseOfferingId courseOfferingId, CancellationToken cancellationToken);
 }
 
 
 ==========================================
-FILE: frontend/LearningManagementSystem.Web/src/api/api.js
+FILE: ./CourseOffering/Application/Services/CourseOfferingEnrollmentEligibilityChecker.cs
 ==========================================
-// this function from the last msg
-// export async function getCourseOfferings() {
-//     const response = await fetch(
-//         `${API_BASE_URL}/api/course-offerings`
-//     );
+using LearningManagementSystem.Modules.CourseOffering.Contracts;
+using LearningManagementSystem.Modules.CourseOffering.Application.Repositories;
+using LearningManagementSystem.SharedKernel.ValueObjects;
 
-//     if (!response.ok) {
-//         throw new Error("Failed to load course offerings.");
-//     }
+namespace LearningManagementSystem.Modules.CourseOffering.Application.Services;
 
-//     return response.json();
-// }
-const API_BASE_URL = "http://localhost:5031";
+internal sealed class CourseOfferingEnrollmentEligibilityChecker(ICourseOfferingRepository repository)
+    : ICourseOfferingEnrollmentEligibilityChecker
+{
+    public async Task<CourseOfferingEligibilityResult> IsEligibleAsync(
+        CourseOfferingId courseOfferingId,
+        CancellationToken cancellationToken)
+    {
+        if (courseOfferingId.Value <= 0)
+            return CourseOfferingEligibilityResult.NotFound;
 
-async function request(url, options = {}) {
-    const response = await fetch(`${API_BASE_URL}${url}`, {
-        ...options,
-        headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            ...(options.headers || {})
+        var courseOffering = await repository.GetByIdAsync(courseOfferingId, cancellationToken);
+
+        if (courseOffering is null)
+            return CourseOfferingEligibilityResult.NotFound;
+
+        return courseOffering.IsFull()
+            ? CourseOfferingEligibilityResult.Full
+            : CourseOfferingEligibilityResult.Eligible;
+    }
+}
+
+
+==========================================
+FILE: ./CourseOffering/Application/Services/CourseOfferingEnrollmentInfoProvider.cs
+==========================================
+using LearningManagementSystem.Modules.CourseOffering.Contracts;
+using LearningManagementSystem.Modules.CourseOffering.Application.Repositories;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Application.Services;
+
+internal sealed class CourseOfferingEnrollmentInfoProvider(ICourseOfferingRepository repository)
+    : ICourseOfferingEnrollmentInfoProvider
+{
+    public async Task<CourseOfferingEnrollmentInfo?> GetAsync(
+        CourseOfferingId courseOfferingId,
+        CancellationToken cancellationToken)
+    {
+        var courseOffering = await repository.GetByIdAsync(courseOfferingId, cancellationToken);
+
+        return courseOffering is null
+            ? null
+            : new CourseOfferingEnrollmentInfo(courseOffering.Id, courseOffering.Department);
+    }
+}
+
+
+==========================================
+FILE: ./CourseOffering/Application/Services/CourseOfferingPricingService.cs
+==========================================
+using LearningManagementSystem.Modules.CourseOffering.Contracts;
+using LearningManagementSystem.Modules.CourseOffering.Application.Repositories;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Application.Services;
+
+internal sealed class CourseOfferingPricingService(ICourseOfferingRepository repository)
+    : ICourseOfferingPricing
+{
+    public async Task<Money> GetCurrentPriceAsync(
+        CourseOfferingId courseOfferingId,
+        CancellationToken cancellationToken)
+    {
+        var courseOfferingPrice = await repository.GetCurrentPriceAsync(courseOfferingId, cancellationToken)
+            ?? throw new InvalidOperationException(
+                $"Course offering with ID '{courseOfferingId.Value}' was not found.");
+
+        return courseOfferingPrice;
+    }
+}
+
+
+==========================================
+FILE: ./CourseOffering/Contracts/CourseOfferingEnrollmentEligibilityResult.cs
+==========================================
+namespace LearningManagementSystem.Modules.CourseOffering.Contracts;
+
+public enum CourseOfferingEligibilityResult
+{
+    Eligible,
+    NotFound,
+    Full
+}
+
+
+==========================================
+FILE: ./CourseOffering/Contracts/CourseOfferingEnrollmentInfo.cs
+==========================================
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Contracts;
+
+public sealed record CourseOfferingEnrollmentInfo(
+    CourseOfferingId Id,
+    Department Department);
+
+
+==========================================
+FILE: ./CourseOffering/Contracts/ICourseOfferingEnrollmentEligibilityChecker.cs
+==========================================
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Contracts;
+
+public interface ICourseOfferingEnrollmentEligibilityChecker
+{
+    Task<CourseOfferingEligibilityResult> IsEligibleAsync(
+        CourseOfferingId courseOfferingId,
+        CancellationToken cancellationToken);
+}
+
+
+==========================================
+FILE: ./CourseOffering/Contracts/ICourseOfferingEnrollmentInfoProvider.cs
+==========================================
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Contracts;
+
+public interface ICourseOfferingEnrollmentInfoProvider
+{
+    Task<CourseOfferingEnrollmentInfo?> GetAsync(
+        CourseOfferingId courseOfferingId,
+        CancellationToken cancellationToken);
+}
+
+
+==========================================
+FILE: ./CourseOffering/Contracts/ICourseOfferingPricingService.cs
+==========================================
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Contracts;
+
+public interface ICourseOfferingPricing
+{
+    Task<Money> GetCurrentPriceAsync(
+        CourseOfferingId courseOfferingId,
+        CancellationToken cancellationToken);
+}
+
+
+==========================================
+FILE: ./CourseOffering/Contracts/LearningManagementSystem.Modules.CourseOffering.Contracts.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SharedKernel\LearningManagementSystem.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./CourseOffering/Domain/Aggregates/CourseOffering.cs
+==========================================
+using LearningManagementSystem.SharedKernel.Abstractions;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Domain.Aggregates;
+
+public sealed class CourseOffering : AggregateRoot
+{
+    private CourseOffering(
+        CourseOfferingId id,
+        CourseId courseId,
+        TermId termId,
+        short studyYear,
+        Department department,
+        Money price,
+        int capacity,
+        int currentEnrollmentCount)
+    {
+        if (capacity <= 0)
+            throw new ArgumentOutOfRangeException(nameof(capacity));
+
+        Id = id;
+        CourseId = courseId;
+        TermId = termId;
+        StudyYear = studyYear;
+        Department = department;
+        Price = price;
+        Capacity = capacity;
+        CurrentEnrollmentCount = currentEnrollmentCount;
+    }
+
+    public CourseOfferingId Id { get; private set; }
+    public CourseId CourseId { get; private set; }
+    public TermId TermId { get; private set; }
+    public short StudyYear { get; private set; }
+    public Department Department { get; private set; }
+    public Money Price { get; private set; }
+    public int Capacity { get; private set; }
+    public int CurrentEnrollmentCount { get; private set; }
+
+
+    public static CourseOffering Create(
+        CourseOfferingId id,
+        CourseId courseId,
+        TermId termId,
+        short studyYear,
+        Money price,
+        Department department,
+        int capacity)
+        => new(id, courseId, termId, studyYear, department, price, capacity, 0);
+
+    public static CourseOffering Rehydrate(
+        CourseOfferingId id,
+        CourseId courseId,
+        TermId termId,
+        short studyYear,
+        Department department,
+        Money price,
+        int capacity,
+        int currentEnrollmentCount)
+        => new(id, courseId, termId, studyYear, department, price, capacity,
+            currentEnrollmentCount);
+
+
+    public bool IsFull() => CurrentEnrollmentCount >= Capacity;
+  
+    public void IncrementEnrollment()
+    {
+        if (IsFull()) 
+            throw new InvalidOperationException("Course offering is full.");
+
+        CurrentEnrollmentCount++;
+    }  
+    
+    public void EnrollStudent()
+    {
+        if (IsFull())
+            throw new InvalidOperationException("Course offering is full.");
+        CurrentEnrollmentCount++;
+    }
+}
+
+
+==========================================
+FILE: ./CourseOffering/Domain/LearningManagementSystem.Modules.CourseOffering.Domain.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SharedKernel\LearningManagementSystem.SharedKernel.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./CourseOffering/Domain/ValueObjects/EnrollmentWindow.cs
+==========================================
+namespace LearningManagementSystem.Modules.CourseOffering.Domain.ValueObjects;
+
+public sealed record EnrollmentWindow
+{
+    public DateTime StartDate { get; }
+    public DateTime EndDate { get; }
+
+    public EnrollmentWindow(DateTime startDate, DateTime endDate)
+    {
+        if (startDate >= endDate)
+            throw new ArgumentException("Start date must be before end date.");
+
+        StartDate = startDate;
+        EndDate = endDate;
+    }
+
+    
+    public bool IsOpen(DateTime currentDate) =>
+        currentDate >= StartDate && currentDate <= EndDate;
+}
+
+
+
+==========================================
+FILE: ./CourseOffering/Infrastructure/DependencyInjection.cs
+==========================================
+using LearningManagementSystem.Modules.CourseOffering.Application.Repositories;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddCourseOfferingInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        var connectionString = configuration.GetConnectionString("LMS_Database")
+            ?? throw new InvalidOperationException("Connection string 'LMS_Database' is not configured.");
+
+        services.AddScoped<ICourseOfferingRepository>(
+            _ => new SqlCourseOfferingRepository(connectionString));
+
+        return services;
+    }
+}
+
+
+==========================================
+FILE: ./CourseOffering/Infrastructure/LearningManagementSystem.Modules.CourseOffering.Infrastructure.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Application\LearningManagementSystem.Modules.CourseOffering.Application.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./CourseOffering/Infrastructure/SqlCourseOfferingRepository.cs
+==========================================
+using LearningManagementSystem.Modules.CourseOffering.Application.Queries.GetAllCourseOfferings;
+using LearningManagementSystem.Modules.CourseOffering.Application.Repositories;
+using LearningManagementSystem.Modules.CourseOffering.Domain.Aggregates;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+using Microsoft.Data.SqlClient;
+using System.Data;
+using CourseOfferingAggregate = LearningManagementSystem.Modules.CourseOffering.Domain.Aggregates.CourseOffering;
+
+namespace LearningManagementSystem.Modules.CourseOffering.Infrastructure;
+
+internal sealed class SqlCourseOfferingRepository(string connectionString) : ICourseOfferingRepository
+{
+    public async Task<CourseOfferingAggregate?> GetByIdAsync(
+        CourseOfferingId id,
+        CancellationToken cancellationToken)
+    {
+        const string sql = """
+            SELECT co.CourseOfferingId, co.CourseId, co.TermId, co.StudyYear,
+                   c.DepartmentId, co.Price, co.Capacity,
+                   COUNT(e.EnrollmentId) AS CurrentEnrollmentCount
+            FROM dbo.CourseOffering AS co
+            INNER JOIN dbo.Course AS c ON c.CourseId = co.CourseId
+            LEFT JOIN dbo.Enrollment AS e
+                ON e.CourseOfferingId = co.CourseOfferingId
+                AND e.StatusId IN (0, 1)
+            WHERE co.CourseOfferingId = @Id
+            GROUP BY co.CourseOfferingId, co.CourseId, co.TermId, co.StudyYear,
+                     c.DepartmentId, co.Price, co.Capacity;
+            """;
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@Id", SqlDbType.Int).Value = id.Value;
+
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+
+        if (!await reader.ReadAsync(cancellationToken))
+            return null;
+
+        return CourseOfferingAggregate.Rehydrate(
+            new CourseOfferingId(reader.GetInt32(0)),
+            new CourseId(reader.GetInt16(1)),
+            new TermId(reader.GetByte(2)),
+            reader.GetInt16(3),
+            (Department)reader.GetByte(4),
+            new Money(reader.GetDecimal(5), "EGP"),
+            reader.GetInt16(6),
+            reader.GetInt32(7));
+    }
+
+    public async Task AddAsync(CourseOfferingAggregate courseOffering, CancellationToken cancellationToken)
+    {
+        const string sql = """
+            INSERT INTO dbo.CourseOffering
+                (CourseOfferingId, CourseId, StudyYear, Price, Capacity, TermId)
+            VALUES
+                (@Id, @CourseId, @StudyYear, @Price, @Capacity, @TermId);
+            """;
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@Id", SqlDbType.Int).Value = courseOffering.Id.Value;
+        command.Parameters.Add("@CourseId", SqlDbType.SmallInt).Value = courseOffering.CourseId.Value;
+        command.Parameters.Add("@StudyYear", SqlDbType.SmallInt).Value = courseOffering.StudyYear;
+        command.Parameters.Add("@Price", SqlDbType.Decimal).Value = courseOffering.Price.Amount;
+        command.Parameters.Add("@Capacity", SqlDbType.SmallInt).Value = courseOffering.Capacity;
+        command.Parameters.Add("@TermId", SqlDbType.TinyInt).Value = courseOffering.TermId.Value;
+
+        await command.ExecuteNonQueryAsync(cancellationToken);
+    }
+
+    public async Task<Money> GetCurrentPriceAsync(CourseOfferingId courseOfferingId, CancellationToken cancellationToken)
+    {
+        const string sql = """
+            SELECT Price
+            FROM dbo.CourseOffering
+            WHERE CourseOfferingId = @Id;
+            """;
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@Id", SqlDbType.Int).Value = courseOfferingId.Value;
+        var result = await command.ExecuteScalarAsync(cancellationToken);
+        
+        if (result is null || result == DBNull.Value)
+            throw new InvalidOperationException(
+                $"Course offering {courseOfferingId.Value} was not found.");
+
+        return new Money((decimal)result, "EGP");
+    }
+
+    public async Task<IReadOnlyList<CourseOfferingListItem>> GetAllAsync(
+    CancellationToken cancellationToken)
+    {
+        const string sql = """
+        SELECT *
+        FROM dbo.vw_CourseOfferingDetails
+        ORDER BY CourseOfferingId;
+        """;
+
+        var courseOfferings = new List<CourseOfferingListItem>();
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = new SqlCommand(sql, connection);
+
+        await using var reader =
+            await command.ExecuteReaderAsync(cancellationToken);
+
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            courseOfferings.Add(
+                new CourseOfferingListItem(
+                    reader.GetInt32(0),
+                    reader.GetInt16(1),
+                    reader.GetString(2),
+                    reader.GetByte(3),
+                    reader.GetString(4),
+                    reader.GetByte(5),
+                    reader.GetInt16(6),
+                    reader.GetDecimal(7),
+                    reader.GetInt16(8),
+                    reader.GetInt32(9),
+                    reader.GetString(10))
+            );
         }
-    });
-
-    let data = null;
-
-    const contentType = response.headers.get("content-type");
-
-    if (contentType?.includes("application/json")) {
-        data = await response.json();
+        return courseOfferings;
     }
+}
 
-    if (!response.ok) {
-        const message =
-            data?.message ||
-            data?.error ||
-            data?.title ||
-            "Something went wrong.";
 
-        throw new Error(message);
+==========================================
+FILE: ./Enrollment/Application/Commands/RequestEnrollment/RequestEnrollmentCommand.cs
+==========================================
+using MediatR;
+
+using LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+using LearningManagementSystem.SharedKernel.Results;
+
+namespace LearningManagementSystem.Modules.Enrollment.Application.Commands.RequestEnrollment;
+
+public sealed record RequestEnrollmentCommand(
+    StudentId StudentId,
+    CourseOfferingId CourseOfferingId,
+    string? DiscountCode) : IRequest<OperationResult<EnrollmentId>>;
+
+==========================================
+FILE: ./Enrollment/Application/Commands/RequestEnrollment/RequestEnrollmentCommandHandler.cs
+==========================================
+using MediatR;
+ 
+using LearningManagementSystem.Modules.Enrollment.Application.Services;
+
+using LearningManagementSystem.Modules.Enrollment.Domain.Aggregates;
+using LearningManagementSystem.Modules.Enrollment.Domain.Enums;
+using LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
+using LearningManagementSystem.Modules.Enrollment.Application.Repositories;
+
+using LearningManagementSystem.Modules.CourseOffering.Contracts;
+
+using LearningManagementSystem.SharedKernel.Results;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+using EnrollmentAggregate = LearningManagementSystem.Modules.Enrollment.Domain.Aggregates.Enrollment;
+
+namespace LearningManagementSystem.Modules.Enrollment.Application.Commands.RequestEnrollment;
+
+internal sealed class RequestEnrollmentCommandHandler
+    (EnrollmentEligibilityService enrollmentEligibilityService,
+     IEnrollmentRepository enrollmentRepository,
+     ICourseOfferingPricing pricing)
+    : IRequestHandler<RequestEnrollmentCommand, OperationResult<EnrollmentId>>
+{
+    private readonly EnrollmentEligibilityService _enrollmentEligibilityService = enrollmentEligibilityService;
+    private readonly IEnrollmentRepository _enrollmentRepository = enrollmentRepository;
+    private readonly ICourseOfferingPricing _pricing = pricing;
+
+
+    public async Task<OperationResult<EnrollmentId>> Handle(
+        RequestEnrollmentCommand request,
+        CancellationToken cancellationToken)
+    {
+        var eligibility = await _enrollmentEligibilityService.IsEligibleAsync(
+            request.StudentId, request.CourseOfferingId, cancellationToken);
+
+        if (eligibility != EligibilityResult.Eligible)
+        {
+            return OperationResult<EnrollmentId>.ValidationError(
+                new Error(eligibility.ToString(), "Student is not eligible to enroll in this course offering."));
+        }
+
+        var basePrice = await _pricing.GetCurrentPriceAsync(request.CourseOfferingId, cancellationToken);
+
+        var discount = Money.Zero(basePrice.Currency); //  discount code, resolution 
+
+        var enrollment = EnrollmentAggregate.Create(
+            request.StudentId,
+            request.CourseOfferingId,
+            DateTime.UtcNow,
+            basePrice,
+            discount,
+            request.DiscountCode);
+
+        var enrollmentId = await _enrollmentRepository.AddAsync(enrollment, cancellationToken);
+
+        return OperationResult<EnrollmentId>.Success(enrollmentId);
     }
-
-    return data;
 }
 
-export async function getCourseOfferings() {
-    return request("/api/course-offerings");
-}
 
-export async function enrollStudent(studentId, courseOfferingId) {
-    return request("/api/enrollments", {
-        method: "POST",
-        body: JSON.stringify({
-            studentId,
-            courseOfferingId
-        })
-    });
-}
+==========================================
+FILE: ./Enrollment/Application/Commands/RequestEnrollment/RequestEnrollmentCommandValidator.cs
+==========================================
+using FluentValidation;
+using LearningManagementSystem.SharedKernel.ValueObjects;
 
-export async function getStudentEnrollments(studentId) {
-    return request(`/api/enrollments/student/${studentId}`);
-}
+namespace LearningManagementSystem.Modules.Enrollment.Application.Commands.RequestEnrollment;
 
-export async function withdrawEnrollment(enrollmentId) {
-    return request(`/api/enrollments/${enrollmentId}/withdraw`, {
-        method: "POST"
-    });
+public sealed class RequestEnrollmentCommandValidator : AbstractValidator<RequestEnrollmentCommand>
+{
+    public RequestEnrollmentCommandValidator()
+    {
+        RuleFor(x => x.StudentId)
+            .NotEqual(StudentId.Empty)
+            .WithMessage("Student id is required.");
+
+        RuleFor(x => x.CourseOfferingId)
+            .NotEqual(CourseOfferingId.Empty)
+            .WithMessage("Course offering id is required.");
+
+        RuleFor(x => x.DiscountCode)
+            .MaximumLength(50)
+            .When(x => x.DiscountCode is not null)
+            .WithMessage("Discount code is too long.");
+    }
 }
 
 ==========================================
-FILE: frontend/LearningManagementSystem.Web/src/components/course-card.js
+FILE: ./Enrollment/Application/Commands/WithdrawEnrollment/WithdrawEnrollmentCommand.cs
 ==========================================
-export function createCourseCard(course, onEnroll) {
-    const isFull =
-        course.currentEnrollmentCount >= course.capacity;
 
-    const price =
-        course.price === 0
-            ? "Free"
-            : `${course.price.toLocaleString()} EGP`;
 
-    const card = document.createElement("article");
+==========================================
+FILE: ./Enrollment/Application/Commands/WithdrawEnrollment/WithdrawEnrollmentCommandHandler.cs
+==========================================
 
-    card.className = "course-card";
 
-    card.innerHTML = `
-        <div class="course-card-header">
-            <span class="course-department">
-                ${course.departmentName}
-            </span>
+==========================================
+FILE: ./Enrollment/Application/Commands/WithdrawEnrollment/WithdrawEnrollmentCommandValidator.cs
+==========================================
 
-            <span class="course-year">
-                Year ${course.studyYear}
-            </span>
-        </div>
 
-        <h3>${course.courseName}</h3>
+==========================================
+FILE: ./Enrollment/Application/DependencyInjection.cs
+==========================================
+using FluentValidation;
+using LearningManagementSystem.Modules.Enrollment.Application.Services;
+using LearningManagementSystem.Modules.Enrollment.Application.Commands.RequestEnrollment;
+using LearningManagementSystem.SharedKernel.Behaviors;
+using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 
-        <p class="course-instructor">
-            By Dr. ${course.instructorName}
-        </p>
+namespace LearningManagementSystem.Modules.Enrollment.Application;
 
-        <div class="course-info">
-            <div>
-                <span class="label">Term</span>
-                <span>${course.termId}</span>
-            </div>
-
-            <div>
-                <span class="label">Price</span>
-                <span>${price}</span>
-            </div>
-        </div>
-
-        <div class="capacity">
-            <div class="capacity-header">
-                <span>Capacity</span>
-                <span>
-                    ${course.currentEnrollmentCount}
-                    /
-                    ${course.capacity}
-                </span>
-            </div>
-
-            <div class="capacity-bar">
-                <div
-                    class="capacity-progress"
-                    style="width: ${Math.min(
-        (course.currentEnrollmentCount /
-            course.capacity) * 100,
-        100
-    )
-        }%"
-                ></div>
-            </div>
-        </div>
-
-        <button
-            class="enroll-button"
-            ${isFull ? "disabled" : ""}
-        >
-            ${isFull ? "Course Full" : "Enroll"}
-        </button>
-    `;
-
-    const button = card.querySelector(".enroll-button");
-
-    if (!isFull) {
-        button.addEventListener("click", () => {
-            onEnroll(course, button);
+public static class DependencyInjection
+{
+    public static IServiceCollection AddEnrollmentApplication(
+        this IServiceCollection services)
+    {
+        services.AddMediatR(cfg =>
+        {
+            cfg.RegisterServicesFromAssembly(
+                typeof(RequestEnrollmentCommandHandler).Assembly);
         });
-    }
 
-    return card;
+        services.AddValidatorsFromAssemblyContaining<RequestEnrollmentCommandValidator>();
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+        services.AddScoped<EnrollmentEligibilityService>();
+
+        return services;
+    }
+}   
+
+==========================================
+FILE: ./Enrollment/Application/LearningManagementSystem.Modules.Enrollment.Application.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\LearningManagementSystem.Modules.Enrollment.Domain.csproj" />
+    <ProjectReference Include="..\..\Student\Contracts\LearningManagementSystem.Modules.Student.Contracts.csproj" />
+	<ProjectReference Include="..\..\CourseOffering\Contracts\LearningManagementSystem.Modules.CourseOffering.Contracts.csproj" />
+	<ProjectReference Include="..\..\..\SharedKernel\LearningManagementSystem.SharedKernel.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+    <PackageReference Include="MediatR" Version="14.2.0" />
+    <PackageReference Include="FluentValidation" Version="12.1.1" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Enrollment/Application/Queries/GetStudentEnrollments/GetStudentEnrollmentsQuery.cs
+==========================================
+using MediatR;
+
+namespace LearningManagementSystem.Modules.Enrollment.Application.Queries.GetStudentEnrollments;
+
+public sealed record GetStudentEnrollmentsQuery(int StudentId)
+    : IRequest<IReadOnlyList<StudentEnrollmentListItem>>;
+
+
+
+==========================================
+FILE: ./Enrollment/Application/Queries/GetStudentEnrollments/GetStudentEnrollmentsQueryHandler.cs
+==========================================
+using LearningManagementSystem.Modules.Enrollment.Application.Repositories;
+using MediatR;
+
+namespace LearningManagementSystem.Modules.Enrollment.Application.Queries.GetStudentEnrollments;
+
+internal sealed class GetStudentEnrollmentsQueryHandler(
+    IEnrollmentRepository repository)
+    : IRequestHandler<
+        GetStudentEnrollmentsQuery,
+        IReadOnlyList<StudentEnrollmentListItem>>
+{
+    public async Task<IReadOnlyList<StudentEnrollmentListItem>> Handle(
+        GetStudentEnrollmentsQuery request,
+        CancellationToken cancellationToken)
+    {
+        return await repository.GetByStudentIdAsync(
+            request.StudentId,
+            cancellationToken);
+    }
 }
 
 ==========================================
-FILE: frontend/LearningManagementSystem.Web/src/components/enrollment-card.js
+FILE: ./Enrollment/Application/Queries/GetStudentEnrollments/StudentEnrollmentListItem.cs
 ==========================================
-export function createEnrollmentCard(enrollment, onWithdraw) {
-    const card = document.createElement("article");
-    card.className = "enrollment-card";
+namespace LearningManagementSystem.Modules.Enrollment.Application.Queries.GetStudentEnrollments;
 
-    const price =
-        enrollment.finalAmount === 0
-            ? "Free"
-            : `${enrollment.finalAmount.toLocaleString()} EGP`;
+public sealed record StudentEnrollmentListItem(
+    int EnrollmentId,
+    int CourseOfferingId,
+    string CourseName,
+    string DepartmentName,
+    string InstructorName,
+    byte Status,
+    decimal FinalAmount);
 
-    card.innerHTML = `
-        <div class="enrollment-card-top">
-            <div>
-                <span class="enrollment-department">
-                    ${enrollment.departmentName ?? ""}
-                </span>
+==========================================
+FILE: ./Enrollment/Application/Repositories/IEnrollmentRepository.cs
+==========================================
+using LearningManagementSystem.Modules.Enrollment.Application.Queries.GetStudentEnrollments;
+using LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
 
-                <h3>${enrollment.courseName ?? "Course"}</h3>
+using EnrollmentAggregate =
+    LearningManagementSystem.Modules.Enrollment.Domain.Aggregates.Enrollment;
 
-                <p class="enrollment-instructor">
-                    By Dr. ${enrollment.instructorName ?? ""}
-                </p>
-            </div>
+namespace LearningManagementSystem.Modules.Enrollment.Application.Repositories;
 
-            <div class="enrollment-menu-wrapper">
-                <button
-                    class="enrollment-menu-button"
-                    type="button"
-                    aria-label="Enrollment options"
-                >
-                    ⋮
-                </button>
+public interface IEnrollmentRepository
+{
+    Task<EnrollmentId> AddAsync(
+        EnrollmentAggregate enrollment,
+        CancellationToken cancellationToken);
 
-                <div class="enrollment-menu">
-                    <button
-                        class="withdraw-menu-button"
-                        type="button"
-                    >
-                        Withdraw
-                    </button>
-                </div>
-            </div>
-        </div>
+    Task<IReadOnlyList<StudentEnrollmentListItem>> GetByStudentIdAsync(
+        int studentId,
+        CancellationToken cancellationToken);
+}
 
-        <div class="enrollment-details">
-            <div>
-                <span class="label">Enrollment ID</span>
-                <span>${enrollment.enrollmentId}</span>
-            </div>
+==========================================
+FILE: ./Enrollment/Application/Services/EnrollmentEligibilityService.cs
+==========================================
+using LearningManagementSystem.Modules.Enrollment.Domain.Enums;
 
-            <div>
-                <span class="label">Price</span>
-                <span>${price}</span>
-            </div>
-        </div>
-    `;
+using LearningManagementSystem.Modules.CourseOffering.Contracts;
 
-    const menuButton = card.querySelector(".enrollment-menu-button");
-    const menu = card.querySelector(".enrollment-menu");
-    const withdrawButton = card.querySelector(".withdraw-menu-button");
+using LearningManagementSystem.Modules.Student.Contracts;
 
-    menuButton.addEventListener("click", (event) => {
-        event.stopPropagation();
+using LearningManagementSystem.SharedKernel.ValueObjects; 
 
-        document
-            .querySelectorAll(".enrollment-menu.open")
-            .forEach(openMenu => {
-                if (openMenu !== menu) {
-                    openMenu.classList.remove("open");
-                }
-            });
 
-        menu.classList.toggle("open");
-    });
+namespace LearningManagementSystem.Modules.Enrollment.Application.Services;
 
-    withdrawButton.addEventListener("click", (event) => {
-        event.stopPropagation();
+internal sealed class EnrollmentEligibilityService (
+    IStudentEnrollmentEligibilityChecker studentEligibility,
+    ICourseOfferingEnrollmentEligibilityChecker courseOfferingEligibility,
+    ICourseOfferingEnrollmentInfoProvider courseOfferingInfoProvider,
+    IStudentEnrollmentInfoProvider studentInfoProvider,
+    IEnrollmentUniquenessChecker uniquenessChecker) 
+    
+{
+    private readonly IStudentEnrollmentEligibilityChecker _studentEligibility = studentEligibility;
+    private readonly ICourseOfferingEnrollmentEligibilityChecker _courseOfferingEligibility = courseOfferingEligibility;
+    private readonly IStudentEnrollmentInfoProvider _studentInfoProvider = studentInfoProvider;
+    private readonly ICourseOfferingEnrollmentInfoProvider _courseOfferingInfoProvider = courseOfferingInfoProvider;
+    private readonly IEnrollmentUniquenessChecker _uniquenessChecker = uniquenessChecker;
 
-        menu.classList.remove("open");
 
-        const confirmed = confirm(
-            "Are you sure you want to withdraw from this enrollment?"
-        );
+    public async Task<EligibilityResult> IsEligibleAsync(
+        StudentId studentId,
+        CourseOfferingId courseOfferingId,
+        CancellationToken cancellationToken)
+    {
+        var studentResult = await _studentEligibility.IsEligibleAsync(
+            studentId, cancellationToken);
 
-        if (!confirmed) {
-            return;
+        if (studentResult == StudentEnrollmentEligibilityResult.InvalidStudentId)
+            return EligibilityResult.InvalidStudentId;
+        
+        if (studentResult == StudentEnrollmentEligibilityResult.StudentNotFound)
+            return EligibilityResult.StudentNotFound;
+
+        if (studentResult == StudentEnrollmentEligibilityResult.StudentNotActive)
+            return EligibilityResult.StudentNotActive;
+
+
+        var courseResult = await _courseOfferingEligibility.IsEligibleAsync(
+            courseOfferingId, cancellationToken);
+
+        if (courseResult == CourseOfferingEligibilityResult.NotFound)
+            return EligibilityResult.CourseOfferingNotFound; 
+
+        if (courseResult == CourseOfferingEligibilityResult.Full)
+            return EligibilityResult.CapacityExceeded;
+
+
+        var studentInfo = await _studentInfoProvider.GetAsync(
+            studentId, cancellationToken);
+
+        var courseOfferingInfo = await _courseOfferingInfoProvider.GetAsync(
+            courseOfferingId, cancellationToken);
+
+        if (studentInfo is null || courseOfferingInfo is null)
+            return studentInfo is null ? EligibilityResult.StudentNotFound : EligibilityResult.CourseOfferingNotFound;
+
+        if (studentInfo.Department != courseOfferingInfo.Department)
+            return EligibilityResult.DepartmentMismatch; 
+
+        var isEnrollmentUnique = await _uniquenessChecker.IsEnrollmentUniqueAsync(
+            studentId, courseOfferingId, cancellationToken);
+
+        if (!isEnrollmentUnique)
+            return EligibilityResult.DuplicateEnrollment;
+
+        return EligibilityResult.Eligible;
+    }
+ 
+}
+
+
+==========================================
+FILE: ./Enrollment/Application/Services/IEnrollmentUniquenessChecker.cs
+==========================================
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.Enrollment.Application.Services;
+
+public interface IEnrollmentUniquenessChecker
+{
+    Task<bool> IsEnrollmentUniqueAsync(
+        StudentId studentId,
+        CourseOfferingId courseOfferingId,
+        CancellationToken cancellationToken);
+
+}
+
+==========================================
+FILE: ./Enrollment/Application/Services/WithdrawalPolicyService.cs
+==========================================
+
+
+==========================================
+FILE: ./Enrollment/Domain/Aggregates/Enrollment.cs
+==========================================
+using LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
+using LearningManagementSystem.Modules.Enrollment.Domain.Events;
+using LearningManagementSystem.Modules.Enrollment.Domain.Enums;
+
+using LearningManagementSystem.SharedKernel.Abstractions;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.Enrollment.Domain.Aggregates;
+
+public sealed class Enrollment(
+    EnrollmentId id,
+    StudentId studentId,
+    CourseOfferingId courseOfferingId,
+    DateTime enrollmentDate,
+    Money Price,
+    Money discount,
+    string? discountCode) : AggregateRoot
+{
+    public EnrollmentId Id { get; private set; } = id;
+    public StudentId StudentId { get; private set; } = studentId;
+    public CourseOfferingId CourseOfferingId { get; private set; } = courseOfferingId;
+    public DateTime EnrollmentDate { get; private set; } = enrollmentDate;
+    public Money Price { get; private set; } = Price;
+    public Money Discount { get; private set; } = discount;
+    public Money FinalAmount { get; private set; } = Price - discount;
+    public string? DiscountCode { get; private set; } = discountCode;
+    public EnrollmentStatus Status { get; private set; } = EnrollmentStatus.Requested;
+    public DateTimeOffset RequestedAt { get; private set; }
+    public DateTimeOffset? ApprovedAt { get; private set; }
+    public DateTimeOffset? WithdrawnAt { get; private set; }
+
+    public static Enrollment Create(
+        StudentId studentId,
+        CourseOfferingId courseOfferingId,
+        DateTime enrollmentDate,
+        Money Price,
+        Money discount,
+        string? discountCode)
+    {
+        var enrollment = new Enrollment(
+            EnrollmentId.Empty, studentId, courseOfferingId, enrollmentDate, Price, discount, discountCode);
+
+        return enrollment;
+    }
+
+    public void AssignId(EnrollmentId id)
+    {
+        if (Id != EnrollmentId.Empty)
+            throw new InvalidOperationException("Enrollment ID has already been assigned.");
+
+        if (id == EnrollmentId.Empty)
+            throw new ArgumentException("Enrollment ID cannot be empty.", nameof(id));
+
+        Id = id;
+        RaiseDomainEvent(new EnrollmentRequested(
+            Id, StudentId, CourseOfferingId, Price, Discount, FinalAmount, DiscountCode));
+    }
+
+    public void Approve()
+    {
+        if (Status != EnrollmentStatus.Requested)
+            throw new InvalidOperationException("Only requested enrollments can be approved.");
+
+        Status = EnrollmentStatus.Approved;
+        RaiseDomainEvent(new EnrollmentApproved(Id));
+    }
+
+    public void Reject()
+    {
+        if (Status != EnrollmentStatus.Requested)
+            throw new InvalidOperationException("Only requested enrollments can be rejected.");
+
+        Status = EnrollmentStatus.Rejected;
+        RaiseDomainEvent(new EnrollmentRejected(Id));
+    }
+
+    public void Withdraw()
+    {
+        if (Status != EnrollmentStatus.Approved)
+            throw new InvalidOperationException("Only approved enrollments can be withdrawn.");
+
+        Status = EnrollmentStatus.Withdrawn;
+        RaiseDomainEvent(new EnrollmentWithdrawn(Id));
+    }
+}
+
+
+==========================================
+FILE: ./Enrollment/Domain/Enums/EligibilityResult.cs
+==========================================
+namespace LearningManagementSystem.Modules.Enrollment.Domain.Enums;
+
+public enum EligibilityResult : byte
+{
+    Eligible = 0,
+    PrerequisitesNotMet = 1,
+    DuplicateEnrollment = 2,
+    CapacityExceeded = 3,
+    DepartmentMismatch = 4,
+    CourseOfferingNotFound = 5,
+    InvalidStudentId = 6,
+    StudentNotFound = 7,
+    StudentNotActive = 8
+}
+
+==========================================
+FILE: ./Enrollment/Domain/Enums/EnrollmentStatus.cs
+==========================================
+namespace LearningManagementSystem.Modules.Enrollment.Domain.Enums;
+
+public enum EnrollmentStatus : byte
+{
+    Requested = 0,
+    Approved = 1,
+    Rejected = 2,
+    Withdrawn = 3
+}   
+
+==========================================
+FILE: ./Enrollment/Domain/Events/EnrollmentApproved.cs
+==========================================
+using LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
+using LearningManagementSystem.SharedKernel.Abstractions;
+
+namespace LearningManagementSystem.Modules.Enrollment.Domain.Events;
+
+public sealed record EnrollmentApproved(
+    EnrollmentId EnrollmentId) : DomainEvent;
+
+==========================================
+FILE: ./Enrollment/Domain/Events/EnrollmentRejected.cs
+==========================================
+using LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
+using LearningManagementSystem.SharedKernel.Abstractions;
+
+namespace LearningManagementSystem.Modules.Enrollment.Domain.Events;
+
+public sealed record EnrollmentRejected(
+    EnrollmentId EnrollmentId) : DomainEvent;
+
+==========================================
+FILE: ./Enrollment/Domain/Events/EnrollmentRequested.cs
+==========================================
+using LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
+using LearningManagementSystem.SharedKernel.Abstractions;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.Enrollment.Domain.Events;
+
+public sealed record EnrollmentRequested(
+    EnrollmentId EnrollmentId,
+    StudentId StudentId,
+    CourseOfferingId CourseOfferingId,
+    Money BasePrice,
+    Money Discount,
+    Money FinalAmount,
+    string? DiscountCode = null) : DomainEvent;
+
+
+==========================================
+FILE: ./Enrollment/Domain/Events/EnrollmentWithdrawn.cs
+==========================================
+using LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
+using LearningManagementSystem.SharedKernel.Abstractions;
+
+namespace LearningManagementSystem.Modules.Enrollment.Domain.Events;
+
+public sealed record EnrollmentWithdrawn(
+    EnrollmentId EnrollmentId) : DomainEvent;
+
+==========================================
+FILE: ./Enrollment/Domain/LearningManagementSystem.Modules.Enrollment.Domain.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SharedKernel\LearningManagementSystem.SharedKernel.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Enrollment/Domain/ValueObjects/EnrollmentId.cs
+==========================================
+namespace LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
+
+public sealed record EnrollmentId(int Value)
+{
+    public static EnrollmentId Empty => new(0);
+}
+
+==========================================
+FILE: ./Enrollment/Infrastructure/DependencyInjection.cs
+==========================================
+using LearningManagementSystem.Modules.Enrollment.Application.Services;
+using LearningManagementSystem.Modules.Enrollment.Application.Repositories;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LearningManagementSystem.Modules.Enrollment.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddEnrollmentInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        var connectionString = configuration.GetConnectionString("LMS_Database")
+            ?? throw new InvalidOperationException("Connection string 'LMS_Database' is not configured.");
+
+        services.AddScoped<IEnrollmentRepository>(_ => new SqlEnrollmentRepository(connectionString));
+        services.AddScoped<IEnrollmentUniquenessChecker>(_ => new EnrollmentUniquenessChecker(connectionString));
+
+        return services;
+    }
+}
+
+==========================================
+FILE: ./Enrollment/Infrastructure/EnrollmentUniquenessChecker.cs
+==========================================
+using System.Data;
+using LearningManagementSystem.Modules.Enrollment.Application.Services;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+using Microsoft.Data.SqlClient;
+
+namespace LearningManagementSystem.Modules.Enrollment.Infrastructure;
+
+internal sealed class EnrollmentUniquenessChecker(string connectionString) : IEnrollmentUniquenessChecker
+{
+    public async Task<bool> IsEnrollmentUniqueAsync(
+        StudentId studentId,
+        CourseOfferingId courseOfferingId,
+        CancellationToken cancellationToken)
+    {
+        const string sql = """
+            SELECT CASE WHEN EXISTS
+            (
+                SELECT 1
+                FROM dbo.Enrollment
+                WHERE StudentId = @StudentId
+                  AND CourseOfferingId = @CourseOfferingId
+                  AND StatusId IN (0, 1)
+            ) THEN CAST(0 AS bit) ELSE CAST(1 AS bit) END;
+            """;
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@StudentId", SqlDbType.Int).Value = studentId.Value;
+        command.Parameters.Add("@CourseOfferingId", SqlDbType.Int).Value = courseOfferingId.Value;
+
+        return (bool)(await command.ExecuteScalarAsync(cancellationToken))!;
+    }
+}
+
+
+==========================================
+FILE: ./Enrollment/Infrastructure/LearningManagementSystem.Modules.Enrollment.Infrastructure.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Application\LearningManagementSystem.Modules.Enrollment.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Enrollment/Infrastructure/SqlEnrollmentRepository.cs
+==========================================
+using System.Data;
+using LearningManagementSystem.Modules.Enrollment.Application.Queries.GetStudentEnrollments;
+using LearningManagementSystem.Modules.Enrollment.Application.Repositories;
+using LearningManagementSystem.Modules.Enrollment.Domain.ValueObjects;
+using Microsoft.Data.SqlClient;
+
+using EnrollmentAggregate =
+    LearningManagementSystem.Modules.Enrollment.Domain.Aggregates.Enrollment;
+
+namespace LearningManagementSystem.Modules.Enrollment.Infrastructure;
+
+internal sealed class SqlEnrollmentRepository(string connectionString)
+    : IEnrollmentRepository
+{
+    public async Task<EnrollmentId> AddAsync(
+        EnrollmentAggregate enrollment,
+        CancellationToken cancellationToken)
+    {
+        const string sql = """
+            INSERT INTO dbo.Enrollment
+                (StudentId, CourseOfferingId, StatusId, EnrollmentDate,
+                 Price, DiscountTypeId, DiscountValue, DiscountCode)
+            OUTPUT INSERTED.EnrollmentId
+            VALUES
+                (@StudentId, @CourseOfferingId, @StatusId, @EnrollmentDate,
+                 @Price, NULL, @DiscountValue, @DiscountCode);
+            """;
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = new SqlCommand(sql, connection);
+
+        command.Parameters.Add("@StudentId", SqlDbType.Int)
+            .Value = enrollment.StudentId.Value;
+
+        command.Parameters.Add("@CourseOfferingId", SqlDbType.Int)
+            .Value = enrollment.CourseOfferingId.Value;
+
+        command.Parameters.Add("@StatusId", SqlDbType.TinyInt)
+            .Value = (byte)enrollment.Status;
+
+        command.Parameters.Add("@EnrollmentDate", SqlDbType.DateTime2)
+            .Value = enrollment.EnrollmentDate;
+
+        command.Parameters.Add("@Price", SqlDbType.Decimal)
+            .Value = enrollment.Price.Amount;
+
+        command.Parameters.Add("@DiscountValue", SqlDbType.Decimal)
+            .Value = enrollment.Discount.Amount;
+
+        command.Parameters.Add("@DiscountCode", SqlDbType.VarChar, 50)
+            .Value = (object?)enrollment.DiscountCode ?? DBNull.Value;
+
+        var generatedId =
+            Convert.ToInt32(
+                await command.ExecuteScalarAsync(cancellationToken));
+
+        var enrollmentId = new EnrollmentId(generatedId);
+
+        enrollment.AssignId(enrollmentId);
+
+        return enrollmentId;
+    }
+
+    public async Task<IReadOnlyList<StudentEnrollmentListItem>> GetByStudentIdAsync(
+        int studentId,
+        CancellationToken cancellationToken)
+    {
+        const string sql = """
+            SELECT
+                e.EnrollmentId,
+                e.CourseOfferingId,
+                c.CourseName,
+                d.DepartmentName,
+                CONCAT(i.FirstName, ' ', i.LastName) AS InstructorName,
+                e.StatusId,
+                e.Price - ISNULL(e.DiscountValue, 0) AS FinalAmount
+            FROM dbo.Enrollment AS e
+
+            INNER JOIN dbo.CourseOffering AS co
+                ON co.CourseOfferingId = e.CourseOfferingId
+
+            INNER JOIN dbo.Course AS c
+                ON c.CourseId = co.CourseId
+
+            INNER JOIN dbo.Department AS d
+                ON d.DepartmentId = c.DepartmentId
+
+            INNER JOIN dbo.CourseOfferingInstructor AS coi
+                ON coi.CourseOfferingId = co.CourseOfferingId
+
+            INNER JOIN dbo.Instructor AS i
+                ON i.InstructorId = coi.InstructorId
+
+            WHERE e.StudentId = @StudentId
+
+            ORDER BY e.EnrollmentId DESC;
+            """;
+
+        var enrollments = new List<StudentEnrollmentListItem>();
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = new SqlCommand(sql, connection);
+
+        command.Parameters.Add("@StudentId", SqlDbType.Int)
+            .Value = studentId;
+
+        await using var reader =
+            await command.ExecuteReaderAsync(cancellationToken);
+
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            enrollments.Add(
+                new StudentEnrollmentListItem(
+                    reader.GetInt32(0),
+                    reader.GetInt32(1),
+                    reader.GetString(2),
+                    reader.GetString(3),
+                    reader.GetString(4),
+                    reader.GetByte(5),
+                    reader.GetDecimal(6)));
         }
 
-        onWithdraw(enrollment, card);
-    });
-
-    return card;
-}
-
-==========================================
-FILE: frontend/LearningManagementSystem.Web/src/main.js
-==========================================
-import "./style.css";
-
-import { renderCourses } from "./pages/courses.js";
-import { renderMyEnrollments } from "./pages/my-enrollments.js";
-
-const CURRENT_STUDENT_ID = 10012;
-
-const app = document.querySelector("#app");
-
-app.innerHTML = `
-    <header class="navbar">
-
-        <div class="navbar-inner">
-
-            <a
-                href="#courses"
-                class="brand"
-                id="brand-link"
-            >
-                <span class="brand-icon">🎓</span>
-
-                <span>
-                    Learning Management System
-                </span>
-            </a>
-
-            <nav class="navigation">
-
-                <a
-                    href="#courses"
-                    class="nav-link active"
-                    data-page="courses"
-                >
-                    Courses
-                </a>
-
-                <a
-                    href="#enrollments"
-                    class="nav-link"
-                    data-page="enrollments"
-                >
-                    My Dashboard
-                </a>
-
-            </nav>
-
-        </div>
-
-    </header>
-
-    <main id="page-content"></main>
-
-    <div
-        id="notification-container"
-        class="notification-container"
-    ></div>
-
-    <footer class="footer">
-
-        <p>
-            Learning Management System
-        </p>
-
-    </footer>
-`;
-
-const pageContent =
-    document.querySelector("#page-content");
-
-const navLinks =
-    document.querySelectorAll(".nav-link");
-
-function updateNavigation(page) {
-
-    navLinks.forEach(link => {
-
-        link.classList.toggle(
-            "active",
-            link.dataset.page === page
-        );
-
-    });
-}
-
-async function navigate() {
-
-    const hash =
-        window.location.hash || "#courses";
-
-    if (hash === "#enrollments") {
-
-        updateNavigation("enrollments");
-
-        await renderMyEnrollments(
-            pageContent,
-            CURRENT_STUDENT_ID
-        );
-
-        return;
-    }
-
-    updateNavigation("courses");
-
-    await renderCourses(
-        pageContent,
-        CURRENT_STUDENT_ID
-    );
-}
-
-window.addEventListener(
-    "hashchange",
-    navigate
-);
-
-
-window.showNotification =
-    function showNotification(
-        message,
-        type = "success"
-    ) {
-
-        const container =
-            document.querySelector(
-                "#notification-container"
-            );
-
-        const notification =
-            document.createElement("div");
-
-        notification.className =
-            `notification ${type}`;
-
-        notification.textContent =
-            message;
-
-        container.appendChild(notification);
-
-        setTimeout(() => {
-
-            notification.remove();
-
-        }, 4000);
-    };
-navigate();
-
-==========================================
-FILE: frontend/LearningManagementSystem.Web/src/pages/courses.js
-==========================================
-import { getCourseOfferings, enrollStudent } from "../api/api.js";
-import { createCourseCard } from "../components/course-card.js";
-
-export async function renderCourses(container, studentId) {
-
-    container.innerHTML = `
-        <section class="page-section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">COURSE CATALOG</p>
-                    <h1>Available Courses</h1>
-                    <p>
-                        Explore available course offerings and enroll.
-                    </p>
-                </div>
-            </div>
-
-            <div id="courses-status" class="status-area">
-                Loading courses...
-            </div>
-
-            <div
-                id="courses-grid"
-                class="course-grid"
-            ></div>
-        </section>
-    `;
-
-    const status = container.querySelector("#courses-status");
-    const grid = container.querySelector("#courses-grid");
-
-    try {
-        const courses = await getCourseOfferings();
-
-        status.remove();
-
-        if (!courses || courses.length === 0) {
-            grid.innerHTML = `
-                <div class="empty-state">
-                    <h3>No courses available</h3>
-                    <p>
-                        There are currently no course offerings.
-                    </p>
-                </div>
-            `;
-
-            return;
-        }
-
-        courses.forEach(course => {
-            const card = createCourseCard(
-                course,
-                async (selectedCourse, button) => {
-
-                    button.disabled = true;
-                    button.textContent = "Enrolling...";
-
-                    try {
-                        await enrollStudent(
-                            studentId,
-                            selectedCourse.courseOfferingId
-                        );
-
-                        showNotification(
-                            "Enrollment requested successfully.",
-                            "success"
-                        );
-
-                        button.textContent = "Enrolled";
-                    }
-                    catch (error) {
-                        button.disabled = false;
-                        button.textContent = "Enroll";
-
-                        showNotification(
-                            error.message,
-                            "error"
-                        );
-                    }
-                }
-            );
-
-            grid.appendChild(card);
-        });
-
-    }
-    catch (error) {
-
-        status.innerHTML = `
-            <div class="error-state">
-                <h3>Unable to load courses</h3>
-
-                <p>${error.message}</p>
-
-                <button
-                    id="retry-courses"
-                    class="secondary-button"
-                >
-                    Try Again
-                </button>
-            </div>
-        `;
-
-        container
-            .querySelector("#retry-courses")
-            .addEventListener("click", () => {
-                renderCourses(container, studentId);
-            });
+        return enrollments;
     }
 }
 
 ==========================================
-FILE: frontend/LearningManagementSystem.Web/src/pages/my-enrollments.js
+FILE: ./Payment/Application/DependencyInjection.cs
 ==========================================
-import { getStudentEnrollments } from "../api/api.js";
-import { createEnrollmentCard } from "../components/enrollment-card.js";
 
-export async function renderMyEnrollments(container, studentId) {
-    container.innerHTML = `
-        <section class="page-section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">STUDENT AREA</p>
-
-                    <h1>My Enrollments</h1>
-
-                    <p>
-                        View your enrolled courses and manage them.
-                    </p>
-                </div>
-            </div>
-
-            <div id="enrollments-status" class="status-area">
-                Loading enrollments...
-            </div>
-
-            <div id="enrollments-grid" class="enrollment-grid"></div>
-        </section>
-    `;
-
-    const status = container.querySelector("#enrollments-status");
-    const grid = container.querySelector("#enrollments-grid");
-
-    try {
-        const enrollments = await getStudentEnrollments(studentId);
-
-        status.remove();
-
-        const approvedEnrollments =
-            (enrollments ?? []).filter(
-                enrollment => enrollment.status === 1
-            );
-
-        if (approvedEnrollments.length === 0) {
-            grid.innerHTML = `
-                <div class="empty-state">
-                    <h3>No enrolled courses</h3>
-
-                    <p>
-                        You do not have any approved enrollments yet.
-                    </p>
-                </div>
-            `;
-
-            return;
-        }
-
-        approvedEnrollments.forEach(enrollment => {
-            const card = createEnrollmentCard(
-                enrollment,
-                async (selectedEnrollment, selectedCard) => {
-                    showNotification(
-                        "Withdrawal will be available soon.",
-                        "error"
-                    );
-                }
-            );
-
-            grid.appendChild(card);
-        });
-    }
-    catch (error) {
-        status.innerHTML = `
-            <div class="error-state">
-                <h3>Unable to load enrollments</h3>
-
-                <p>
-                    ${error.message}
-                </p>
-
-                <button
-                    id="retry-enrollments"
-                    class="secondary-button"
-                >
-                    Try Again
-                </button>
-            </div>
-        `;
-
-        container
-            .querySelector("#retry-enrollments")
-            .addEventListener("click", () => {
-                renderMyEnrollments(container, studentId);
-            });
-    }
-}
 
 ==========================================
-FILE: frontend/LearningManagementSystem.Web/src/style.css
+FILE: ./Payment/Application/LearningManagementSystem.Modules.Payment.Application.csproj
 ==========================================
-* {
-    box-sizing: border-box;
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Payment/Contracts/Class1.cs
+==========================================
+﻿namespace LearningManagementSystem.Modules.Payment.Contracts;
+
+public class Class1
+{
+
 }
 
-:root {
-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: #0f172a;
-    background: #f8fafc;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-}
-
-body {
-    margin: 0;
-    min-width: 320px;
-    min-height: 100vh;
-    background: #f8fafc;
-}
-
-button,
-a {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-    button:disabled {
-        cursor: not-allowed;
-    }
-
-/* =========================
-   NAVBAR
-========================= */
-
-.navbar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.navbar-inner {
-    width: min(1200px, calc(100% - 40px));
-    margin: 0 auto;
-    min-height: 72px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #0f172a;
-    font-size: 18px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.brand-icon {
-    font-size: 25px;
-}
-
-.navigation {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.nav-link {
-    position: relative;
-    padding: 10px 14px;
-    color: #64748b;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: color 0.2s, background 0.2s;
-}
-
-    .nav-link:hover {
-        color: #0f172a;
-        background: #f1f5f9;
-    }
-
-    .nav-link.active {
-        color: #2563eb;
-        background: #eff6ff;
-    }
-
-/* =========================
-   MAIN
-========================= */
-
-#page-content {
-    min-height: calc(100vh - 140px);
-}
-
-.page-section {
-    width: min(1200px, calc(100% - 40px));
-    margin: 0 auto;
-    padding: 60px 0;
-}
-
-.section-heading {
-    margin-bottom: 40px;
-}
-
-.eyebrow {
-    margin: 0 0 8px;
-    color: #2563eb;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-}
-
-.section-heading h1 {
-    margin: 0 0 10px;
-    font-size: clamp(32px, 5vw, 46px);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-}
-
-.section-heading p {
-    margin: 0;
-    color: #64748b;
-    font-size: 16px;
-}
-
-/* =========================
-   COURSE GRID
-========================= */
-
-.course-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-}
-
-/* =========================
-   COURSE CARD
-========================= */
-
-.course-card {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-}
-
-    .course-card:hover {
-        transform: translateY(-3px);
-        border-color: #cbd5e1;
-        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-    }
-
-.course-card-header {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.course-department,
-.enrollment-department {
-    color: #2563eb;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.course-year {
-    color: #64748b;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.course-card h3 {
-    margin: 0 0 24px;
-    font-size: 21px;
-    line-height: 1.3;
-}
-
-.course-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    padding: 16px 0;
-    border-top: 1px solid #f1f5f9;
-    border-bottom: 1px solid #f1f5f9;
-}
-
-    .course-info > div,
-    .enrollment-details > div {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-    }
-
-.label {
-    color: #94a3b8;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-/* =========================
-   CAPACITY
-========================= */
-
-.capacity {
-    margin: 20px 0;
-}
-
-.capacity-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
-    color: #475569;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.capacity-bar {
-    height: 7px;
-    overflow: hidden;
-    background: #e2e8f0;
-    border-radius: 999px;
-}
-
-.capacity-progress {
-    height: 100%;
-    background: #2563eb;
-    border-radius: inherit;
-    transition: width 0.3s ease;
-}
-
-/* =========================
-   BUTTONS
-========================= */
-
-.enroll-button,
-.withdraw-button {
-    width: 100%;
-    padding: 12px 16px;
-    border: 0;
-    border-radius: 9px;
-    color: white;
-    background: #2563eb;
-    font-weight: 700;
-    transition: background 0.2s, transform 0.1s;
-}
-
-    .enroll-button:hover:not(:disabled),
-    .withdraw-button:hover:not(:disabled) {
-        background: #1d4ed8;
-    }
-
-    .enroll-button:active:not(:disabled),
-    .withdraw-button:active:not(:disabled) {
-        transform: scale(0.98);
-    }
-
-    .enroll-button:disabled {
-        background: #cbd5e1;
-        color: #64748b;
-    }
-
-.secondary-button {
-    padding: 10px 16px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    color: #0f172a;
-    background: white;
-    font-weight: 600;
-}
-
-    .secondary-button:hover {
-        background: #f8fafc;
-    }
-
-/* =========================
-   ENROLLMENTS
-========================= */
-
-.enrollment-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.enrollment-card {
-    padding: 24px;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-}
-
-.enrollment-card-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 22px;
-}
-
-.enrollment-card h3 {
-    margin: 7px 0 0;
-    font-size: 20px;
-}
-
-.enrollment-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    padding: 16px 0;
-    margin-bottom: 18px;
-    border-top: 1px solid #f1f5f9;
-    border-bottom: 1px solid #f1f5f9;
-}
-
-/* =========================
-   STATUS BADGES
-========================= */
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    height: fit-content;
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-.status-requested {
-    color: #92400e;
-    background: #fef3c7;
-}
-
-.status-approved {
-    color: #166534;
-    background: #dcfce7;
-}
-
-.status-rejected {
-    color: #991b1b;
-    background: #fee2e2;
-}
-
-.status-withdrawn {
-    color: #475569;
-    background: #e2e8f0;
-}
-
-.status-unknown {
-    color: #475569;
-    background: #f1f5f9;
-}
-
-/* =========================
-   STATES
-========================= */
-
-.status-area {
-    color: #64748b;
-    padding: 30px 0;
-    text-align: center;
-}
-
-.error-state,
-.empty-state {
-    padding: 50px 30px;
-    text-align: center;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-}
-
-    .error-state h3,
-    .empty-state h3 {
-        margin: 0 0 8px;
-        font-size: 20px;
-    }
-
-    .error-state p,
-    .empty-state p {
-        margin: 0 0 20px;
-        color: #64748b;
-    }
-
-/* =========================
-   NOTIFICATIONS
-========================= */
-
-.notification-container {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 200;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: min(380px, calc(100% - 40px));
-}
-
-.notification {
-    padding: 14px 16px;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
-    font-size: 14px;
-    font-weight: 600;
-}
-
-    .notification.success {
-        border-left: 4px solid #16a34a;
-    }
-
-    .notification.error {
-        border-left: 4px solid #dc2626;
-    }
-
-/* =========================
-   FOOTER
-========================= */
-
-.footer {
-    padding: 24px 20px;
-    border-top: 1px solid #e2e8f0;
-    color: #94a3b8;
-    text-align: center;
-    font-size: 13px;
-}
-
-    .footer p {
-        margin: 0;
-    }
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 950px) {
-
-    .course-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+==========================================
+FILE: ./Payment/Contracts/LearningManagementSystem.Modules.Payment.Contracts.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Payment/Domain/LearningManagementSystem.Modules.Payment.Domain.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Payment/Infrastructure/DependencyInjection.cs
+==========================================
+
+
+==========================================
+FILE: ./Payment/Infrastructure/LearningManagementSystem.Modules.Payment.Infrastructure.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Student/Application/DependencyInjection.cs
+==========================================
+using LearningManagementSystem.Modules.Student.Application.Services;
+using LearningManagementSystem.Modules.Student.Contracts;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LearningManagementSystem.Modules.Student.Application;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddStudentApplication(this IServiceCollection services)
+    {
+        services.AddScoped<IStudentEnrollmentEligibilityChecker, StudentEnrollmentEligibilityChecker>();
+        services.AddScoped<IStudentEnrollmentInfoProvider, StudentEnrollmentInfoProvider>();
+
+        return services;
     }
 }
 
-@media (max-width: 700px) {
 
-    .navbar-inner {
-        width: min(100% - 24px, 1200px);
-        min-height: 64px;
-        flex-direction: column;
-        justify-content: center;
-        gap: 8px;
-        padding: 10px 0;
-    }
+==========================================
+FILE: ./Student/Application/LearningManagementSystem.Modules.Student.Application.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    .brand {
-        font-size: 16px;
-    }
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\LearningManagementSystem.Modules.Student.Domain.csproj" />
+    <ProjectReference Include="..\Contracts\LearningManagementSystem.Modules.Student.Contracts.csproj" />
+  </ItemGroup>
 
-    .navigation {
-        width: 100%;
-        justify-content: center;
-    }
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
 
-    .nav-link {
-        flex: 1;
-        text-align: center;
-    }
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
 
-    .page-section {
-        width: min(100% - 24px, 1200px);
-        padding: 40px 0;
-    }
+</Project>
 
-    .course-grid,
-    .enrollment-grid {
-        grid-template-columns: 1fr;
-    }
 
-    .section-heading {
-        margin-bottom: 28px;
-    }
+==========================================
+FILE: ./Student/Application/Repositories/IStudentRepository.cs
+==========================================
+using LearningManagementSystem.Modules.Student.Domain.Aggregates;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+using StudentAggregate = LearningManagementSystem.Modules.Student.Domain.Aggregates.Student;
 
-    .enrollment-card-top {
-        flex-direction: column;
-    }
-}
+namespace LearningManagementSystem.Modules.Student.Application.Repositories;
 
-@media (max-width: 420px) {
-
-    .course-card,
-    .enrollment-card {
-        padding: 18px;
-    }
-
-        .course-card h3 {
-            font-size: 19px;
-        }
+public interface IStudentRepository
+{
+    Task<StudentAggregate?> GetByIdAsync(StudentId studentId, CancellationToken cancellationToken);
 }
 
 
+==========================================
+FILE: ./Student/Application/Services/StudentEnrollmentEligibilityChecker.cs
+==========================================
+using LearningManagementSystem.Modules.Student.Contracts;
+using LearningManagementSystem.Modules.Student.Application.Repositories;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+using LearningManagementSystem.Modules.Student.Domain.Enums;
 
+namespace LearningManagementSystem.Modules.Student.Application.Services;
 
+internal sealed class StudentEnrollmentEligibilityChecker(IStudentRepository repository)
+    : IStudentEnrollmentEligibilityChecker
+{
+    public async Task<StudentEnrollmentEligibilityResult> IsEligibleAsync(
+        StudentId studentId,
+        CancellationToken cancellationToken)
+    {
+        if (studentId.Value <= 0)
+            return StudentEnrollmentEligibilityResult.InvalidStudentId;
 
+        var student = await repository.GetByIdAsync(studentId, cancellationToken);
 
+        if (student is null)
+            return StudentEnrollmentEligibilityResult.StudentNotFound;
 
-
-
-
-
-
-
-
-.enrollment-menu-wrapper {
-    position: relative;
+        return student.Status == StudentStatus.Active
+            ? StudentEnrollmentEligibilityResult.Eligible
+            : StudentEnrollmentEligibilityResult.StudentNotActive;
+    }
 }
 
-.enrollment-menu-button {
-    width: 36px;
-    height: 36px;
-    border: none;
-    background: transparent;
-    border-radius: 8px;
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
-    color: #64748b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+==========================================
+FILE: ./Student/Application/Services/StudentEnrollmentInfoProvider.cs
+==========================================
+using LearningManagementSystem.Modules.Student.Contracts;
+using LearningManagementSystem.Modules.Student.Application.Repositories;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.Student.Application.Services;
+
+internal sealed class StudentEnrollmentInfoProvider(IStudentRepository repository)
+    : IStudentEnrollmentInfoProvider
+{
+    public async Task<StudentEnrollmentInfo?> GetAsync(
+        StudentId studentId,
+        CancellationToken cancellationToken)
+    {
+        var student = await repository.GetByIdAsync(studentId, cancellationToken);
+
+        return student is null
+            ? null
+            : new StudentEnrollmentInfo(student.Id, student.Department);
+    }
 }
 
-    .enrollment-menu-button:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+
+==========================================
+FILE: ./Student/Contracts/IStudentEnrollmentEligibilityChecker.cs
+==========================================
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.Student.Contracts;
+
+public interface IStudentEnrollmentEligibilityChecker
+{
+    Task<StudentEnrollmentEligibilityResult> IsEligibleAsync(
+        StudentId studentId,
+        CancellationToken cancellationToken);
+}
+
+
+==========================================
+FILE: ./Student/Contracts/IStudentEnrollmentInfoProvider.cs
+==========================================
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.Student.Contracts;
+
+public interface IStudentEnrollmentInfoProvider
+{
+    Task<StudentEnrollmentInfo?> GetAsync(
+        StudentId studentId,
+        CancellationToken cancellationToken);
+}
+
+
+==========================================
+FILE: ./Student/Contracts/LearningManagementSystem.Modules.Student.Contracts.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SharedKernel\LearningManagementSystem.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Student/Contracts/StudentEnrollmentEligibilityResult.cs
+==========================================
+namespace LearningManagementSystem.Modules.Student.Contracts;
+
+public enum StudentEnrollmentEligibilityResult : byte
+{
+    Eligible = 0,
+    InvalidStudentId = 1,
+    StudentNotFound = 2,
+    StudentNotActive = 3,
+}
+
+
+==========================================
+FILE: ./Student/Contracts/StudentEnrollmentInfo.cs
+==========================================
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+namespace LearningManagementSystem.Modules.Student.Contracts;
+
+public sealed record StudentEnrollmentInfo(
+    StudentId Id,
+    Department Department);
+
+
+==========================================
+FILE: ./Student/Domain/Aggregates/Student.cs
+==========================================
+using LearningManagementSystem.SharedKernel.Abstractions;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+
+using LearningManagementSystem.Modules.Student.Domain.ValueObjects;
+using LearningManagementSystem.Modules.Student.Domain.Enums;
+
+namespace LearningManagementSystem.Modules.Student.Domain.Aggregates;
+
+public sealed class Student(
+    StudentId id,
+    Name name,
+    Email email,
+    Department department,
+    StudentStatus status) : AggregateRoot
+{
+    public StudentId Id { get; private set; } = id;
+    public Name Name { get; } = name;
+    public Email Email { get; } = email;
+    public Department Department { get; } = department;
+    public StudentStatus Status { get; } = status;
+
+    public static Student Create(
+        StudentId id,
+        Name name,
+        Email email,
+        Department department,
+        StudentStatus status)
+        => new(id, name, email, department, status);
+
+    public void AssignId(StudentId studentId)
+    {
+        if (Id != StudentId.Empty)
+            throw new InvalidOperationException(
+                "Student ID has already been assigned.");
+
+        if (studentId == StudentId.Empty)
+            throw new ArgumentException(
+                "Student ID cannot be empty.",
+                nameof(studentId));
+
+        Id = studentId;
+    }
+}
+
+
+
+==========================================
+FILE: ./Student/Domain/Enums/StudentStatus.cs
+==========================================
+namespace LearningManagementSystem.Modules.Student.Domain.Enums;
+
+public enum StudentStatus : byte
+{
+    Active = 0,
+    NotActive = 1
+}
+
+==========================================
+FILE: ./Student/Domain/LearningManagementSystem.Modules.Student.Domain.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SharedKernel\LearningManagementSystem.SharedKernel.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Student/Domain/ValueObjects/Email.cs
+==========================================
+namespace LearningManagementSystem.Modules.Student.Domain.ValueObjects;
+
+public sealed record Email
+{
+    public string Value { get; }
+
+    private Email(string value) => Value = value;
+
+    public static Email Create(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || !value.Contains('@'))
+            throw new ArgumentException("Email is invalid.", nameof(value));
+
+        return new Email(value.Trim().ToLowerInvariant());
+    }
+}
+
+
+==========================================
+FILE: ./Student/Domain/ValueObjects/Name.cs
+==========================================
+using System;
+
+namespace LearningManagementSystem.Modules.Student.Domain.ValueObjects;
+
+public sealed record Name (string firstName, string lastName)
+{
+    public string FirstName { get; } = firstName;
+    public string LastName { get; } = lastName;
+
+     
+    public static Name Create(string firstName, string lastName)
+    {
+        if (string.IsNullOrWhiteSpace(firstName) || firstName.Length > 50)
+            throw new ArgumentException("First name is invalid.");
+
+        if (string.IsNullOrWhiteSpace(lastName) || lastName.Length > 50)
+            throw new ArgumentException("Last name is invalid.");
+
+        return new Name(firstName, lastName);
     }
 
-.enrollment-menu {
-    position: absolute;
-    top: 42px;
-    right: 0;
-    min-width: 150px;
-    padding: 6px;
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
-    display: none;
-    z-index: 10;
+    public override string ToString() => $"{FirstName} {LastName}";
 }
 
-    .enrollment-menu.open {
-        display: block;
-    }
 
-.withdraw-menu-button {
-    width: 100%;
-    padding: 10px 12px;
-    border: none;
-    border-radius: 7px;
-    background: transparent;
-    color: #dc2626;
-    text-align: left;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
+==========================================
+FILE: ./Student/Infrastructure/DependencyInjection.cs
+==========================================
+using LearningManagementSystem.Modules.Student.Application.Repositories;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LearningManagementSystem.Modules.Student.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddStudentInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        var connectionString = configuration.GetConnectionString("LMS_Database")
+            ?? throw new InvalidOperationException("Connection string 'LMS_Database' is not configured.");
+
+        services.AddScoped<IStudentRepository>(_ => new SqlStudentRepository(connectionString));
+
+        return services;
+    }
 }
 
-    .withdraw-menu-button:hover {
-        background: #fef2f2;
+
+==========================================
+FILE: ./Student/Infrastructure/LearningManagementSystem.Modules.Student.Infrastructure.csproj
+==========================================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Application\LearningManagementSystem.Modules.Student.Application.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>
+
+
+==========================================
+FILE: ./Student/Infrastructure/SqlStudentRepository.cs
+==========================================
+using System.Data;
+using LearningManagementSystem.Modules.Student.Domain.Aggregates;
+using LearningManagementSystem.Modules.Student.Domain.Enums;
+using LearningManagementSystem.Modules.Student.Application.Repositories;
+using LearningManagementSystem.Modules.Student.Domain.ValueObjects;
+using LearningManagementSystem.SharedKernel.ValueObjects;
+using Microsoft.Data.SqlClient;
+using StudentAggregate = LearningManagementSystem.Modules.Student.Domain.Aggregates.Student;
+
+namespace LearningManagementSystem.Modules.Student.Infrastructure;
+
+internal sealed class SqlStudentRepository(string connectionString) : IStudentRepository
+{
+    public async Task<StudentAggregate?> GetByIdAsync(
+        StudentId studentId,
+        CancellationToken cancellationToken)
+    {
+        const string sql = """
+            SELECT StudentId, FirstName, LastName, Email, DepartmentId, StatusId
+            FROM dbo.Student
+            WHERE StudentId = @Id;
+            """;
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+        await using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@Id", SqlDbType.Int).Value = studentId.Value;
+
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+
+        if (!await reader.ReadAsync(cancellationToken))
+            return null;
+
+        return StudentAggregate.Create(
+            new StudentId(reader.GetInt32(0)),
+            Name.Create(reader.GetString(1), reader.GetString(2)),
+            Email.Create(reader.GetString(3)),
+            (Department)reader.GetByte(4),
+            (StudentStatus)reader.GetByte(5));
     }
+}
+
 
