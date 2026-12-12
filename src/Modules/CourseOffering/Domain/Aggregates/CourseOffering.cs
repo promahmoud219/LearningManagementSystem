@@ -5,80 +5,76 @@ namespace LearningManagementSystem.Modules.CourseOffering.Domain.Aggregates;
 
 public sealed class CourseOffering : AggregateRoot
 {
+    private readonly HashSet<TermNumber> _termNumbers = [];
     private CourseOffering(
         CourseOfferingId id,
         string? thumbnailUrl,
         CourseId courseId,
-        TermId termId,
+        AcademicYear academicYear,
+        IReadOnlyCollection<TermNumber> termNumbers,
         short studyYear,
         Department department,
-        Money price,
-        int capacity,
-        int currentEnrollmentCount)
+        Money price, 
+        short currentEnrollmentCount)
     {
-        if (capacity <= 0)
-            throw new ArgumentOutOfRangeException(nameof(capacity));
+
+        ArgumentNullException.ThrowIfNull(termNumbers, nameof(termNumbers));
+
+        if(termNumbers.Count == 0)
+            throw new ArgumentException("Term numbers cannot be empty.", nameof(termNumbers));
+
+        if (currentEnrollmentCount < 0)
+            throw new ArgumentOutOfRangeException(nameof(currentEnrollmentCount));
 
         Id = id;
         ThumbnailUrl = thumbnailUrl;
         CourseId = courseId;
-        TermId = termId;
+        AcademicYear = academicYear;
+        _termNumbers.UnionWith(termNumbers);
         StudyYear = studyYear;
         Department = department;
         Price = price;
-        Capacity = capacity;
         CurrentEnrollmentCount = currentEnrollmentCount;
     }
 
     public CourseOfferingId Id { get; private set; }
     public string? ThumbnailUrl { get; private set; }
     public CourseId CourseId { get; private set; }
-    public TermId TermId { get; private set; }
+    public AcademicYear AcademicYear { get; private set; }
+    public IReadOnlyCollection<TermNumber> TermNumbers => _termNumbers.ToArray();
     public short StudyYear { get; private set; }
     public Department Department { get; private set; }
     public Money Price { get; private set; }
-    public int Capacity { get; private set; }
-    public int CurrentEnrollmentCount { get; private set; }
+    public short CurrentEnrollmentCount { get; private set; }
 
     public static CourseOffering Create(
         CourseOfferingId id,
         string? thumbnailUrl,
         CourseId courseId,
-        TermId termId,
+        AcademicYear academicYear,
+        IReadOnlyCollection<TermNumber> termNumbers,
         short studyYear,
-        Money price,
         Department department,
-        int capacity)
-        => new(id, thumbnailUrl, courseId, termId, studyYear, department, price, capacity, 0);
+        Money price 
+        )
+        => new(id, thumbnailUrl, courseId, academicYear, termNumbers, studyYear, department, price, 0);
 
     public static CourseOffering Rehydrate(
         CourseOfferingId id,
         string? thumbnailUrl,
         CourseId courseId,
-        TermId termId,
+        AcademicYear academicYear,
+        IReadOnlyCollection<TermNumber> termNumbers,
         short studyYear,
         Money price,
         Department department,
-        int capacity,
-        int currentEnrollmentCount)
-        => new(id, thumbnailUrl, courseId, termId, studyYear, department, price, capacity,
+        short currentEnrollmentCount)
+        => new(id, thumbnailUrl, courseId, academicYear, termNumbers, studyYear, department, price,
             currentEnrollmentCount);
 
-
-    public bool IsFull() => CurrentEnrollmentCount >= Capacity;
-  
     public void IncrementEnrollment()
     {
-        if (IsFull()) 
-            throw new InvalidOperationException("Course offering is full.");
-
         CurrentEnrollmentCount++;
     }  
     
-    public void EnrollStudent()
-    {
-        if (IsFull())
-            throw new InvalidOperationException("Course offering is full.");
-        CurrentEnrollmentCount++;
-    }
 }
