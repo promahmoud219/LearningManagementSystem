@@ -2,6 +2,9 @@
 USE [LMS];
 GO
 
+SET IDENTITY_INSERT dbo.Course ON;
+GO
+
 INSERT INTO dbo.Course (CourseId, CourseName)
 VALUES
     (1, N'لغة عربية لباقي الأقسام'),
@@ -33,4 +36,7 @@ VALUES
     (27, N'Persian'),
     (28, N'Czech'),
     (30, N'استماع ومحادثات');
+GO
+
+SET IDENTITY_INSERT dbo.Course OFF;
 GO
