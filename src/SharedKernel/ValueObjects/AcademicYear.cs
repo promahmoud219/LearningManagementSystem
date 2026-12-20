@@ -1,7 +1,7 @@
 ﻿namespace LearningManagementSystem.SharedKernel.ValueObjects;
 using System;
 
-public sealed record AcademicYear(short Value)
+public sealed record AcademicYear
 {
 
 	public short StartYear { get; }

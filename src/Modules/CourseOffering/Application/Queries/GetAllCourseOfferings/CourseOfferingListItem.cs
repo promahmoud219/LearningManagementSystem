@@ -14,12 +14,13 @@ public sealed record CourseOfferingListItem(
 );
 
 public sealed record InstructorListItem(
-    string Name,
+    int InstructorId,
+    string FullName,
     string? ThumbnailUrl
 );
 
 public sealed record DepartmentList
 (
     short DepartmentId,
-    string DepartmentName
+    string Name
 );
