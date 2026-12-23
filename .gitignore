@@ -490,3 +490,7 @@ show_code.cs
 
 node_modules/
 dist/
+
+
+**/appsettings.json
+**/appsettings.*.json
