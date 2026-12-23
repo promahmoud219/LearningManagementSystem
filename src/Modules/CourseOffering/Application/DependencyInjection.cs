@@ -1,5 +1,5 @@
-using LearningManagementSystem.Modules.CourseOffering.Application.Services;
-using LearningManagementSystem.Modules.CourseOffering.Contracts;
+//using LearningManagementSystem.Modules.CourseOffering.Application.Services;
+//using LearningManagementSystem.Modules.CourseOffering.Contracts;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,17 +13,17 @@ public static class DependencyInjection
         services.AddMediatR(cfg =>
             cfg.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
 
-        services.AddScoped<
-            ICourseOfferingEnrollmentEligibilityChecker,
-            CourseOfferingEnrollmentEligibilityChecker>();
+        //services.AddScoped<
+        //    ICourseOfferingEnrollmentEligibilityChecker,
+        //    CourseOfferingEnrollmentEligibilityChecker>();
 
-        services.AddScoped<
-            ICourseOfferingEnrollmentInfoProvider,
-            CourseOfferingEnrollmentInfoProvider>();
+        //services.AddScoped<
+        //    ICourseOfferingEnrollmentInfoProvider,
+        //    CourseOfferingEnrollmentInfoProvider>();
 
-        services.AddScoped<
-            ICourseOfferingPricing,
-            CourseOfferingPricingService>();
+        //services.AddScoped<
+        //    ICourseOfferingPricing,
+        //    CourseOfferingPricingService>();
 
         return services;
     }

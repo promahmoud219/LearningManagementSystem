@@ -1,7 +1,7 @@
-using MediatR;
+//using MediatR;
 
-namespace LearningManagementSystem.Modules.Enrollment.Application.Queries.GetStudentEnrollments;
+//namespace LearningManagementSystem.Modules.Enrollment.Application.Queries.GetStudentEnrollments;
 
-public sealed record GetStudentEnrollmentsQuery(int StudentId)
-    : IRequest<IReadOnlyList<StudentEnrollmentListItem>>;
+//public sealed record GetStudentEnrollmentsQuery(int StudentId)
+//    : IRequest<IReadOnlyList<StudentEnrollmentListItem>>;
 

@@ -1,10 +1,10 @@
-using LearningManagementSystem.SharedKernel.ValueObjects;
+//using LearningManagementSystem.SharedKernel.ValueObjects;
 
-namespace LearningManagementSystem.Modules.CourseOffering.Contracts;
+//namespace LearningManagementSystem.Modules.CourseOffering.Contracts;
 
-public interface ICourseOfferingPricing
-{
-    Task<Money> GetCurrentPriceAsync(
-        CourseOfferingId courseOfferingId,
-        CancellationToken cancellationToken);
-}
+//public interface ICourseOfferingPricing
+//{
+//    Task<Money> GetCurrentPriceAsync(
+//        CourseOfferingId courseOfferingId,
+//        CancellationToken cancellationToken);
+//}

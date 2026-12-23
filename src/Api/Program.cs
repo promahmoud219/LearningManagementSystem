@@ -1,11 +1,11 @@
 using LearningManagementSystem.Modules.CourseOffering.Application;
 using LearningManagementSystem.Modules.CourseOffering.Infrastructure;
 
-using LearningManagementSystem.Modules.Enrollment.Application;
-using LearningManagementSystem.Modules.Enrollment.Infrastructure;
+//using LearningManagementSystem.Modules.Enrollment.Application;
+//using LearningManagementSystem.Modules.Enrollment.Infrastructure;
 
-using LearningManagementSystem.Modules.Student.Application;
-using LearningManagementSystem.Modules.Student.Infrastructure;
+//using LearningManagementSystem.Modules.Student.Application;
+//using LearningManagementSystem.Modules.Student.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,13 +27,13 @@ builder.Services.AddControllers();
 
 builder.Services.AddSwaggerGen();
 
-builder.Services
-    .AddEnrollmentApplication()
-    .AddEnrollmentInfrastructure(builder.Configuration);
+//builder.Services
+//    .AddEnrollmentApplication()
+//    .AddEnrollmentInfrastructure(builder.Configuration);
 
-builder.Services
-    .AddStudentApplication()
-    .AddStudentInfrastructure(builder.Configuration);
+//builder.Services
+//    .AddStudentApplication()
+//    .AddStudentInfrastructure(builder.Configuration);
 
 builder.Services
     .AddCourseOfferingApplication()
