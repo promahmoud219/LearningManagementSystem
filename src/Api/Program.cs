@@ -8,7 +8,6 @@ using LearningManagementSystem.Modules.CourseOffering.Infrastructure;
 //using LearningManagementSystem.Modules.Student.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
-
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
