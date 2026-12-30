@@ -1,3 +1,29 @@
+:root {
+  --blue-900: hsla(240, 100%, 50%, 0.9);
+  --blue-800: hsla(240, 100%, 50%, 0.8);
+  --blue-700: hsla(240, 100%, 50%, 0.7);
+  --blue-600: hsla(240, 100%, 50%, 0.6);
+  --blue-500: hsla(240, 100%, 50%, 0.5);
+  --blue-400: hsla(240, 100%, 50%, 0.4);
+  --blue-300: hsla(240, 100%, 50%, 0.3);
+  --blue-200: hsla(240, 100%, 50%, 0.2);
+  --blue-100: hsla(240, 100%, 50%, 0.1);
+}
+
+:root {
+  --spacing-0: 0;
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-600: 48px;
+  --spacing-1000: 80px;
+  --spacing-1200: 96px;
+  --spacing-1500: 120px;
+  --spacing-1600: 128px;
+}
+
 /* Box Sizing */
 *,
 *::before,
@@ -85,11 +111,56 @@ body {
   fill: rgba(93, 110, 143, 0.5490196078);
 }
 
+.app-sidebar {
+  position: fixed;
+  top: 0px;
+  left: -390px;
+  background: white;
+  padding: 16px 24px;
+  width: min(320px, 85vw);
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  z-index: 20;
+  transition: 0.5s;
+}
+.app-sidebar__top {
+  display: flex;
+  align-items: center;
+  height: 100px;
+}
+.app-sidebar .app-sidebar__logo--wrapper {
+  height: 50px;
+  width: 110px;
+}
+.app-sidebar .app-sidebar__logo {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.app-sidebar #close-sidebar-btn {
+  width: 24px;
+  height: 24px;
+  fill: gray;
+  margin-left: auto;
+}
+.app-sidebar .main-navigation__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0px;
+}
+.app-sidebar .main-navigation__link span {
+  font-weight: 600;
+  line-height: 24px;
+}
+
 .main-content {
   min-height: calc(100vh - 64px);
   width: 100%;
   padding: 32px clamp(16px, 4vw, 48px);
-  background: #e7edf8;
+  background: #f5f3fb;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -145,169 +216,160 @@ body {
   cursor: pointer;
 }
 
-.app-sidebar {
-  position: fixed;
-  top: 0px;
-  left: -390px;
-  background: white;
-  padding: 16px 24px;
-  width: min(320px, 85vw);
-  height: 100vh;
-  height: 100dvh;
-  overflow-y: auto;
-  z-index: 20;
-  transition: 0.5s;
-}
-.app-sidebar__top {
-  display: flex;
-  align-items: center;
-  height: 100px;
-}
-.app-sidebar .app-sidebar__logo--wrapper {
-  height: 50px;
-  width: 110px;
-}
-.app-sidebar .app-sidebar__logo {
-  width: 100%;
-  height: 100%;
-  -o-object-fit: contain;
-     object-fit: contain;
-}
-.app-sidebar #close-sidebar-btn {
-  width: 24px;
-  height: 24px;
-  fill: gray;
-  margin-left: auto;
-}
-.app-sidebar .main-navigation__link {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 0px;
-}
-.app-sidebar .main-navigation__link span {
-  font-weight: 600;
-  line-height: 24px;
-}
-
-.course-card {
+.course-offering-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
   overflow: hidden;
-  min-height: 500px;
-  height: 100%;
-  border-radius: 8px;
   display: flex;
   flex-direction: column;
-  background: #fdfdfd;
-  box-shadow: 15px 15px 30px #bebebe, -15px -15px 30px #ffffff;
-  transition: 0.3s;
+  transition: box-shadow 0.2s ease;
+  direction: rtl;
 }
-.course-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+.course-offering-card:hover {
+  box-shadow: 0 10px 30px rgba(29, 27, 46, 0.08);
 }
-.course-card__thumbnail {
+.course-offering-card__thumbnail {
   position: relative;
+  aspect-ratio: 16/9;
+  background: #ece7ff;
+}
+.course-offering-card__thumbnail img {
   width: 100%;
-  flex: 0 0 150px;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
 }
-.course-card__academic-year {
+.course-offering-card__academic-year {
   position: absolute;
-  background: #edf1f6;
-  padding: 4px;
-  bottom: -15px;
-  left: 16px;
-  border-radius: 4px;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1d1b2e;
+  font-size: 12px;
   font-weight: 600;
-  font-size: 20px;
+  padding: 4px 10px;
+  border-radius: 999px;
 }
-.course-card__body {
-  padding: 32px 24px 24px;
+.course-offering-card__body {
+  padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   flex: 1;
 }
-.course-card__title {
-  color: black;
-}
-.course-card__description {
-  height: auto;
-}
-.course-card__instructor-and-price {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.course-card__instructor {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: auto;
-}
-.course-card__instructor-name {
-  font-weight: normal;
-  font-size: 12px;
-  color: rgba(0, 0, 0, 0.89);
-}
-.course-card__instructor-avatar {
-  width: 3rem;
-  height: 3.1rem;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.course-card__price {
-  display: flex;
-  align-items: baseline;
-}
-.course-card__currency {
-  font-size: 0.8rem;
-  color: var(--blue-700);
-}
-.course-card__value {
-  font-size: 1.25rem;
+.course-offering-card__title {
+  font-size: 18px;
   font-weight: 700;
-  color: var(--blue-800);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-.course-card__action {
+.course-offering-card__departments {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.course-offering-card__department {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #ece7ff;
+  color: #6d4aff;
+  font-weight: 600;
+}
+.course-offering-card__study-info {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: #6b6880;
+}
+.course-offering-card__study-year {
+  color: #1d1b2e;
+  font-weight: 600;
+}
+.course-offering-card__terms {
+  font-size: 13px;
+  color: #6b6880;
+}
+.course-offering-card__enrollments-count {
+  font-size: 13px;
+  color: #6b6880;
+}
+.course-offering-card__enrollments-count span {
+  color: black;
+  font-weight: 600;
+}
+.course-offering-card__instructors {
+  display: flex-end;
   align-items: center;
-  padding: 8px 12px;
-  border-radius: 4px;
-  border: 1px solid var(--blue-900);
-  position: relative;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed #e7e4f0;
+  background: lightcoral;
+  display: flex;
 }
-.course-card__action svg {
-  width: 16px;
-  height: 16px;
-  fill: var(--blue-900);
-  transform: translateX(5px) rotate(-45deg);
-  transition: 0.4s;
+.course-offering-card__instructors img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: #ece7ff center/cover no-repeat;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6d4aff;
+  margin-inline-start: -8px;
 }
-.course-card__action:focus-visible {
-  outline: 3px solid var(--blue-600);
-  outline-offset: 3px;
+.course-offering-card__instructors-names {
+  font-size: 13px;
+  color: #6b6880;
+  line-height: 1.4;
+  min-width: 0;
 }
-.course-card__action:hover {
-  background: var(--blue-800);
+.course-offering-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #fbfafe;
+  border-top: 1px solid #e7e4f0;
 }
-.course-card__action:hover span {
-  color: white;
+.course-offering-card__action {
+  font-size: 14px;
+  font-weight: 600;
+  background: #6d4aff;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
 }
-.course-card__action:hover svg {
-  fill: white;
-  transform: translateX(20px) rotate(0deg);
+.course-offering-card__action:hover {
+  background: #5a37ef;
 }
-.course-card__action-text {
-  color: var(--blue-900);
-  margin-right: 4px;
+.course-offering-card__price-amount {
+  font-size: 20px;
+  font-weight: 800;
+}
+.course-offering-card__price-currency-symbol {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b6880;
+  margin-inline-start: 4px;
 }
 
 .courses {
-  max-width: 90%;
+  max-width: 1100px;
   margin: auto;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   justify-content: center;
-  gap: 32px;
+  gap: 24px;
+  background: #f5f3fb;
 }/*# sourceMappingURL=main.css.map */

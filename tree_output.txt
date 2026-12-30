@@ -1,45 +1,8 @@
 /home/mahmoud/projects/LearningManagementSystem
 ├── Directory.Build.props
 ├── LearningManagementSystem.sln
+├── README.md
 ├── frontend
-│   ├── frontend-backup
-│   │   ├── index.html
-│   │   ├── main.js
-│   │   ├── package-lock.json
-│   │   ├── package.json
-│   │   ├── public
-│   │   └── src
-│   │       ├── api
-│   │       │   └── courses-api.js
-│   │       ├── assets
-│   │       │   ├── instructors photots
-│   │       │   └── logos
-│   │       ├── components
-│   │       │   ├── course-card.js
-│   │       │   └── courses.js
-│   │       ├── pages
-│   │       └── styles
-│   │           ├── abstracts
-│   │           │   ├── _breakpoints.scss
-│   │           │   ├── _colors.scss
-│   │           │   ├── _dimensions.scss
-│   │           │   ├── _mixins.scss
-│   │           │   ├── _spacing.scss
-│   │           │   └── _typography.scss
-│   │           ├── base
-│   │           │   ├── _global.scss
-│   │           │   └── _reset.scss
-│   │           ├── components
-│   │           │   └── _course-card.scss
-│   │           ├── layouts
-│   │           │   ├── _app-header.scss
-│   │           │   ├── _app-layout.scss
-│   │           │   ├── _main-content.scss
-│   │           │   └── _sidebar.scss
-│   │           ├── main.css
-│   │           ├── main.scss
-│   │           └── pages
-│   │               └── _courses.scss
 │   ├── index.html
 │   ├── main.js
 │   ├── package-lock.json
@@ -248,4 +211,4 @@
                 ├── EnrollmentTests.cs
                 └── LearningManagementSystem.Modules.Enrollment.Domain.Tests.csproj
 
-90 directories, 159 files
+75 directories, 137 files
