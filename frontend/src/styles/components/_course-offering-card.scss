@@ -112,19 +112,7 @@
         padding-top: 12px;
         border-top: 1px dashed #e7e4f0;
 
-        img{
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 2px solid #ffffff;
-            background: #ece7ff center / cover no-repeat;
-            display: grid;
-            place-items: center;
-            font-size: 12px;
-            font-weight: 700;
-            color: #6d4aff;
-            margin-inline-start: -8px;
-        }
+        
     }
 
     &__instructors-names{
@@ -158,13 +146,30 @@
         margin: 0;
 
         li:not(:last-child) span::after{
-            content: ", ";
+            content: ",";
             margin-inline-start: 4px;
         }
     }
 
     &__instructors-images{
         display: flex;
+
+        img{
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            background: #ece7ff center / cover no-repeat;
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #6d4aff;
+            flex: 0 0 32px;
+        }
+
+        img + img{
+            margin-inline-start: -12px;
+        }
     }
 
 

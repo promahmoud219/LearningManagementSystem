@@ -1,4 +1,3 @@
- 
 export function createCourseOfferingCard(courseOffering) {
   const {
     courseName,
@@ -12,28 +11,27 @@ export function createCourseOfferingCard(courseOffering) {
     instructors,
   } = courseOffering;
 
-  console.log(courseOffering);
-  const courseOfferingCardElement = document.createElement("article");
-  courseOfferingCardElement.classList.add("course-offering-card");
+  const cardElement = document.createElement("article");
+  cardElement.classList.add("course-offering-card");
 
-  const body = document.createElement("div");
-  body.classList.add("course-offering-card__body");
+  const bodyElement = document.createElement("div");
+  bodyElement.classList.add("course-offering-card__body");
 
-  const thumbnailElement = createThumbnail(
+  const thumbnailElement = createCourseThumbnail(
     academicYear,
     thumbnailUrl,
     courseName,
   );
-  const titleElement = createTitle(courseName);
-  const studyInfoElement = createStudyInfo(studyYear, terms);
-  const currentEnrollmentsElement = createCurrentEnrollments(
+  const titleElement = createCourseTitle(courseName);
+  const studyInfoElement = createStudyInfoSection(studyYear, terms);
+  const currentEnrollmentsElement = createEnrollmentCount(
     currentEnrollmentCount
   );
-  const departmentsElement = createDepartments(departments);
-  const instructorsElement = createInstructors(instructors);
-  const footerElement = createFooter(price);
+  const departmentsElement = createDepartmentList(departments);
+  const instructorsElement = createInstructorsSection(instructors);
+  const footerElement = createCourseOfferingFooter(price);
 
-  body.append(
+  bodyElement.append(
     titleElement,
     departmentsElement,
     studyInfoElement,
@@ -41,12 +39,12 @@ export function createCourseOfferingCard(courseOffering) {
     instructorsElement,
   );
 
-  courseOfferingCardElement.append(thumbnailElement, body, footerElement);
+  cardElement.append(thumbnailElement, bodyElement, footerElement);
 
-  return courseOfferingCardElement;
+  return cardElement;
 }
 
-function createTitle(courseName) {
+function createCourseTitle(courseName) {
   const titleElement = document.createElement("h2");
   titleElement.classList.add("course-offering-card__title");
   titleElement.textContent = courseName;
@@ -54,16 +52,16 @@ function createTitle(courseName) {
   return titleElement;
 }
 
-function createStudyInfo(studyYear, terms) {
+function createStudyInfoSection(studyYear, terms) {
   const studyInfoElement = document.createElement("section");
   studyInfoElement.classList.add("course-offering-card__study-info");
 
-  studyInfoElement.append(createStudyYear(studyYear), createTerms(terms));
+  studyInfoElement.append(createStudyYearLabel(studyYear), createTermLabels(terms));
 
   return studyInfoElement;
 }
 
-function createStudyYear(studyYear) {
+function createStudyYearLabel(studyYear) {
   const studyYearElement = document.createElement("span");
   studyYearElement.classList.add("course-offering-card__study-year");
   studyYearElement.textContent = studyYearLabels[studyYear];
@@ -71,28 +69,27 @@ function createStudyYear(studyYear) {
   return studyYearElement;
 }
 
-function createTerms(terms) {
+function createTermLabels(terms) {
   const termsElement = document.createElement("div");
   termsElement.classList.add("course-offering-card__terms");
 
-  terms.forEach((t, index) => {
+  terms.forEach((termNumber, index) => {
     if (index !== 0) {
         termsElement.append(" + ");
     }
     const term = document.createElement("span");
     term.classList.add("course-offering-card__term");
-    term.textContent = termsLabels[t];
+    term.textContent = termsLabels[termNumber];
     termsElement.append(term);
   });
 
   return termsElement;
 }
 
-function createDepartments(departments) {
+function createDepartmentList(departments) {
   const departmentsElement = document.createElement("section");
   departmentsElement.classList.add("course-offering-card__departments");
 
-  console.log(departments.length);
 
   departments.forEach((department) => {
     const departmentElement = document.createElement("span");
@@ -104,7 +101,7 @@ function createDepartments(departments) {
   return departmentsElement;
 }
 
-function createInstructorsTitle() {
+function createInstructorsLabel() {
   const instructorTitle = document.createElement("span");
   instructorTitle.classList.add("course-offering-card__instructor-title");
   instructorTitle.textContent = "المدرسون";
@@ -112,12 +109,11 @@ function createInstructorsTitle() {
   return instructorTitle;
 }
 
-function createInstructorName(fullName) {
+function createInstructorListItem(fullName) {
   const container = document.createElement("li");
   
   const linkElement = document.createElement("a");
   linkElement.classList.add("course-offering-card__instructor-name");
-  linkElement.href = "link of his page later";
 
   const nameElement = document.createElement("span");
   nameElement.textContent = fullName;
@@ -127,7 +123,7 @@ function createInstructorName(fullName) {
   return container;
 } 
 
-function createInstructorImage(thumbnailUrl, fullName) {
+function createInstructorAvatar(thumbnailUrl, fullName) {
   const instructorImage = document.createElement("img");
   instructorImage.classList.add("course-offering-card__instructor-avatar");
   instructorImage.src = thumbnailUrl;
@@ -136,54 +132,54 @@ function createInstructorImage(thumbnailUrl, fullName) {
   return instructorImage;
 }
 
-function createInstructorsImages(instructors) {
+function createInstructorAvatars(instructors) {
   const instructorsImagesElement = document.createElement("div");
   instructorsImagesElement.classList.add(
     "course-offering-card__instructors-images",
   );
 
-  instructors.forEach((i) => {
+  instructors.forEach((instructor) => {
     instructorsImagesElement.append(
-      createInstructorImage(i.thumbnailUrl, i.fullName),
+      createInstructorAvatar(instructor.thumbnailUrl, instructor.fullName),
     );
   });
 
   return instructorsImagesElement;
 }
 
-function createInstructorsNames(instructors) {
+function createInstructorNamesList(instructors) {
   const container = document.createElement("div");
   container.classList.add(
     "course-offering-card__instructors-names",
   );
 
-  const title = createInstructorsTitle();
+  const title = createInstructorsLabel();
 
   container.append(title);
 
-  const InstructorsNamesList = document.createElement("ul");
-  InstructorsNamesList.classList.add("course-offering-card__instructors-names-list");
+  const listItemElement = document.createElement("ul");
+  listItemElement.classList.add("course-offering-card__instructors-names-list");
   instructors.forEach((instructor) => {
-    InstructorsNamesList.append(createInstructorName(instructor.fullName));
+    listItemElement.append(createInstructorListItem(instructor.fullName));
   }); 
 
-  container.append(InstructorsNamesList);
+  container.append(listItemElement);
   return container;
 }
 
-function createInstructors(instructors) {
+function createInstructorsSection(instructors) {
   const instructorsElement = document.createElement("section");
   instructorsElement.classList.add("course-offering-card__instructors");
 
   instructorsElement.append(
-    createInstructorsNames(instructors),
-    createInstructorsImages(instructors),
+    createInstructorNamesList(instructors),
+    createInstructorAvatars(instructors),
   );
 
   return instructorsElement;
 }
 
-function createThumbnail(academicYear, thumbnailUrl, courseName) {
+function createCourseThumbnail(academicYear, thumbnailUrl, courseName) {
   const academicYearElement = document.createElement("span");
   academicYearElement.classList.add("course-offering-card__academic-year");
   academicYearElement.textContent = academicYear;
@@ -201,21 +197,21 @@ function createThumbnail(academicYear, thumbnailUrl, courseName) {
   return thumbnailElement;
 }
 
-function createFooter(price) {
+function createCourseOfferingFooter(price) {
   const footer = document.createElement("footer");
   footer.classList.add("course-offering-card__footer");
 
-  const priceElement = createPriceElement(price);
-  const actionElement = createActionElement();
+  const priceElement = createPriceDisplay(price);
+  const actionElement = createEnrollmentAction();
 
   footer.append(priceElement, actionElement);
 
   return footer;
 }
 
-function createPriceElement(price) {
-  const container = document.createElement("span");
-  container.classList.add("course-offering-card__price");
+function createPriceDisplay(price) {
+  const priceElement = document.createElement("span");
+  priceElement.classList.add("course-offering-card__price");
 
   const currencySymbol = document.createElement("span");
   currencySymbol.textContent = "ج.م";
@@ -228,25 +224,24 @@ function createPriceElement(price) {
     ? (amount.textContent = "مجاني")
     : (amount.append(price, currencySymbol));
 
-  container.append(amount);
-  return container;
+  priceElement.append(amount);
+  return priceElement;
 }
 
-function createActionElement() {
+function createEnrollmentAction() {
   const actionElement = document.createElement("a");
   actionElement.classList.add("course-offering-card__action");
   actionElement.textContent = "سجل الأن";
-  actionElement.href = "http://www.google.com";
 
   return actionElement;
 }
 
-function createCurrentEnrollments(currentEnrollmentCount) {
+function createEnrollmentCount(enrollmentCountElement) {
   const container = document.createElement("p");
   container.classList.add("course-offering-card__enrollments-count");
 
   const count = document.createElement("span");
-  count.textContent = currentEnrollmentCount;
+  count.textContent = enrollmentCountElement;
   container.append("المسجلون: ", count);
 
   return container;
