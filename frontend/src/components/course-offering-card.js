@@ -236,12 +236,12 @@ function createEnrollmentAction() {
   return actionElement;
 }
 
-function createEnrollmentCount(enrollmentCountElement) {
+function createEnrollmentCount(currentEnrollmentCount) {
   const container = document.createElement("p");
   container.classList.add("course-offering-card__enrollments-count");
 
   const count = document.createElement("span");
-  count.textContent = enrollmentCountElement;
+  count.textContent = currentEnrollmentCount;
   container.append("المسجلون: ", count);
 
   return container;

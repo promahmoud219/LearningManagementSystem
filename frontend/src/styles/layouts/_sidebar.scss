@@ -17,6 +17,13 @@
 
     transition: .5s;
 
+    &.is-open{
+        // sidebar.style.left = "-390px";
+        // appHeader.style.opacity = "1";
+        // mainContent.style.opacity = "1";
+        left: 0px;
+    }
+    
     &__top{
         display: flex;
         align-items: center;

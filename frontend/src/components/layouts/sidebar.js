@@ -5,21 +5,15 @@ function initializeSidebar() {
     
     const sidebar = document.querySelector(".app-sidebar");
 
-
     closeSidebarBtn.addEventListener("click", () => {
-        sidebar.style.left = "-390px";
-        appHeader.style.opacity = "1";
-        mainContent.style.opacity = "1";
-        
+        sidebar.classList.remove("is-open");
+        openSidebarBtn.setAttribute("aria-expanded", false);
     })
-
+    
     openSidebarBtn.addEventListener("click", () => {
-        sidebar.style.left = "0px";
-        appHeader.style.opacity = ".1";
-        mainContent.style.opacity = ".5";
-        
+        sidebar.classList.add("is-open");
+        openSidebarBtn.setAttribute("aria-expanded", true);
     })
-
 }
 
 export default initializeSidebar;
